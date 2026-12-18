@@ -197,9 +197,10 @@ function readSiteSettings(cacheKey) {
     const bootstrapped = globalThis.__FRONTEND_SETTINGS__ || {};
     const cachedContainer = cached?.data || {};
 
+    // The server's copy on this page wins over an older copy in storage.
     return {
-        ...(bootstrapped?.site_settings || {}),
         ...(cachedContainer?.site_settings || cachedContainer || {}),
+        ...(bootstrapped?.site_settings || {}),
     };
 }
 

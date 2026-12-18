@@ -29,7 +29,6 @@ const emptyMethod = {
 
 export default function SellerFinance() {
     const can = useSellerCan();
-    const { formatDate } = useSellerDateTime();
     const [summary, setSummary] = useState({});
     const [tab, setTab] = useState("transactions");
     const [items, setItems] = useState([]);
@@ -319,6 +318,8 @@ function Stat({ label, value }) {
     );
 }
 function TransactionTable({ items }) {
+    const { formatDate } = useSellerDateTime();
+
     return (
         <table className="min-w-full text-left text-sm">
             <thead className="bg-slate-50 text-slate-500">

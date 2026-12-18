@@ -6,6 +6,7 @@ import CartCouponField from "@frontend/components/cart/CartCouponField";
 import CartLine from "@frontend/components/cart/CartLine";
 import FreeShippingProgress from "@frontend/components/cart/FreeShippingProgress";
 import useNearViewport from "@frontend/hooks/useNearViewport";
+import useDocumentTitle from "@frontend/hooks/useDocumentTitle";
 import useStoreText from "@frontend/hooks/useStoreText";
 import {
     cartErrorMessage,
@@ -68,9 +69,7 @@ export default function CartPage() {
     const items = useMemo(() => cart?.items || [], [cart]);
     const currency = cart?.currency;
 
-    useEffect(() => {
-        document.title = t("Shopping cart");
-    }, [t]);
+    useDocumentTitle(t("Shopping cart"));
 
     // New items start selected; items the visitor unticked stay unticked; removed items drop out.
     useEffect(() => {

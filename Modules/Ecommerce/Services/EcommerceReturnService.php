@@ -19,6 +19,7 @@ class EcommerceReturnService
         private readonly EcommerceOrderActivityService $activities,
         private readonly EcommerceOrderNotifier $notifier,
         private readonly EcommercePaymentRefundAllocator $refunds,
+        private readonly EcommerceOrderBillingService $billing,
         private readonly EcommerceInventoryService $inventory,
         private readonly EcommerceOrderPolicyService $policies,
     ) {}
@@ -207,6 +208,9 @@ class EcommerceReturnService
                 'completed_at' => now(),
             ]);
 
+            if ($refunded > 0) {
+                $this->billing->syncAfterRefundedReturn($order);
+            }
             $this->refreshOrderStatus($order);
             $this->activities->returnChanged(
                 $order,

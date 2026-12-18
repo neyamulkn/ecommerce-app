@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Event;
 use Modules\Ecommerce\Models\EcommerceOrder;
 use Modules\Ecommerce\Models\EcommerceOrderItem;
+use Modules\Ecommerce\Models\EcommerceReturnItem;
 
 class EcommerceOrderBillingService
 {
@@ -98,11 +99,28 @@ class EcommerceOrderBillingService
             : $this->invoices->cancel($invoice);
     }
 
+    /**
+     * A refunded return takes the returned units off the bill, the same way a cancellation does, so the invoice
+     * shows the refunded money as settled instead of as a balance the customer still owes.
+     */
+    public function syncAfterRefundedReturn(EcommerceOrder $order): ?Invoice
+    {
+        return $this->syncAfterItemCancellation($order);
+    }
+
     public function syncAfterItemCancellation(EcommerceOrder $order): ?Invoice
     {
         $order->loadMissing('items');
-        $activeItems = $order->items->map(function (EcommerceOrderItem $item): array {
-            $quantity = max(0, (int) $item->quantity - (int) $item->cancelled_quantity);
+        $refundedReturns = EcommerceReturnItem::query()
+            ->join('ecommerce_returns', 'ecommerce_returns.id', '=', 'ecommerce_return_items.return_id')
+            ->where('ecommerce_returns.order_id', $order->id)
+            ->where('ecommerce_returns.status', 'completed')
+            ->where('ecommerce_returns.refunded_amount', '>', 0)
+            ->groupBy('ecommerce_return_items.order_item_id')
+            ->selectRaw('ecommerce_return_items.order_item_id, SUM(ecommerce_return_items.quantity) as returned')
+            ->pluck('returned', 'order_item_id');
+        $activeItems = $order->items->map(function (EcommerceOrderItem $item) use ($refundedReturns): array {
+            $quantity = max(0, (int) $item->quantity - (int) $item->cancelled_quantity - (int) ($refundedReturns[$item->id] ?? 0));
 
             return [
                 'item' => $item,

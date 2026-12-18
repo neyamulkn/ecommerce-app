@@ -283,9 +283,11 @@ function readSettingsCache() {
             settingsCacheValue = raw ? JSON.parse(raw)?.data || {} : {};
         }
 
+        // Settings the server put on this page are the freshest copy: an older admin-panel copy in storage must not
+        // override them (e.g. a currency's decimal places changed since that copy was saved).
         return {
-            ...bootstrapped,
             ...settingsCacheValue,
+            ...bootstrapped,
         };
     } catch {
         return bootstrapped;

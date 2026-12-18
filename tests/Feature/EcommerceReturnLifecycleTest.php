@@ -184,6 +184,34 @@ class EcommerceReturnLifecycleTest extends TestCase
             ->count());
     }
 
+    public function test_refunded_partial_return_leaves_no_balance_on_the_invoice(): void
+    {
+        [$order, $item] = $this->deliveredOrder(2);
+        $invoice = app(EcommerceOrderBillingService::class)->createInvoiceForOrder($order);
+        app(InvoiceManager::class)->recordPayment($invoice, ['amount' => 200, 'method' => 'cash']);
+
+        $returns = app(EcommerceReturnService::class);
+        $order = $returns->create($order, $this->returnData($item, 1), null, false);
+        $return = $order->returns()->with('items')->firstOrFail();
+        $order = $returns->transition($order, $return, ['status' => 'approved'], null);
+        $return = $order->returns()->with('items')->firstOrFail();
+        $order = $returns->transition($order, $return, [
+            'status' => 'received',
+            'items' => [[
+                'return_item_id' => $return->items->first()->id,
+                'condition' => 'sellable',
+                'restock' => false,
+            ]],
+        ], null);
+        $order = $returns->complete($order, $order->returns()->firstOrFail(), ['refund' => true], null);
+
+        $invoice->refresh();
+        $this->assertEquals(100, (float) $invoice->total);
+        $this->assertEquals(0, (float) $invoice->due_amount);
+        $this->assertSame('paid', $order->refresh()->payment_status);
+        $this->assertEquals(100, (float) $order->grand_total);
+        $this->assertSame('partially_returned', $order->order_status);
+    }
     public function test_completed_return_can_refund_a_registered_customer_to_store_credit(): void
     {
         InstalledPackage::query()->create([

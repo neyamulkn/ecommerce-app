@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import { useOptionalFrontendSettings } from "@frontend/context/FrontendSettingsContext";
+import useDocumentTitle from "@frontend/hooks/useDocumentTitle";
 import useStoreText from "@frontend/hooks/useStoreText";
 import { formatCurrency } from "@/shared/utils/currencyFormat";
 
@@ -176,9 +177,7 @@ export default function FilterableProductList({ load, title: makeTitle = null, e
 
     const title = makeTitle ? makeTitle(searchParams, categoryNames) : null;
 
-    useEffect(() => {
-        if (title) document.title = title;
-    }, [title]);
+    useDocumentTitle(title);
 
     const currentPage = Number(meta.current_page || 1);
     const lastPage = Number(meta.last_page || 1);

@@ -10,7 +10,7 @@ class CurrencySeeder extends Seeder
     public function run(): void
     {
         $currencies = [
-            ['code' => 'USD', 'name' => 'US Dollar', 'symbol' => '$', 'symbol_position' => 'before', 'decimal_places' => 0, 'decimal_separator' => '.', 'thousand_separator' => ',', 'is_base' => true],
+            ['code' => 'USD', 'name' => 'US Dollar', 'symbol' => '$', 'symbol_position' => 'before', 'decimal_places' => 2, 'decimal_separator' => '.', 'thousand_separator' => ',', 'is_base' => true],
             ['code' => 'BDT', 'name' => 'Bangladeshi Taka', 'symbol' => '৳', 'symbol_position' => 'before', 'decimal_places' => 0, 'decimal_separator' => '.', 'thousand_separator' => ','],
             ['code' => 'EUR', 'name' => 'Euro', 'symbol' => '€', 'symbol_position' => 'after', 'decimal_places' => 2, 'decimal_separator' => ',', 'thousand_separator' => '.'],
             ['code' => 'GBP', 'name' => 'British Pound', 'symbol' => '£', 'symbol_position' => 'before', 'decimal_places' => 2, 'decimal_separator' => ',', 'thousand_separator' => '.'],

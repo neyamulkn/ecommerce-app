@@ -121,7 +121,7 @@ export default function PaymentsTab({ orderId, canManage, canRefund, canViewInvo
                 ) : null}
             </aside>
 
-            <CollectPaymentModal open={collectOpen} title={`Collect payment — ${order.order_number}`} context={order.invoice || { currency: order.currency }} excludedMethods={["cash_on_delivery"]} saving={saving} errors={collectErrors} onClose={() => { setCollectOpen(false); setCollectErrors({}); }} onSubmit={collect} />
+            <CollectPaymentModal open={collectOpen} title={`Collect payment — ${order.order_number}`} context={order.invoice || { currency: order.currency }} excludedMethods={["cash_on_delivery"]} defaultMethod={order.payment_method || ""} saving={saving} errors={collectErrors} onClose={() => { setCollectOpen(false); setCollectErrors({}); }} onSubmit={collect} />
         </div>
     );
 }

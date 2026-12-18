@@ -280,7 +280,8 @@ export default function DefaultHeader() {
                 <FrontendLogoLink title="Home" logoClassName="h-8 w-auto sm:h-10" className="min-w-0 shrink text-lg font-extrabold text-slate-900" />
                 <SearchForm categories={categories} className="order-last basis-full lg:order-none lg:flex-1 lg:basis-auto" />
                 <div className="ml-auto flex items-center gap-1 lg:ml-0">
-                    <ColorModeToggle />
+                    {/* Phones have no room for it here; the menu drawer has the same switch. */}
+                    <span className="hidden sm:contents"><ColorModeToggle /></span>
                     <CustomerHeaderBell />
                     {/* Phones: cart and account icons sit in the top row, like the desktop header. */}
                     <span className="flex items-center lg:hidden">

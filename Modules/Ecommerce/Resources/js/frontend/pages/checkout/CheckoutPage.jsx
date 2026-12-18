@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { formatCurrency } from "@/shared/utils/currencyFormat";
+import useDocumentTitle from "@frontend/hooks/useDocumentTitle";
 import useStoreText from "@frontend/hooks/useStoreText";
 
 import { formatVariant } from "../../../formatVariant";
@@ -36,6 +37,7 @@ const errorMessage = (error) =>
 
 export default function CheckoutPage() {
     const t = useStoreText();
+    useDocumentTitle(t("Checkout"));
     const [checkout, setCheckout] = useState(null);
     const [form, setForm] = useState(emptyForm);
     const [order, setOrder] = useState(null);
@@ -136,6 +138,9 @@ export default function CheckoutPage() {
             });
             setOrder(response.data.data.order);
             ecommerceStorefrontService.clearCheckout();
+            // The bought items have left the cart: refresh the header badge and show the thank-you from the top.
+            window.dispatchEvent(new CustomEvent("ecommerce:cart-updated"));
+            window.scrollTo({ top: 0, behavior: "smooth" });
         } catch (requestError) {
             setError(errorMessage(requestError));
             if (
@@ -250,7 +255,8 @@ export default function CheckoutPage() {
 
     return (
         <main className="min-h-screen bg-slate-50 pb-32 text-slate-900 lg:pb-20">
-            <form onSubmit={placeOrder} className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-8 lg:px-8">
+            {/* scroll margins: a field the browser jumps to ("Please fill out this field") stays clear of the sticky header and order bar. */}
+            <form onSubmit={placeOrder} className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-8 lg:px-8 [&_:is(input,select,textarea)]:scroll-mb-32 [&_:is(input,select,textarea)]:scroll-mt-40">
                 <Link
                     to={checkout.source === "cart" ? "/cart" : "/products"}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-blue-600"

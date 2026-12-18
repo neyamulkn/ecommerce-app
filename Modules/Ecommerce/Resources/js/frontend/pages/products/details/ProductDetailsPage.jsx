@@ -673,7 +673,7 @@ export default function ProductDetailsPage() {
                                     {t("SKU")}: {selectedVariant?.sku || product.sku || t("Not assigned")}
                                 </p>
                             </div>
-                            {product.manage_stock && hasValidVariant && (!isMixMatch || bundleQuote?.bundle?.selection_complete) ? (
+                            {product.manage_stock && hasValidVariant && stock > 0 && (!isMixMatch || bundleQuote?.bundle?.selection_complete) ? (
                                 <span className="text-sm font-semibold text-slate-600">
                                     {t("{count} {unit} available", { count: stock, unit: product.unit || t("items") })}
                                 </span>

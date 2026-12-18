@@ -305,7 +305,8 @@ class CacheManagementService
             return '1';
         }
 
-        return (string) Cache::rememberForever($versionKey, fn (): string => '1');
+        // A fresh marker after a cache clear, so browsers holding the old copy ("1") still refresh.
+        return (string) Cache::rememberForever($versionKey, fn (): string => now()->format(DATE_RFC3339_EXTENDED));
     }
 
     public static function touchSettingsVersion(): void

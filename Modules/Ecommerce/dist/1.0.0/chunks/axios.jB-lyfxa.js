@@ -1,0 +1,1 @@
+import{c as e}from"./dateTimeFormat.CDAe2zbE.js";const t="user",{formatDateTime:o,formatDate:s}=e(t,"siteSettings",{useBrowserTimezone:!0}),r=globalThis.GoFlyPackageHost.shared.CustomerPortalApi;export{s as a,r as b,o as f};

@@ -22,7 +22,7 @@ const emptyForm = {
     payment_details: {},
 };
 
-export default function CollectPaymentModal({ open, title = "Collect Payment", context = {}, excludedMethods = [], saving = false, errors = {}, onClose, onSubmit }) {
+export default function CollectPaymentModal({ open, title = "Collect Payment", context = {}, excludedMethods = [], defaultMethod = "", saving = false, errors = {}, onClose, onSubmit }) {
     const { methods: paymentMethods } = usePaymentMethods("receive");
     const [form, setForm] = useState(emptyForm);
     const dueAmount = Number(context.due_amount || 0);
@@ -43,6 +43,12 @@ export default function CollectPaymentModal({ open, title = "Collect Payment", c
         if (!open) return;
         setForm({ ...emptyForm, payment_currency: documentCurrency, amount: dueAmount > 0 ? String(differentCurrency ? documentDue : dueAmount) : "", paid_at: today(), payment_details: {} });
     }, [open, dueAmount, documentDue, documentCurrency, differentCurrency]);
+
+    // Start on the method the customer chose (e.g. Cash on an order paid on delivery), when it can receive money.
+    useEffect(() => {
+        if (!open || !defaultMethod || !paymentMethods.some((method) => method.value === defaultMethod)) return;
+        setForm((current) => (current.method ? current : { ...current, method: defaultMethod }));
+    }, [open, defaultMethod, paymentMethods]);
 
     const paymentDetails = form.payment_details || emptyForm.payment_details;
     const paymentMethodType = paymentMethods.find((method) => method.value === form.method)?.type || "other";
