@@ -1,1 +1,0 @@
-import{j as o}from"./jsx-runtime.BlGs7bGW.js";import{C as r}from"./CollectionStyleSettings.ChiKGSMO.js";import"./GroupHeader.DapZkQjk.js";import"../module.CeK2kURR.js";import"./chevron-down.oqtYee68.js";import"./createLucideIcon.CLYID541.js";import"./monitor.JOfrA3X5.js";function u(t){return o.jsx(r,{...t})}export{u as default};

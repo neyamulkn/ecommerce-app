@@ -38,6 +38,7 @@ import BundleSelectionSummary from "./BundleSelectionSummary";
 import BundleMobileBar from "./BundleMobileBar";
 import { ProductDetailsError, ProductDetailsLoading } from "./ProductDetailsStates";
 import { titleCase, valueId } from "./productDetailsHelpers";
+import { responsiveImageProps } from "@/shared/responsiveImage";
 
 // Phones and tablets: the purchase row is a fixed bottom bar, like a shopping app. Desktop: inline.
 const PURCHASE_BAR = "mt-6 flex gap-2 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-[60] max-lg:border-t border-slate-200 bg-white max-lg:px-3 max-lg:pt-2.5 max-lg:pb-[calc(0.625rem+env(safe-area-inset-bottom))] max-lg:shadow-[0_-6px_20px_-12px_rgba(15,23,42,0.3)] lg:gap-3";
@@ -405,7 +406,7 @@ export default function ProductDetailsPage() {
                                     aria-label="Open full-screen product image"
                                 >
                                     <img
-                                        src={activeMedia.url}
+                                        {...responsiveImageProps(activeMedia.url, { sizes: "(max-width: 1023px) 100vw, 560px", widths: [640, 960, 1280] })}
                                         alt={activeMedia.alt}
                                         className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02]"
                                     />
@@ -484,8 +485,9 @@ export default function ProductDetailsPage() {
                                             </span>
                                         ) : (
                                             <img
-                                                src={item.thumbUrl || item.url}
                                                 alt=""
+                                                loading="lazy"
+                                                {...responsiveImageProps(item.thumbUrl || item.url, { sizes: "80px", widths: [320] })}
                                                 className="h-full w-full rounded-lg object-cover"
                                             />
                                         )}

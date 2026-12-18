@@ -15,6 +15,7 @@ import CustomerPaymentHistory from "../components/order-details/CustomerPaymentH
 import CustomerCancellation from "../components/order-details/CustomerCancellation";
 import { formatVariant } from "../../formatVariant";
 import BundleItemSummary from "../../components/bundles/BundleItemSummary";
+import { responsiveImageProps } from "@/shared/responsiveImage";
 
 const labels = {
     pending: "Pending review",
@@ -108,8 +109,9 @@ export default function CustomerOrderDetails() {
                                 <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-slate-100 text-slate-400">
                                     {item.image ? (
                                         <img
-                                            src={item.image}
                                             alt=""
+                                            loading="lazy"
+                                            {...responsiveImageProps(item.image, { sizes: "64px", widths: [320] })}
                                             className="h-full w-full object-cover"
                                         />
                                     ) : (

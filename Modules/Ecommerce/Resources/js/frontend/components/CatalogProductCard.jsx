@@ -6,6 +6,7 @@ import useStoreText from "@frontend/hooks/useStoreText";
 import OfferBadge from "./OfferBadge";
 import ProductPrice from "./ProductPrice";
 import { resolveStorefrontPrice } from "../utils/storefrontProduct";
+import { CARD_IMAGE_SIZES, CARD_IMAGE_WIDTHS, responsiveImageProps } from "@/shared/responsiveImage";
 
 const firstValue = (...values) => values.find((value) => value !== null && value !== undefined && value !== "");
 
@@ -77,10 +78,10 @@ function CatalogProductCard({ product, currency = null, variant = "default", cla
             >
                 {imageUrl ? (
                     <img
-                        src={imageUrl}
                         alt={product?.feature_image_alt || productName}
                         loading="lazy"
                         decoding="async"
+                        {...responsiveImageProps(imageUrl, { sizes: CARD_IMAGE_SIZES, widths: CARD_IMAGE_WIDTHS })}
                         className="h-full w-full object-cover transition duration-300 lg:group-hover:scale-[1.03]"
                     />
                 ) : (

@@ -1,0 +1,1 @@
+import{R as t}from"../module.Bcxmuul5.js";import"./jsx-runtime.BlGs7bGW.js";const u=t.createContext({seller:null});function s(){return t.useContext(u)}function i(){const{seller:e}=s();return t.useCallback(r=>{if(!r||e?.is_owner)return!0;const n=e?.permission_keys||[];return n.includes("*")||n.includes(r)},[e])}export{i as u};

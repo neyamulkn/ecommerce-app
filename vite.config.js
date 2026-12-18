@@ -15,6 +15,7 @@ export default defineConfig({
             input: {
                 backend: "resources/js/backend/main.jsx",
                 frontendStyles: "resources/js/frontend/assets/styles/app.css",
+                storefrontStyles: "resources/js/frontend/assets/styles/storefront.css",
                 frontend: "resources/js/frontend/main.jsx",
                 builderPreview: "resources/js/frontend/builder-preview/main.jsx",
                 // The seller portal needs the Ecommerce module it is built on.

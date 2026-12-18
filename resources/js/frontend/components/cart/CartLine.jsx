@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 
 import useStoreText from '@frontend/hooks/useStoreText';
 import { formatCurrency } from '@/shared/utils/currencyFormat';
+import { responsiveImageProps } from '@/shared/responsiveImage';
 
 const imageUrl = (image) =>
     typeof image === 'string' ? image : image?.thumb_url || image?.url || image?.full_url || '';
@@ -49,7 +50,7 @@ export default function CartLine({ item, currency, busy = false, onQuantity, onR
                     className="mt-7 h-5 w-5 shrink-0 rounded border-slate-300 text-blue-600 disabled:opacity-40" />
             ) : null}
             <Link to={productUrl} className={`${thumb} shrink-0 overflow-hidden rounded-2xl bg-slate-100`}>
-                {image ? <img src={image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" /> : null}
+                {image ? <img alt="" loading="lazy" decoding="async" {...responsiveImageProps(image, { sizes: "96px", widths: [320] })} className="h-full w-full object-cover" /> : null}
             </Link>
             <div className="flex min-w-0 flex-1 flex-col">
                 <Link to={productUrl} className="line-clamp-2 text-sm font-bold leading-5 text-slate-900 hover:text-blue-600">{item.title}</Link>

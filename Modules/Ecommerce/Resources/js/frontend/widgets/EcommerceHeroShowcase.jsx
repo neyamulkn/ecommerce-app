@@ -12,6 +12,7 @@ import { formatCurrency } from "@/shared/utils/currencyFormat";
 import useProductFeed from "../components/storefront/useProductFeed";
 import { claimedPercent, discountPercent } from "../utils/storefrontDeals";
 import { resolveStorefrontCurrency, resolveStorefrontPrice } from "../utils/storefrontProduct";
+import { responsiveImageProps } from "@/shared/responsiveImage";
 
 function useTopCategories(limit) {
     const { categories } = useStorefrontCatalog();
@@ -103,7 +104,7 @@ function HeroSlider({ slides }) {
             style={{ background: `linear-gradient(120deg, ${slide.colorFrom || "#0f172a"} 0%, ${slide.colorTo || "#4338ca"} 100%)` }}>
             <span className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-white/10 blur-2xl" />
             <span className="pointer-events-none absolute -bottom-28 right-24 h-72 w-72 rounded-full bg-fuchsia-500/20 blur-3xl" />
-            {slide.image ? <img src={slide.image} alt="" className="pointer-events-none absolute bottom-0 right-0 hidden h-[88%] max-w-[46%] object-contain md:block" /> : null}
+            {slide.image ? <img alt="" {...responsiveImageProps(slide.image, { sizes: "(max-width: 767px) 0px, 45vw", widths: [640, 960] })} className="pointer-events-none absolute bottom-0 right-0 hidden h-[88%] max-w-[46%] object-contain md:block" /> : null}
 
             <div key={index} className="relative max-w-xl animate-in fade-in slide-in-from-right-4 duration-500">
                 <div className="flex flex-wrap gap-2">
@@ -185,7 +186,7 @@ function DealOfTheHour({ data, currency }) {
             </p>
             <Link to={`/products/${product.slug}`} className="mt-3 flex gap-3">
                 <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-slate-50">
-                    {product.thumbnail ? <img src={product.thumbnail} alt={product.title} className="h-full w-full object-cover" /> : null}
+                    {product.thumbnail ? <img alt={product.title} {...responsiveImageProps(product.thumbnail, { sizes: "120px", widths: [320] })} className="h-full w-full object-cover" /> : null}
                     {percent ? <span className="absolute left-1 top-1 rounded bg-rose-500 px-1 text-[9px] font-extrabold text-white">-{percent}%</span> : null}
                 </span>
                 <span className="min-w-0">

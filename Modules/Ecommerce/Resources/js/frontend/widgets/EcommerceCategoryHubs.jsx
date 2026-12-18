@@ -10,6 +10,7 @@ import { formatCurrency } from "@/shared/utils/currencyFormat";
 import StoreSection, { StoreSectionHeading } from "../components/storefront/StoreSection";
 import useProductFeed from "../components/storefront/useProductFeed";
 import { resolveStorefrontCurrency, resolveStorefrontPrice } from "../utils/storefrontProduct";
+import { responsiveImageProps } from "@/shared/responsiveImage";
 
 const unitPrice = (product) => Number(resolveStorefrontPrice(product)?.unitPrice || 0);
 
@@ -58,7 +59,7 @@ function HubCard({ hub, currency, enabled }) {
                     product ? (
                         <Link key={product.id} to={`/products/${product.slug}`} className="group text-center">
                             <span className="block aspect-square overflow-hidden rounded-lg bg-slate-50">
-                                {product.thumbnail ? <img src={product.thumbnail} alt={product.title} loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" /> : null}
+                                {product.thumbnail ? <img alt={product.title} loading="lazy" {...responsiveImageProps(product.thumbnail, { sizes: "160px", widths: [320] })} className="h-full w-full object-cover transition group-hover:scale-105" /> : null}
                             </span>
                             <span className="mt-1.5 block text-[11px] font-bold text-slate-700">{formatCurrency(unitPrice(product), currency)}</span>
                         </Link>

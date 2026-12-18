@@ -73,7 +73,7 @@
     @endunless
     @viteReactRefresh
     @vite([
-        'resources/js/frontend/assets/styles/app.css',
+        'resources/js/frontend/assets/styles/storefront.css',
         'resources/js/frontend/main.jsx',
     ])
     @if ($themeCss = app(\App\Services\Theme\ThemeStyleService::class)->css((array) data_get($frontendSettings, 'theme_settings', [])))

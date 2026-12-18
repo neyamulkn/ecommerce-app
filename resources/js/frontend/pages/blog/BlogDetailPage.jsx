@@ -7,6 +7,7 @@ import { publicBlogService, unwrapBlogResponse } from "@frontend/services/blogSe
 
 import BlogCard, { blogSettingEnabled, formatBlogDate } from "./BlogCard";
 import BlogComments from "./BlogComments";
+import { responsiveImageProps } from "@/shared/responsiveImage";
 
 function setMeta(name, content, property = false) {
     if (!content) return;
@@ -134,7 +135,7 @@ export default function BlogDetailPage() {
                     </div>
                 </header>
 
-                {post.featured_image_url ? <div className="mx-auto mt-10 max-w-6xl px-5 sm:px-8"><img src={post.featured_image_url} alt={post.featured_image_alt || post.title || ""} loading="eager" fetchPriority="high" decoding="async" className="max-h-[640px] w-full rounded-3xl object-cover shadow-[0_24px_60px_-38px_rgba(6,27,79,.45)]" /></div> : null}
+                {post.featured_image_url ? <div className="mx-auto mt-10 max-w-6xl px-5 sm:px-8"><img {...responsiveImageProps(post.featured_image_url, { sizes: "(max-width: 1152px) 100vw, 1152px", widths: [640, 960, 1280, 1920] })} alt={post.featured_image_alt || post.title || ""} loading="eager" fetchPriority="high" decoding="async" className="max-h-[640px] w-full rounded-3xl object-cover shadow-[0_24px_60px_-38px_rgba(6,27,79,.45)]" /></div> : null}
 
                 <div className={`${post.featured_image_url ? "mt-12" : "mt-10"} mx-auto max-w-4xl px-5 sm:px-8`}>
                     <div className="min-w-0">

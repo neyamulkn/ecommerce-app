@@ -2,6 +2,7 @@ import { Heart, ImageOff, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { formatCurrency } from "@/shared/utils/currencyFormat";
+import { CARD_IMAGE_SIZES, CARD_IMAGE_WIDTHS, responsiveImageProps } from "@/shared/responsiveImage";
 
 // Literal class names (Tailwind only keeps classes it can read in the source).
 const RATIO = { square: "aspect-square", portrait: "aspect-[4/5]", landscape: "aspect-[4/3]" };
@@ -72,7 +73,8 @@ export default function ProductCardView({
         <article className={`group relative flex h-full min-w-0 flex-col transition duration-200 ${CARD_CORNERS[corners]} ${SURFACE[settings.surface] || SURFACE.border} ${HOVER[settings.hover] || ""}`}>
             <Link to={url} className={`relative block overflow-hidden bg-slate-50 ${RATIO[settings.image_ratio] || RATIO.square} ${IMAGE_CORNERS[corners]}`} aria-label={product.title}>
                 {product.thumbnail ? (
-                    <img src={product.thumbnail} alt={product.feature_image_alt || product.title} loading="lazy" decoding="async"
+                    <img alt={product.feature_image_alt || product.title} loading="lazy" decoding="async"
+                        {...responsiveImageProps(product.thumbnail, { sizes: CARD_IMAGE_SIZES, widths: CARD_IMAGE_WIDTHS })}
                         className={`h-full w-full transition duration-300 ${settings.image_fit === "contain" ? "object-contain p-2" : "object-cover"} ${settings.hover === "zoom" ? "group-hover:scale-105" : ""}`} />
                 ) : (
                     <span className="grid h-full place-items-center text-slate-300"><ImageOff size={28} /></span>

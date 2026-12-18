@@ -1,0 +1,7 @@
+/*
+ * The public storefront's styles. Tailwind only looks at code the storefront can show (see
+ * tailwind.storefront.config.cjs), not the admin panel, so phones download far less CSS.
+ */
+@import "tailwindcss" source(none);
+@config "../../../../../tailwind.storefront.config.cjs";
+@import "./storefront-base.css";

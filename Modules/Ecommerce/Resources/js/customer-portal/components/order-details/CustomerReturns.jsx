@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { formatDate } from "@frontend/utils/frontendDateTimeFormat";
 
 import { formatVariant } from "../../../formatVariant";
+import { responsiveImageProps } from "@/shared/responsiveImage";
 import { customerOrderService } from "../../services/customerOrderService";
 
 const reasons = [
@@ -141,7 +142,7 @@ export default function CustomerReturns({ order, onChanged }) {
                                 <label key={item.id} className="flex items-center gap-3 border-b border-slate-100 p-3 last:border-0">
                                     <input type="checkbox" checked={quantity > 0} onChange={(event) => { setError(""); setSelected((current) => ({ ...current, [item.id]: event.target.checked ? maximum : 0 })); }} className="size-4 shrink-0 rounded text-blue-600" />
                                     {item.image ? (
-                                        <img src={item.image} alt="" loading="lazy" className="size-12 shrink-0 rounded-lg border border-slate-100 object-cover" />
+                                        <img alt="" loading="lazy" {...responsiveImageProps(item.image, { sizes: "48px", widths: [320] })} className="size-12 shrink-0 rounded-lg border border-slate-100 object-cover" />
                                     ) : (
                                         <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-400"><Package size={18} /></span>
                                     )}

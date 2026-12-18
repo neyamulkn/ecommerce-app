@@ -17,6 +17,7 @@ import { formatVariant } from "../../../formatVariant";
 import { ecommerceStorefrontService } from "../../services/ecommerceStorefrontService";
 import { productImageUrl } from "../../utils/storefrontProduct";
 import BundleItemSummary from "../../../components/bundles/BundleItemSummary";
+import { responsiveImageProps } from "@/shared/responsiveImage";
 
 const emptyForm = {
     contact: { name: "", email: "", phone: "" },
@@ -589,7 +590,7 @@ export default function CheckoutPage() {
                                     <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-slate-100">
                                         {productImageUrl(item.image) ? (
                                             <img
-                                                src={productImageUrl(item.image)}
+                                                {...responsiveImageProps(productImageUrl(item.image), { sizes: "64px", widths: [320] })}
                                                 alt=""
                                                 className="h-full w-full object-cover"
                                             />
