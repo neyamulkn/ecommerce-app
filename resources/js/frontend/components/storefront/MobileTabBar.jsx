@@ -8,8 +8,8 @@ import useStorefrontCart from "@frontend/hooks/useStorefrontCart";
 import useStorefrontCatalog from "@frontend/hooks/useStorefrontCatalog";
 import { useWishlistCount } from "@frontend/hooks/useWishlist";
 
-// Screens with their own bottom action bar (checkout) hide the tab bar.
-const HIDDEN_ON = [/^\/checkout/];
+// Screens with their own bottom action bar (product details, checkout) hide the tab bar.
+const HIDDEN_ON = [/^\/products\/[^/]+/, /^\/checkout/];
 
 function Badge({ count }) {
     if (!count) return null;

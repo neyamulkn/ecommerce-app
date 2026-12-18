@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 export function ProductDetailsLoading() {
     return (
-        <main className="min-h-screen animate-pulse bg-slate-50 pb-20 pt-28">
+        <main className="min-h-screen animate-pulse bg-slate-50 pb-20 pt-4 sm:pt-8">
             <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:px-8">
                 <div className="aspect-square rounded-3xl bg-slate-200" />
                 <div className="space-y-5 py-4">
@@ -20,7 +20,7 @@ export function ProductDetailsLoading() {
 
 export function ProductDetailsError({ notFound }) {
     return (
-        <main className="grid min-h-screen place-items-center bg-slate-50 px-4 py-32 text-center">
+        <main className="grid min-h-[70svh] place-items-center bg-slate-50 px-4 py-16 text-center">
             <div>
                 <PackageCheck className="mx-auto text-slate-300" size={52} />
                 <h1 className="mt-5 text-3xl font-black text-slate-900">

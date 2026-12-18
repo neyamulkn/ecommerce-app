@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, Globe, Heart, LayoutGrid, LogIn, Menu, Search, ShoppingCart, UserRound, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Globe, Heart, LayoutGrid, LogIn, Menu, Moon, Search, ShoppingCart, Sun, UserRound, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -9,7 +9,7 @@ import FrontendLink from "@frontend/components/navigation/FrontendLink";
 import FrontendLogoLink from "@frontend/components/navigation/FrontendLogoLink";
 import { storeIcon } from "@frontend/components/storefront/storeIcons";
 import useFrontendMenu from "@frontend/hooks/useFrontendMenu";
-import useHeaderScrollState from "@frontend/hooks/useHeaderScrollState";
+import useColorMode from "@frontend/hooks/useColorMode";
 import useLanguageSwitcher from "@frontend/hooks/useLanguageSwitcher";
 import useStoreText from "@frontend/hooks/useStoreText";
 import useStorefrontCart from "@frontend/hooks/useStorefrontCart";
@@ -93,6 +93,24 @@ function SearchForm({ categories, className = "" }) {
                 <Search size={16} /> <span className="hidden sm:inline">{t("Search")}</span>
             </button>
         </form>
+    );
+}
+
+/** Light/dark switch. `withLabel` shows the text too (menu drawer). */
+function ColorModeToggle({ withLabel = false }) {
+    const t = useStoreText();
+    const { dark, toggle } = useColorMode();
+    const label = dark ? t("Light mode") : t("Dark mode");
+    const Icon = dark ? Sun : Moon;
+
+    return (
+        <button type="button" onClick={toggle} aria-label={label} title={label}
+            className={withLabel
+                ? "inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-sm font-semibold text-slate-700 active:scale-95"
+                : "grid h-10 w-10 place-items-center rounded-full text-slate-700 hover:bg-slate-100 active:scale-90"}>
+            <Icon size={withLabel ? 16 : 20} />
+            {withLabel ? label : null}
+        </button>
     );
 }
 
@@ -220,8 +238,9 @@ function MobileDrawer({ open, onClose, menuItems }) {
                         </FrontendLink>
                     ))}
                 </div>
-                <div className="border-t border-slate-100 px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-sm font-semibold text-slate-600">
+                <div className="flex items-center justify-between gap-3 border-t border-slate-100 px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-sm font-semibold text-slate-600">
                     <LanguagePicker />
+                    <ColorModeToggle withLabel />
                 </div>
             </nav>
         </div>,
@@ -238,49 +257,43 @@ export default function DefaultHeader() {
     const { categories } = useStorefrontCatalog();
     const cart = useStorefrontCart();
     const wishlistCount = useWishlistCount();
-    // Phones: once the page scrolls, the logo row folds away and only the search bar stays on top, like an app.
-    const scrolled = useHeaderScrollState(72);
 
     useEffect(() => setOpen(false), [pathname]);
 
     return (
-        <header className="sticky top-0 z-50 bg-white pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(15,23,42,0.08)]">
+        // Phones: the header sticks 3rem above the top, so the logo row scrolls away and the
+        // search bar stays pinned, like an app. Pure CSS, no scroll listener.
+        <header className="sticky top-[-3rem] z-50 bg-white pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(15,23,42,0.08)] md:top-0">
             <TopBar items={topItems} />
 
-            <div className={`grid transition-[grid-template-rows] duration-300 lg:grid-rows-[1fr] ${scrolled ? "grid-rows-[0fr]" : "grid-rows-[1fr]"}`}>
-                <div className={`min-h-0 ${scrolled ? "overflow-hidden lg:overflow-visible" : ""}`}>
-                    <div className="mx-auto flex max-w-[var(--theme-container,1320px)] items-center gap-2 px-4 pt-3 sm:px-5 lg:gap-6 lg:py-3.5">
-                        <button type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-label={t("Open menu")}
-                            className="-ml-1.5 grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-700 active:bg-slate-100 lg:hidden">
-                            <Menu size={22} />
-                        </button>
-                        <FrontendLogoLink title="Home" logoClassName="h-8 w-auto sm:h-10" className="min-w-0 shrink text-lg font-extrabold text-slate-900" />
-                        <SearchForm categories={categories} className="hidden flex-1 lg:flex" />
-                        <div className="ml-auto flex items-center gap-1 lg:ml-0">
-                            <CustomerHeaderBell />
-                            <CustomerAccountActions className="hidden lg:flex" />
-                            <span className="hidden lg:inline-flex">
-                                <HeaderIconLink to="/account/wishlist" label={t("Wishlist")} count={wishlistCount}><Heart size={21} /></HeaderIconLink>
+            {/* One row for every device: on phones the search wraps onto its own full-width line. */}
+            <div className="mx-auto flex max-w-[var(--theme-container,1320px)] flex-wrap items-center gap-x-2 gap-y-2.5 px-4 pb-3 pt-2 sm:px-5 lg:flex-nowrap lg:gap-6 lg:py-3.5">
+                <button type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-label={t("Open menu")}
+                    className="-ml-1.5 grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-700 active:bg-slate-100 lg:hidden">
+                    <Menu size={22} />
+                </button>
+                <FrontendLogoLink title="Home" logoClassName="h-8 w-auto sm:h-10" className="min-w-0 shrink text-lg font-extrabold text-slate-900" />
+                <SearchForm categories={categories} className="order-last basis-full lg:order-none lg:flex-1 lg:basis-auto" />
+                <div className="ml-auto flex items-center gap-1 lg:ml-0">
+                    <ColorModeToggle />
+                    <CustomerHeaderBell />
+                    <CustomerAccountActions className="hidden lg:flex" />
+                    <span className="hidden lg:inline-flex">
+                        <HeaderIconLink to="/account/wishlist" label={t("Wishlist")} count={wishlistCount}><Heart size={21} /></HeaderIconLink>
+                    </span>
+                    <Link to="/cart" aria-label={t("Cart")} className="hidden items-center gap-2.5 rounded-full py-1 pl-1 pr-2 hover:bg-slate-100 lg:flex">
+                        <span className={`${PRIMARY} relative grid h-10 w-10 place-items-center rounded-full text-white`}>
+                            <ShoppingCart size={19} />
+                            <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border-2 border-white bg-rose-500 px-1 text-[10px] font-bold">
+                                {cart.count > 99 ? "99+" : cart.count}
                             </span>
-                            <Link to="/cart" aria-label={t("Cart")} className="hidden items-center gap-2.5 rounded-full py-1 pl-1 pr-2 hover:bg-slate-100 lg:flex">
-                                <span className={`${PRIMARY} relative grid h-10 w-10 place-items-center rounded-full text-white`}>
-                                    <ShoppingCart size={19} />
-                                    <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border-2 border-white bg-rose-500 px-1 text-[10px] font-bold">
-                                        {cart.count > 99 ? "99+" : cart.count}
-                                    </span>
-                                </span>
-                                <span className="hidden text-left leading-tight xl:block">
-                                    <span className="block text-[11px] font-medium text-slate-500">{t("My cart")}</span>
-                                    <span className="block text-sm font-extrabold text-slate-900">{formatCurrency(cart.subtotal, cart.currency)}</span>
-                                </span>
-                            </Link>
-                        </div>
-                    </div>
+                        </span>
+                        <span className="hidden text-left leading-tight xl:block">
+                            <span className="block text-[11px] font-medium text-slate-500">{t("My cart")}</span>
+                            <span className="block text-sm font-extrabold text-slate-900">{formatCurrency(cart.subtotal, cart.currency)}</span>
+                        </span>
+                    </Link>
                 </div>
-            </div>
-
-            <div className="px-4 pb-3 pt-2.5 sm:px-5 lg:hidden">
-                <SearchForm categories={categories} className="w-full" />
             </div>
 
             <div className={`${PRIMARY} hidden lg:block`}>

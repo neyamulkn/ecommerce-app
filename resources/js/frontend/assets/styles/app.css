@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @config "../../../../../tailwind.config.cjs";
 @import "tw-animate-css";
+@import "./storefront-dark.css";
 
 @custom-variant dark (&:is(.dark *));
 

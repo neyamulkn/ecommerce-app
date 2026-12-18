@@ -85,4 +85,8 @@
         .fsk-gallery .fsk-b:first-child{grid-row:auto}
         .fsk-title{width:60%}
     }
+    html.dark body{background:#0e1525}
+    html.dark .fsk,html.dark .fsk-header{--fsk-base:#1c263b;--fsk-shine:#243049}
+    html.dark :is(.fsk-header,.fsk-search,.fsk-card,.fsk-side,.fsk-auth){background:#141d30;border-color:#26324a}
+    html.dark .fsk-banner .fsk-b{--fsk-base:#243049;--fsk-shine:#2b3852}
 </style>

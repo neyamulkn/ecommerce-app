@@ -82,7 +82,7 @@ export default function CustomerNotificationBell() {
                 type="button"
                 onClick={toggle}
                 title="Notifications"
-                className="relative grid size-9 place-items-center rounded-full text-slate-700 transition hover:bg-slate-100 active:bg-slate-200 sm:size-10 sm:rounded-xl sm:border sm:border-slate-200 sm:bg-white sm:text-slate-600 sm:hover:border-blue-200 sm:hover:bg-blue-50 sm:hover:text-blue-700"
+                className="relative grid size-9 place-items-center rounded-full text-slate-700 transition hover:bg-slate-100 active:bg-slate-200 sm:size-10 sm:rounded-xl sm:border sm:border-[var(--theme-border)] sm:bg-[var(--theme-surface)] sm:text-[var(--theme-text)] sm:hover:border-blue-200 sm:hover:bg-blue-50 sm:hover:text-blue-700"
             >
                 <Bell size={19} />
                 {unread > 0 && (

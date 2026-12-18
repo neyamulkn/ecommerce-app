@@ -11,13 +11,14 @@ import {
     ShieldCheck,
     ShoppingCart,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
 import MediaLightbox from "@backend/components/media/MediaLightbox";
 import VideoPlayer from "@backend/components/media/video/VideoPlayer";
 import { formatCurrency } from "@/shared/utils/currencyFormat";
 import { useOptionalFrontendSettings } from "@frontend/context/FrontendSettingsContext";
+import useStoreText from "@frontend/hooks/useStoreText";
 
 import OfferAvailability from "../../../components/OfferAvailability";
 import BundleComponents from "../../../components/BundleComponents";
@@ -38,9 +39,14 @@ import BundleMobileBar from "./BundleMobileBar";
 import { ProductDetailsError, ProductDetailsLoading } from "./ProductDetailsStates";
 import { titleCase, valueId } from "./productDetailsHelpers";
 
+// Phones and tablets: the purchase row is a fixed bottom bar, like a shopping app. Desktop: inline.
+const PURCHASE_BAR = "mt-6 flex gap-2 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-[60] max-lg:border-t border-slate-200 bg-white max-lg:px-3 max-lg:pt-2.5 max-lg:pb-[calc(0.625rem+env(safe-area-inset-bottom))] max-lg:shadow-[0_-6px_20px_-12px_rgba(15,23,42,0.3)] lg:gap-3";
+
 export default function ProductDetailsPage() {
+    const t = useStoreText();
     const navigate = useNavigate();
     const { slug } = useParams();
+    const swipeStartX = useRef(null);
     const frontendSettings = useOptionalFrontendSettings();
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -208,6 +214,12 @@ export default function ProductDetailsPage() {
     }, [product, selectedVariant?.image]);
 
     useEffect(() => {
+        if (!cartMessage || cartMessageError) return undefined;
+        const timer = setTimeout(() => setCartMessage(""), 4000);
+        return () => clearTimeout(timer);
+    }, [cartMessage, cartMessageError]);
+
+    useEffect(() => {
         setActiveMediaIndex(0);
         setLightboxOpen(false);
     }, [product?.id, selectedVariant?.id]);
@@ -309,11 +321,11 @@ export default function ProductDetailsPage() {
         try {
             await ecommerceStorefrontService.addToCart(cartPayload());
             setCartMessageError(false);
-            setCartMessage(`${quantity} item${quantity === 1 ? "" : "s"} added to your cart.`);
+            setCartMessage(quantity === 1 ? t("1 item added to your cart.") : t("{count} items added to your cart.", { count: quantity }));
             window.dispatchEvent(new CustomEvent("ecommerce:cart-updated"));
         } catch (requestError) {
             setCartMessageError(true);
-            setCartMessage(requestError.response?.data?.message || "Unable to update your cart.");
+            setCartMessage(requestError.response?.data?.message || t("Unable to update your cart."));
         } finally {
             setAddingToCart(false);
         }
@@ -327,20 +339,20 @@ export default function ProductDetailsPage() {
             navigate("/checkout");
         } catch (requestError) {
             setCartMessageError(true);
-            setCartMessage(requestError.response?.data?.message || "Unable to start checkout.");
+            setCartMessage(requestError.response?.data?.message || t("Unable to start checkout."));
             setAddingToCart(false);
         }
     };
 
     return (
-        <main className={`min-h-screen bg-slate-50 text-slate-900 ${isMixMatch ? "pb-44 pt-20 xl:pb-20 xl:pt-28" : "pb-20 pt-28"}`}>
-            <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${isMixMatch ? "py-4 sm:py-8" : "py-8"}`}>
+        <div className={`min-h-screen bg-slate-50 text-slate-900 ${isMixMatch ? "pb-44 xl:pb-20" : "pb-24 lg:pb-20"}`}>
+            <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 sm:py-8 lg:px-8">
                 <nav
-                    className="mb-7 flex flex-wrap items-center gap-2 text-sm text-slate-500"
+                    className="mb-3 flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-xs text-slate-500 sm:mb-7 sm:gap-2 sm:text-sm"
                     aria-label="Breadcrumb"
                 >
                     <Link to="/products" className="hover:text-blue-600">
-                        Products
+                        {t("Products")}
                     </Link>
                     <ChevronRight size={14} />
                     {product.category ? (
@@ -354,14 +366,22 @@ export default function ProductDetailsPage() {
                             <ChevronRight size={14} />
                         </>
                     ) : null}
-                    <span className="max-w-64 truncate font-medium text-slate-700">
+                    <span className="min-w-0 max-w-64 truncate font-medium text-slate-700">
                         {product.title}
                     </span>
                 </nav>
 
-                <section className={isMixMatch ? "grid items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)_320px] xl:gap-y-8" : isBundle ? "grid items-start gap-6 rounded-3xl border border-slate-200 bg-white p-4 sm:p-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(280px,0.85fr)]" : "grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(380px,0.95fr)]"}>
+                <section className={isMixMatch ? "grid items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)_320px] xl:gap-y-8" : isBundle ? "grid items-start gap-6 rounded-3xl border border-slate-200 bg-white p-4 sm:p-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(280px,0.85fr)]" : "grid gap-4 sm:gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(380px,0.95fr)]"}>
                     <div className={isMixMatch ? "flex min-w-0 flex-col gap-3" : isBundle ? "flex min-w-0 flex-col gap-3 sm:flex-row" : "min-w-0"}>
-                        <div className={`relative flex ${isMixMatch ? "aspect-[16/10] xl:aspect-square" : "aspect-square"} items-center justify-center overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm ${isBundle ? `min-w-0 ${isMixMatch ? "" : "flex-1"}` : ""}`}>
+                        <div
+                            onTouchStart={(event) => { swipeStartX.current = event.touches[0].clientX; }}
+                            onTouchEnd={(event) => {
+                                const distance = event.changedTouches[0].clientX - (swipeStartX.current ?? event.changedTouches[0].clientX);
+                                if (Math.abs(distance) > 40 && mediaItems.length > 1) {
+                                    setActiveMediaIndex((index) => (index + (distance < 0 ? 1 : -1) + mediaItems.length) % mediaItems.length);
+                                }
+                            }}
+                            className={`relative flex ${isMixMatch ? "aspect-[16/10] xl:aspect-square" : "aspect-square"} items-center justify-center overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm ${isBundle ? `min-w-0 ${isMixMatch ? "" : "flex-1"}` : ""}`}>
                             {activeMedia?.type === "image" ? (
                                 <button
                                     type="button"
@@ -411,6 +431,11 @@ export default function ProductDetailsPage() {
                                     <Play size={19} fill="currentColor" />
                                 </button>
                             ) : null}
+                            {mediaItems.length > 1 ? (
+                                <span className="absolute bottom-3 right-3 rounded-full bg-slate-950/60 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur sm:hidden">
+                                    {activeMediaIndex + 1} / {mediaItems.length}
+                                </span>
+                            ) : null}
                             {activeMedia?.type === "video" ? (
                                 <button
                                     type="button"
@@ -424,13 +449,13 @@ export default function ProductDetailsPage() {
                             ) : null}
                         </div>
                         {mediaItems.length > 1 ? (
-                            <div className={isMixMatch ? "flex gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]" : isBundle ? "flex shrink-0 gap-2 overflow-auto pb-2 [scrollbar-width:thin] sm:order-first sm:max-h-96 sm:flex-col" : "mt-4 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]"}>
+                            <div className={isMixMatch ? "flex gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]" : isBundle ? "flex shrink-0 gap-2 overflow-auto pb-2 [scrollbar-width:thin] sm:order-first sm:max-h-96 sm:flex-col" : "mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:mt-4 sm:gap-3 sm:pb-2"}>
                                 {mediaItems.map((item, index) => (
                                     <button
                                         key={item.id}
                                         type="button"
                                         onClick={() => setActiveMediaIndex(index)}
-                                        className={`relative grid ${isBundle ? "size-14" : "size-20"} shrink-0 place-items-center overflow-hidden rounded-xl border-2 bg-white p-1 transition ${activeMediaIndex === index ? "border-blue-600 ring-2 ring-blue-100" : "border-slate-200 hover:border-blue-300"}`}
+                                        className={`relative grid ${isBundle ? "size-14" : "size-14 sm:size-20"} shrink-0 place-items-center overflow-hidden rounded-xl border-2 bg-white p-1 transition ${activeMediaIndex === index ? "border-blue-600 ring-2 ring-blue-100" : "border-slate-200 hover:border-blue-300"}`}
                                         aria-label={`View ${item.type} ${index + 1}`}
                                     >
                                         {item.type === "video" ? (
@@ -455,7 +480,7 @@ export default function ProductDetailsPage() {
                         ) : null}
                     </div>
 
-                    <div className={isBundle ? "contents" : "self-start rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"}>
+                    <div className={isBundle ? "contents" : "self-start rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-7"}>
                         <div className={isMixMatch ? "min-w-0 xl:col-span-2" : isBundle ? "min-w-0" : "contents"}>
                         <div className={isMixMatch ? "grid gap-5 xl:grid-cols-[minmax(0,1fr)_240px]" : "contents"}>
                         <div className={isMixMatch ? "min-w-0" : "contents"}>
@@ -469,27 +494,27 @@ export default function ProductDetailsPage() {
                             </span>
                             {product.product_type === "digital" ? (
                                 <span className="rounded-full bg-violet-50 px-2.5 py-1 text-violet-700">
-                                    Digital
+                                    {t("Digital")}
                                 </span>
                             ) : null}
                         </div>
-                        <h1 className="mt-3 text-3xl font-black leading-tight tracking-tight sm:text-4xl">
+                        <h1 className="mt-2 text-xl font-black leading-tight tracking-tight sm:mt-3 sm:text-3xl lg:text-4xl">
                             {product.title}
                         </h1>
-                        <p className="mt-4 leading-7 text-slate-600">{product.short_description}</p>
+                        <p className="mt-2 text-sm leading-6 text-slate-600 sm:mt-4 sm:text-base sm:leading-7">{product.short_description}</p>
 
-                        <div className="mt-6 flex flex-wrap items-end gap-3 border-y border-slate-100 py-5">
+                        <div className="mt-4 flex flex-wrap items-end gap-2 border-y border-slate-100 py-4 sm:mt-6 sm:gap-3 sm:py-5">
                             <ProductPrice
                                 price={displayedUnitPrice}
                                 compareAtPrice={compareAtPrice}
                                 currency={currency}
                                 className="flex flex-wrap items-end gap-3"
-                                priceClassName="text-3xl font-black text-slate-950"
+                                priceClassName="text-2xl font-black text-slate-950 sm:text-3xl"
                                 compareClassName="pb-1 text-lg text-slate-400 line-through"
                             />
                             {discount > 0 ? (
                                 <span className="mb-1 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-600">
-                                    Save {discount}%
+                                    {t("Save {percent}%", { percent: discount })}
                                 </span>
                             ) : null}
                             {activeOffer ? (
@@ -508,8 +533,8 @@ export default function ProductDetailsPage() {
                             ) : null}
                             {activeWholesaleTier ? (
                                 <span className="mb-1 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">
-                                    Bulk price
-                                    {wholesaleSaving > 0 ? ` · Save ${wholesaleSaving}%` : ""}
+                                    {t("Bulk price")}
+                                    {wholesaleSaving > 0 ? ` · ${t("Save {percent}%", { percent: wholesaleSaving })}` : ""}
                                 </span>
                             ) : null}
                         </div>
@@ -632,7 +657,7 @@ export default function ProductDetailsPage() {
                             </section>
                         ) : null}
 
-                        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 p-4">
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 p-3 sm:mt-6 sm:p-4">
                             <div>
                                 <p
                                     className={`inline-flex items-center gap-1.5 text-sm font-bold ${inStock && hasValidVariant ? "text-emerald-600" : "text-rose-600"}`}
@@ -640,23 +665,23 @@ export default function ProductDetailsPage() {
                                     <PackageCheck size={17} />
                                     {hasValidVariant
                                         ? inStock
-                                            ? "Available"
-                                            : "Out of stock"
-                                        : "Combination unavailable"}
+                                            ? t("Available")
+                                            : t("Out of stock")
+                                        : t("Combination unavailable")}
                                 </p>
                                 <p className="mt-1 text-xs text-slate-500">
-                                    SKU: {selectedVariant?.sku || product.sku || "Not assigned"}
+                                    {t("SKU")}: {selectedVariant?.sku || product.sku || t("Not assigned")}
                                 </p>
                             </div>
                             {product.manage_stock && hasValidVariant && (!isMixMatch || bundleQuote?.bundle?.selection_complete) ? (
                                 <span className="text-sm font-semibold text-slate-600">
-                                    {stock} {product.unit || "items"} available
+                                    {t("{count} {unit} available", { count: stock, unit: product.unit || t("items") })}
                                 </span>
                             ) : null}
                         </div>
 
-                        <div className={isMixMatch ? "mt-5 flex flex-col gap-3 xl:sticky xl:bottom-0 xl:z-10 xl:bg-white xl:py-3" : isBundle ? "mt-5 flex flex-col gap-3" : "mt-6 flex flex-col gap-3 sm:flex-row"}>
-                            <div className="flex h-12 items-center rounded-xl border border-slate-200 bg-white">
+                        <div className={isMixMatch ? "mt-5 flex flex-col gap-3 xl:sticky xl:bottom-0 xl:z-10 xl:bg-[var(--theme-surface)] xl:py-3" : `${PURCHASE_BAR} ${isBundle ? "lg:flex-col" : "lg:flex-row"}`}>
+                            <div className="flex h-11 shrink-0 items-center rounded-xl border border-slate-200 bg-white lg:h-12">
                                 <button
                                     type="button"
                                     onClick={() =>
@@ -665,12 +690,12 @@ export default function ProductDetailsPage() {
                                         )
                                     }
                                     disabled={quantity <= minimumQuantity}
-                                    className="flex size-11 items-center justify-center disabled:opacity-30"
-                                    aria-label="Decrease quantity"
+                                    className="flex size-9 items-center justify-center disabled:opacity-30 lg:size-11"
+                                    aria-label={t("Decrease quantity")}
                                 >
                                     <Minus size={17} />
                                 </button>
-                                <span className="min-w-12 text-center font-bold">{quantity}</span>
+                                <span className="min-w-8 text-center font-bold lg:min-w-12">{quantity}</span>
                                 <button
                                     type="button"
                                     onClick={() =>
@@ -679,8 +704,8 @@ export default function ProductDetailsPage() {
                                         )
                                     }
                                     disabled={quantity >= maximumQuantity}
-                                    className="flex size-11 items-center justify-center disabled:opacity-30"
-                                    aria-label="Increase quantity"
+                                    className="flex size-9 items-center justify-center disabled:opacity-30 lg:size-11"
+                                    aria-label={t("Increase quantity")}
                                 >
                                     <Plus size={17} />
                                 </button>
@@ -689,38 +714,39 @@ export default function ProductDetailsPage() {
                                 type="button"
                                 disabled={!canPurchase || addingToCart}
                                 onClick={addToCart}
-                                className={`inline-flex h-12 ${isBundle ? "shrink-0" : "flex-1"} items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300`}
+                                className={`inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 text-sm font-bold text-white transition hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-300 lg:h-12 lg:px-6 lg:text-base ${isBundle ? "lg:flex-none" : ""}`}
                             >
-                                <ShoppingCart size={18} />
+                                <ShoppingCart size={18} className="hidden sm:block" />
                                 {product.purchasable
                                     ? addingToCart
-                                        ? "Please wait…"
-                                        : "Add to cart"
-                                    : "Catalog item"}
+                                        ? t("Please wait…")
+                                        : t("Add to cart")
+                                    : t("Catalog item")}
                             </button>
                             <button
                                 type="button"
                                 disabled={!canPurchase || addingToCart}
                                 onClick={buyNow}
-                                className={`inline-flex h-12 ${isBundle ? "shrink-0" : "flex-1"} items-center justify-center rounded-xl border border-blue-600 bg-white px-6 font-bold text-blue-700 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-slate-400`}
+                                className={`inline-flex h-11 min-w-0 flex-1 items-center justify-center rounded-xl border border-blue-600 bg-white px-3 text-sm font-bold text-blue-700 transition hover:bg-blue-50 active:scale-[0.98] disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-slate-400 lg:h-12 lg:px-6 lg:text-base ${isBundle ? "lg:flex-none" : ""}`}
                             >
-                                Buy now
+                                {t("Buy now")}
                             </button>
                         </div>
                         {minimumQuantity > 1 ? (
                             <p className="mt-2 text-xs text-slate-500">
-                                Minimum order: {minimumQuantity} {product.unit || "items"}
+                                {t("Minimum order: {count} {unit}", { count: minimumQuantity, unit: product.unit || t("items") })}
                             </p>
                         ) : null}
                         {cartMessage ? (
                             <p
-                                className={`mt-3 flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold ${cartMessageError ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-700"}`}
+                                role="status"
+                                className={`mt-3 flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold max-lg:fixed max-lg:inset-x-3 max-lg:bottom-[calc(4.75rem+env(safe-area-inset-bottom))] max-lg:z-[61] text-white shadow-lg ring-1 ring-white/10 animate-in slide-in-from-bottom-4 ${cartMessageError ? "bg-red-600" : "bg-slate-900"}`}
                             >
                                 <Check size={17} />
                                 {cartMessage}
                                 {!cartMessageError ? (
                                     <Link to="/cart" className="ml-auto underline">
-                                        View cart
+                                        {t("View cart")}
                                     </Link>
                                 ) : null}
                             </p>
@@ -742,6 +768,6 @@ export default function ProductDetailsPage() {
                     onClose={() => setLightboxOpen(false)}
                 />
             ) : null}
-        </main>
+        </div>
     );
 }

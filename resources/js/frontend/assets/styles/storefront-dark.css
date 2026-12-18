@@ -1,0 +1,216 @@
+/*
+ * Storefront dark mode.
+ *
+ * Store pages (core, modules and the customer account) are written with light Tailwind
+ * colors. When <html> has the `dark` class, this file remaps the common neutral and tint
+ * colors to a dark palette, so every page follows without a `dark:` class on each element.
+ *
+ * - `:where(.dark)` adds no specificity, so a component's own `dark:` class still wins.
+ * - It sits in the utilities layer after Tailwind's utilities, so at equal specificity it wins.
+ * - Dark surfaces (bg-slate-900/950) and colored buttons keep their own colors.
+ * - Only plain classes are remapped. For a neutral color that changes per breakpoint
+ *   (e.g. `lg:bg-white`), use the theme tokens instead: `lg:bg-[var(--theme-surface)]`.
+ */
+
+:root.dark {
+    color-scheme: dark;
+    --sd-page: #0e1525;
+    --sd-surface: #141d30;
+    --sd-muted: #1c263b;
+    --sd-strong: #273248;
+    --sd-border: #26324a;
+    --sd-border-strong: #3a4762;
+    --sd-text: #e6ebf3;
+    --sd-text-2: #b6c0d0;
+    --sd-text-3: #8c98ab;
+    --sd-text-4: #67748a;
+    --sd-blue: #7cacff;
+    --sd-rose: #fb7185;
+    --sd-green: #34d399;
+    --sd-amber: #fbbf24;
+    --sd-violet: #c4b5fd;
+    --sd-cyan: #67e8f9;
+
+    /* Frontend theme tokens used by widgets and the default theme. */
+    --theme-surface: var(--sd-surface);
+    --theme-surface-muted: var(--sd-page);
+    --theme-text: var(--sd-text-2);
+    --theme-heading: var(--sd-text);
+    --theme-border: var(--sd-border);
+}
+
+:root.dark body {
+    background-color: var(--sd-page);
+    color: var(--sd-text);
+}
+
+@layer utilities {
+    /* Surfaces */
+    :where(.dark) :is(.bg-white, .focus-within\:bg-white:focus-within, .group:hover .group-hover\:bg-white) {
+        background-color: var(--sd-surface);
+    }
+
+    :where(.dark) :is(.bg-white\/95, .bg-white\/90, .bg-white\/80) {
+        background-color: color-mix(in oklab, var(--sd-surface) 92%, transparent);
+    }
+
+    :where(.dark) :is(.bg-white\/70, .bg-white\/60, .bg-white\/50, .bg-white\/40) {
+        background-color: color-mix(in oklab, var(--sd-surface) 60%, transparent);
+    }
+
+    :where(.dark) :is(.bg-slate-50, .bg-gray-50, .bg-slate-50\/70, .bg-slate-50\/60, .bg-\[\#F8FAFC\], .bg-\[\#F0F5FA\]) {
+        background-color: var(--sd-page);
+    }
+
+    :where(.dark) :is(.bg-slate-100, .bg-gray-100, .bg-slate-200\/70, .bg-\[\#E5EFF9\], .disabled\:bg-slate-100:disabled) {
+        background-color: var(--sd-muted);
+    }
+
+    :where(.dark) :is(.bg-slate-200, .bg-gray-200, .bg-gray-300, .disabled\:bg-slate-300:disabled) {
+        background-color: var(--sd-strong);
+    }
+
+    /* Soft tints */
+    :where(.dark) :is(.bg-blue-50, .bg-blue-50\/50, .bg-blue-50\/60, .bg-blue-100, .bg-indigo-50, .bg-sky-50, .bg-\[\#EAF4FF\]) {
+        background-color: rgb(59 130 246 / 0.14);
+    }
+
+    :where(.dark) :is(.bg-rose-50, .bg-rose-100, .bg-red-50, .bg-pink-50) {
+        background-color: rgb(244 63 94 / 0.14);
+    }
+
+    :where(.dark) :is(.bg-emerald-50, .bg-emerald-100, .bg-green-50, .bg-green-100) {
+        background-color: rgb(16 185 129 / 0.14);
+    }
+
+    :where(.dark) :is(.bg-amber-50, .bg-amber-100, .bg-orange-50, .bg-yellow-50) {
+        background-color: rgb(245 158 11 / 0.14);
+    }
+
+    :where(.dark) :is(.bg-violet-50, .bg-violet-100, .bg-purple-50, .bg-fuchsia-50) {
+        background-color: rgb(139 92 246 / 0.16);
+    }
+
+    :where(.dark) :is(.bg-cyan-50, .bg-teal-50) {
+        background-color: rgb(6 182 212 / 0.14);
+    }
+
+    :where(.dark) .from-blue-50 {
+        --tw-gradient-from: rgb(59 130 246 / 0.14);
+    }
+
+    :where(.dark) .to-white {
+        --tw-gradient-to: var(--sd-surface);
+    }
+
+    /* Text */
+    :where(.dark) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800, .text-black, .text-slate-900\/70, .text-\[\#0A1E45\], .text-\[\#18365D\]) {
+        color: var(--sd-text);
+    }
+
+    :where(.dark) :is(.text-slate-700, .text-slate-600, .text-gray-700, .text-gray-600, .text-\[\#263D62\], .text-\[\#354966\], .text-\[\#4E6685\]) {
+        color: var(--sd-text-2);
+    }
+
+    :where(.dark) :is(.text-slate-500, .text-gray-500, .text-\[\#526985\], .text-\[\#5C6B86\], .text-\[\#60718A\], .text-\[\#6B7890\], .text-\[\#71809A\]) {
+        color: var(--sd-text-3);
+    }
+
+    :where(.dark) :is(.text-slate-400, .text-slate-300, .text-gray-400, .text-gray-300, .text-\[\#8A98AC\], .disabled\:text-slate-400:disabled) {
+        color: var(--sd-text-4);
+    }
+
+    :where(.dark) :is(.placeholder\:text-slate-400, .placeholder\:text-slate-500)::placeholder {
+        color: var(--sd-text-4);
+    }
+
+    :where(.dark) :is(.text-blue-950, .text-blue-800, .text-blue-700, .text-blue-600, .text-indigo-700, .text-indigo-600, .text-\[\#007BFF\], .text-\[\#075AB5\]) {
+        color: var(--sd-blue);
+    }
+
+    :where(.dark) :is(.text-rose-700, .text-rose-600, .text-rose-500, .text-red-700, .text-red-600, .text-red-500, .text-\[\#D34848\]) {
+        color: var(--sd-rose);
+    }
+
+    :where(.dark) :is(.text-emerald-900, .text-emerald-800, .text-emerald-700, .text-emerald-600, .text-green-800, .text-green-700) {
+        color: var(--sd-green);
+    }
+
+    :where(.dark) :is(.text-amber-950, .text-amber-900, .text-amber-800, .text-amber-700, .text-orange-700) {
+        color: var(--sd-amber);
+    }
+
+    :where(.dark) .text-violet-700 {
+        color: var(--sd-violet);
+    }
+
+    :where(.dark) .text-cyan-700 {
+        color: var(--sd-cyan);
+    }
+
+    /* Borders and rings */
+    :where(.dark) :is(.border-slate-100, .border-slate-200, .border-slate-300, .border-slate-200\/80, .border-slate-200\/70, .border-gray-100, .border-gray-200, .border-gray-300, .border-black\/10, .border-\[\#0A1E45\]\/10, .border-\[\#0A1E45\]\/8, .border-\[\#D9E3EE\], .border-\[\#eee\], .disabled\:border-slate-300:disabled) {
+        border-color: var(--sd-border);
+    }
+
+    :where(.dark) :is(.divide-slate-100, .divide-slate-200) > :not(:last-child) {
+        border-color: var(--sd-border);
+    }
+
+    :where(.dark) :is(.border-white, .border-white\/60, .border-white\/70) {
+        border-color: var(--sd-surface);
+    }
+
+    :where(.dark) :is(.border-blue-100, .border-blue-200) {
+        border-color: rgb(59 130 246 / 0.32);
+    }
+
+    :where(.dark) :is(.border-rose-100, .border-rose-200, .border-red-100, .border-red-200) {
+        border-color: rgb(244 63 94 / 0.32);
+    }
+
+    :where(.dark) :is(.border-emerald-100, .border-emerald-200, .border-green-200) {
+        border-color: rgb(16 185 129 / 0.32);
+    }
+
+    :where(.dark) :is(.border-amber-100, .border-amber-200) {
+        border-color: rgb(245 158 11 / 0.32);
+    }
+
+    :where(.dark) :is(.ring-slate-100, .ring-slate-200) {
+        --tw-ring-color: var(--sd-border);
+    }
+
+    :where(.dark) :is(.ring-white) {
+        --tw-ring-color: var(--sd-surface);
+    }
+
+    :where(.dark) :is(.ring-blue-100, .focus\:ring-blue-100:focus) {
+        --tw-ring-color: rgb(59 130 246 / 0.3);
+    }
+
+    /* Hover, active and pressed states */
+    :where(.dark) :is(.hover\:bg-slate-50:hover, .hover\:bg-gray-50:hover, .hover\:bg-slate-50\/60:hover, .hover\:bg-white:hover, .hover\:bg-\[\#F0F5FA\]:hover) {
+        background-color: var(--sd-muted);
+    }
+
+    :where(.dark) :is(.hover\:bg-slate-100:hover, .hover\:bg-gray-100:hover, .hover\:bg-slate-200:hover, .hover\:bg-gray-200:hover, .hover\:bg-\[\#E4EDF6\]:hover, .active\:bg-slate-100:active, .active\:bg-slate-200:active) {
+        background-color: var(--sd-strong);
+    }
+
+    :where(.dark) :is(.hover\:bg-blue-50:hover, .hover\:bg-blue-100:hover, .active\:bg-blue-50:active) {
+        background-color: rgb(59 130 246 / 0.22);
+    }
+
+    :where(.dark) :is(.hover\:bg-rose-50:hover, .hover\:bg-red-50:hover, .active\:bg-rose-50:active) {
+        background-color: rgb(244 63 94 / 0.2);
+    }
+
+    :where(.dark) :is(.hover\:text-slate-950:hover, .hover\:text-slate-900:hover, .hover\:text-slate-800:hover, .hover\:text-slate-700:hover, .hover\:text-gray-900:hover) {
+        color: var(--sd-text);
+    }
+
+    :where(.dark) :is(.hover\:border-slate-300:hover, .hover\:border-slate-400:hover) {
+        border-color: var(--sd-border-strong);
+    }
+}

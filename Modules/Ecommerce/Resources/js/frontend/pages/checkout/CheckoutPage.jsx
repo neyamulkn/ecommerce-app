@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { formatCurrency } from "@/shared/utils/currencyFormat";
+import useStoreText from "@frontend/hooks/useStoreText";
 
 import { formatVariant } from "../../../formatVariant";
 import { ecommerceStorefrontService } from "../../services/ecommerceStorefrontService";
@@ -34,6 +35,7 @@ const errorMessage = (error) =>
     "Unable to complete checkout. Please try again.";
 
 export default function CheckoutPage() {
+    const t = useStoreText();
     const [checkout, setCheckout] = useState(null);
     const [form, setForm] = useState(emptyForm);
     const [order, setOrder] = useState(null);
@@ -157,7 +159,7 @@ export default function CheckoutPage() {
 
     if (loading) {
         return (
-            <main className="min-h-screen animate-pulse bg-slate-50 px-4 pb-20 pt-32">
+            <main className="min-h-screen animate-pulse bg-slate-50 px-4 pb-20 pt-6">
                 <div className="mx-auto h-[32rem] max-w-6xl rounded-3xl bg-white" />
             </main>
         );
@@ -165,7 +167,7 @@ export default function CheckoutPage() {
 
     if (order) {
         return (
-            <main className="grid min-h-screen place-items-center bg-slate-50 px-4 py-28">
+            <main className="grid min-h-[80svh] place-items-center bg-slate-50 px-4 py-10">
                 <div className="w-full max-w-xl rounded-3xl border border-emerald-200 bg-white p-8 text-center shadow-sm sm:p-12">
                     <CheckCircle2 className="mx-auto text-emerald-500" size={60} />
                     <p className="mt-5 text-sm font-bold uppercase tracking-widest text-emerald-600">
@@ -216,7 +218,7 @@ export default function CheckoutPage() {
 
     if (!checkout) {
         return (
-            <main className="grid min-h-screen place-items-center bg-slate-50 px-4 py-28 text-center">
+            <main className="grid min-h-[70svh] place-items-center bg-slate-50 px-4 py-16 text-center">
                 <div>
                     <PackageCheck className="mx-auto text-slate-300" size={54} />
                     <h1 className="mt-4 text-2xl font-black">Checkout is not available</h1>
@@ -247,19 +249,19 @@ export default function CheckoutPage() {
     const remainingTotal = Math.max(0, Number(checkout.grand_total || 0) - storeCreditApplied);
 
     return (
-        <main className="min-h-screen bg-slate-50 pb-20 pt-24 text-slate-900">
-            <form onSubmit={placeOrder} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <main className="min-h-screen bg-slate-50 pb-32 text-slate-900 lg:pb-20">
+            <form onSubmit={placeOrder} className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-8 lg:px-8">
                 <Link
                     to={checkout.source === "cart" ? "/cart" : "/products"}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-blue-600"
                 >
-                    <ArrowLeft size={17} /> Back
+                    <ArrowLeft size={17} /> {t("Back")}
                 </Link>
-                <div className="mt-5">
-                    <p className="text-sm font-bold uppercase tracking-widest text-blue-600">
-                        Secure checkout
+                <div className="mt-3 sm:mt-5">
+                    <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-blue-600 sm:text-sm">
+                        <LockKeyhole size={13} /> {t("Secure checkout")}
                     </p>
-                    <h1 className="mt-1 text-3xl font-black sm:text-4xl">Complete your order</h1>
+                    <h1 className="mt-1 text-2xl font-black sm:text-4xl">{t("Complete your order")}</h1>
                 </div>
 
                 {error && (
@@ -303,62 +305,70 @@ export default function CheckoutPage() {
                     </div>
                 )}
 
-                <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_390px]">
-                    <div className="space-y-6">
-                        <Section number="1" title="Contact information">
+                <div className="mt-5 grid gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_390px]">
+                    <div className="space-y-4 sm:space-y-6">
+                        <Section number="1" title={t("Contact information")}>
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <Field
-                                    label="Full name"
+                                    label={t("Full name")}
+                                    autoComplete="name"
                                     required
                                     value={form.contact.name}
                                     onChange={(value) => setContact("name", value)}
                                     className="sm:col-span-2"
                                 />
                                 <Field
-                                    label="Email"
+                                    label={t("Email")}
                                     type="email"
+                                    autoComplete="email"
                                     value={form.contact.email}
                                     onChange={(value) => setContact("email", value)}
                                 />
                                 <Field
-                                    label="Phone"
+                                    label={t("Phone")}
+                                    type="tel"
+                                    autoComplete="tel"
                                     value={form.contact.phone}
                                     onChange={(value) => setContact("phone", value)}
                                 />
                             </div>
                             <p className="mt-3 text-xs text-slate-500">
-                                Enter an email or phone number so we can contact you about the
-                                order.
+                                {t("Enter an email or phone number so we can contact you about the order.")}
                             </p>
                         </Section>
 
                         {checkout.requires_shipping && (
-                            <Section number="2" title="Delivery address" icon={<Truck size={20} />}>
+                            <Section number="2" title={t("Delivery address")} icon={<Truck size={20} />}>
                                 <div className="grid gap-4 sm:grid-cols-2">
                                     <Field
-                                        label="Street address"
+                                        label={t("Street address")}
+                                        autoComplete="street-address"
                                         required
                                         value={form.shipping_address.address}
                                         onChange={(value) => setAddress("address", value)}
                                         className="sm:col-span-2"
                                     />
                                     <Field
-                                        label="City"
+                                        label={t("City")}
+                                        autoComplete="address-level2"
                                         value={form.shipping_address.city}
                                         onChange={(value) => setAddress("city", value)}
                                     />
                                     <Field
-                                        label="State / Region"
+                                        label={t("State / Region")}
+                                        autoComplete="address-level1"
                                         value={form.shipping_address.state}
                                         onChange={(value) => setAddress("state", value)}
                                     />
                                     <Field
-                                        label="Postal code"
+                                        label={t("Postal code")}
+                                        autoComplete="postal-code"
                                         value={form.shipping_address.postal_code}
                                         onChange={(value) => setAddress("postal_code", value)}
                                     />
                                     <Field
-                                        label="Country"
+                                        label={t("Country")}
+                                        autoComplete="country-name"
                                         value={form.shipping_address.country}
                                         onChange={(value) => setAddress("country", value)}
                                     />
@@ -368,7 +378,7 @@ export default function CheckoutPage() {
 
                         <Section
                             number={checkout.requires_shipping ? "3" : "2"}
-                            title="Payment method"
+                            title={t("Payment method")}
                             icon={<CreditCard size={20} />}
                         >
                             <div className="space-y-3">
@@ -426,8 +436,8 @@ export default function CheckoutPage() {
                                         {checkout.payment_methods.map((method) => {
                                             const note =
                                                 method.type === "cash"
-                                                    ? "Pay when your order arrives."
-                                                    : "Payment instructions are provided after ordering.";
+                                                    ? t("Pay when your order arrives.")
+                                                    : t("Payment instructions are provided after ordering.");
                                             return (
                                                 <label
                                                     key={method.key}
@@ -445,7 +455,7 @@ export default function CheckoutPage() {
                                                     <span>
                                                         <strong className="block">
                                                             {method.type === "cash"
-                                                                ? "Cash on delivery"
+                                                                ? t("Cash on delivery")
                                                                 : method.name}
                                                         </strong>
                                                         <span className="mt-1 block text-sm text-slate-500">
@@ -540,10 +550,10 @@ export default function CheckoutPage() {
                             </div>
                         </Section>
 
-                        <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                        <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
                             <label className="text-sm font-bold" htmlFor="customer_note">
-                                Order note{" "}
-                                <span className="font-normal text-slate-400">(optional)</span>
+                                {t("Order note")}{" "}
+                                <span className="font-normal text-slate-400">{t("(optional)")}</span>
                             </label>
                             <textarea
                                 id="customer_note"
@@ -555,14 +565,14 @@ export default function CheckoutPage() {
                                         customer_note: event.target.value,
                                     }))
                                 }
-                                placeholder="Delivery instructions or anything we should know"
+                                placeholder={t("Delivery instructions or anything we should know")}
                                 className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                             />
                         </section>
                     </div>
 
-                    <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-28">
-                        <h2 className="text-xl font-black">Order summary</h2>
+                    <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 lg:sticky lg:top-28">
+                        <h2 className="text-lg font-black sm:text-xl">{t("Order summary")}</h2>
                         <div className="mt-5 max-h-72 space-y-4 overflow-y-auto pr-1">
                             {checkout.items.map((item) => (
                                 <div key={item.id} className="flex gap-3">
@@ -620,8 +630,8 @@ export default function CheckoutPage() {
                                 ) : (
                                     <div className="flex gap-2">
                                         <input
-                                            aria-label="Coupon code"
-                                            placeholder="Coupon code"
+                                            aria-label={t("Coupon code")}
+                                            placeholder={t("Coupon code")}
                                             value={couponCode}
                                             disabled={couponBusy || submitting}
                                             onChange={(event) => setCouponCode(event.target.value)}
@@ -636,7 +646,7 @@ export default function CheckoutPage() {
                                             onClick={() => applyCoupon(couponCode)}
                                             className="rounded-lg bg-blue-600 px-3 py-2 font-semibold text-white disabled:opacity-50"
                                         >
-                                            {couponBusy ? "Applying…" : "Apply"}
+                                            {couponBusy ? t("Applying…") : t("Apply")}
                                         </button>
                                     </div>
                                 )}
@@ -652,13 +662,13 @@ export default function CheckoutPage() {
                                 ) : null}
                             </div>
                             <TotalRow
-                                label="Subtotal"
+                                label={t("Subtotal")}
                                 value={checkout.subtotal}
                                 currency={checkout.currency}
                             />
                             {Number(checkout.discount_total) > 0 ? (
                                 <TotalRow
-                                    label="Coupon discount"
+                                    label={t("Coupon discount")}
                                     value={`-${checkout.discount_total}`}
                                     currency={checkout.currency}
                                     accent
@@ -673,7 +683,8 @@ export default function CheckoutPage() {
                                 />
                             ) : null}
                             <TotalRow
-                                label="Shipping"
+                                label={t("Shipping")}
+                                freeLabel={t("Free")}
                                 value={
                                     Number(checkout.shipping_total)
                                         ? checkout.shipping_total
@@ -689,11 +700,12 @@ export default function CheckoutPage() {
                                     accent
                                 />
                             ) : null}
-                            <div className="flex justify-between border-t border-slate-100 pt-4 text-lg font-black">
-                                <span>{storeCreditApplied > 0 ? "Amount due" : "Total"}</span>
-                                <span>{formatCurrency(remainingTotal, checkout.currency)}</span>
-                            </div>
                         </div>
+                        <div className="mt-4 flex items-center gap-3 border-t border-slate-100 pt-4 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-[60] max-lg:mt-0 border-slate-200 bg-white max-lg:px-4 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))] max-lg:pt-3 max-lg:shadow-[0_-6px_20px_-12px_rgba(15,23,42,0.3)] lg:block">
+                            <div className="flex flex-1 flex-col lg:flex-row lg:justify-between lg:text-lg lg:font-black">
+                                <span className="text-xs text-slate-500 lg:text-lg lg:text-[var(--theme-heading)]">{storeCreditApplied > 0 ? t("Amount due") : t("Total")}</span>
+                                <span className="text-lg font-black">{formatCurrency(remainingTotal, checkout.currency)}</span>
+                            </div>
                         <button
                             type="submit"
                             disabled={
@@ -702,12 +714,13 @@ export default function CheckoutPage() {
                                 guestBlocked ||
                                 !checkout.can_place_order
                             }
-                            className="mt-6 w-full rounded-xl bg-blue-600 px-5 py-3.5 font-bold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="h-12 shrink-0 rounded-xl bg-blue-600 px-6 font-bold text-white hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 lg:mt-5 lg:w-full"
                         >
-                            {submitting ? "Placing order..." : "Place order"}
+                            {submitting ? t("Placing order...") : t("Place order")}
                         </button>
+                        </div>
                         <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-slate-500">
-                            <LockKeyhole size={13} /> Price and stock are verified securely.
+                            <LockKeyhole size={13} /> {t("Price and stock are verified securely.")}
                         </p>
                     </aside>
                 </div>
@@ -718,8 +731,8 @@ export default function CheckoutPage() {
 
 function Section({ number, title, icon, children }) {
     return (
-        <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-            <h2 className="mb-5 flex items-center gap-3 text-xl font-black">
+        <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+            <h2 className="mb-4 flex items-center gap-3 text-lg font-black sm:mb-5 sm:text-xl">
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-blue-50 text-sm text-blue-700">
                     {number}
                 </span>
@@ -731,7 +744,7 @@ function Section({ number, title, icon, children }) {
     );
 }
 
-function Field({ label, type = "text", required, value, onChange, className = "" }) {
+function Field({ label, type = "text", required, value, onChange, autoComplete, className = "" }) {
     return (
         <label className={className}>
             <span className="text-sm font-bold">
@@ -741,6 +754,7 @@ function Field({ label, type = "text", required, value, onChange, className = ""
             <input
                 required={required}
                 type={type}
+                autoComplete={autoComplete}
                 value={value || ""}
                 onChange={(event) => onChange(event.target.value)}
                 className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
@@ -749,7 +763,7 @@ function Field({ label, type = "text", required, value, onChange, className = ""
     );
 }
 
-function TotalRow({ label, value, currency, accent }) {
+function TotalRow({ label, value, currency, accent, freeLabel = "Free" }) {
     return (
         <div
             className={`flex justify-between ${accent ? "font-semibold text-emerald-600" : "text-slate-600"}`}
@@ -757,7 +771,7 @@ function TotalRow({ label, value, currency, accent }) {
             <span>{label}</span>
             <span>
                 {typeof value === "string" && value === "Free"
-                    ? value
+                    ? freeLabel
                     : value.startsWith?.("-")
                       ? `-${formatCurrency(value.slice(1), currency)}`
                       : formatCurrency(value, currency)}

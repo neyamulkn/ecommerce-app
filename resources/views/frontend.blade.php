@@ -25,6 +25,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#ffffff">
+    <script>
+        // Color mode before first paint (no light flash): the visitor's pick, else the device setting.
+        // Keep the key and colors in sync with resources/js/frontend/hooks/useColorMode.js.
+        (function () {
+            try {
+                var saved = localStorage.getItem('store-color-mode');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (dark) {
+                    document.documentElement.classList.add('dark');
+                    document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e1525');
+                }
+            } catch (error) {}
+        })();
+    </script>
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
