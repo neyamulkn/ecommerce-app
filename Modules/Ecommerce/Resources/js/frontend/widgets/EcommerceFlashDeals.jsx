@@ -2,9 +2,10 @@ import { Zap } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { useOptionalFrontendSettings } from "@frontend/context/FrontendSettingsContext";
+import useStoreText from "@frontend/hooks/useStoreText";
 
 import DealProductCard, { ProductCardSkeleton } from "../components/storefront/DealProductCard";
-import StoreSection, { ProductGrid, StoreSectionHeading } from "../components/storefront/StoreSection";
+import StoreSection, { ProductRail, StoreSectionHeading } from "../components/storefront/StoreSection";
 import useProductFeed from "../components/storefront/useProductFeed";
 import { dealEndsAt } from "../utils/storefrontDeals";
 import { resolveStorefrontCurrency } from "../utils/storefrontProduct";
@@ -29,7 +30,7 @@ function Countdown({ endsAt, label }) {
             {label}
             {parts.map((part, index) => (
                 <span key={index} className="flex items-center gap-1">
-                    <span className="grid h-8 min-w-8 place-items-center rounded-md bg-slate-900 px-1.5 text-sm font-extrabold tabular-nums text-white">{pad(part)}</span>
+                    <span className="grid h-7 min-w-7 place-items-center rounded-md bg-slate-900 px-1 text-xs font-extrabold tabular-nums text-white sm:h-8 sm:min-w-8 sm:px-1.5 sm:text-sm">{pad(part)}</span>
                     {index < 2 ? <span className="font-extrabold text-slate-900">:</span> : null}
                 </span>
             ))}
@@ -39,6 +40,7 @@ function Countdown({ endsAt, label }) {
 
 /** Page-builder section: on-sale products with the biggest discounts and a countdown to the end of the deal. */
 export default function EcommerceFlashDeals({ data = {} }) {
+    const t = useStoreText();
     const currency = resolveStorefrontCurrency(useOptionalFrontendSettings());
     const limit = Math.max(2, Math.min(Number(data.limit) || 6, 12));
     const { items, loading } = useProductFeed({ on_sale: 1, sort: "discount", category: data.category || undefined, per_page: limit });
@@ -49,14 +51,14 @@ export default function EcommerceFlashDeals({ data = {} }) {
         <StoreSection>
             <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
                 <StoreSectionHeading icon={Zap} title={data.title || "Flash Deals"} badge={data.badge} subtitle={data.subtitle}
-                    linkText={data.linkText} linkUrl={data.linkUrl}>
-                    <Countdown endsAt={data.endsAt} label={data.countdownLabel || "Ending in"} />
+                    linkText={data.linkText} linkUrl={data.linkUrl} stretch>
+                    <Countdown endsAt={data.endsAt} label={data.countdownLabel || t("Ending in")} />
                 </StoreSectionHeading>
-                <ProductGrid columns={6}>
+                <ProductRail columns={6}>
                     {loading
                         ? Array.from({ length: limit }, (_, index) => <ProductCardSkeleton key={index} />)
                         : items.map((product) => <DealProductCard key={product.id} product={product} currency={currency} variant="deal" />)}
-                </ProductGrid>
+                </ProductRail>
             </div>
         </StoreSection>
     );

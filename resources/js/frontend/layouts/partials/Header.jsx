@@ -1,6 +1,7 @@
-import { ChevronDown, Heart, LayoutGrid, Menu, Search, ShoppingCart, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Globe, Heart, LayoutGrid, LogIn, Menu, Search, ShoppingCart, UserRound, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { createPortal } from "react-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import CustomerAccountActions from "@frontend/components/CustomerAccountActions";
 import CustomerHeaderBell from "@frontend/components/CustomerHeaderBell";
@@ -8,16 +9,36 @@ import FrontendLink from "@frontend/components/navigation/FrontendLink";
 import FrontendLogoLink from "@frontend/components/navigation/FrontendLogoLink";
 import { storeIcon } from "@frontend/components/storefront/storeIcons";
 import useFrontendMenu from "@frontend/hooks/useFrontendMenu";
+import useHeaderScrollState from "@frontend/hooks/useHeaderScrollState";
+import useLanguageSwitcher from "@frontend/hooks/useLanguageSwitcher";
+import useStoreText from "@frontend/hooks/useStoreText";
 import useStorefrontCart from "@frontend/hooks/useStorefrontCart";
 import useStorefrontCatalog from "@frontend/hooks/useStorefrontCatalog";
+import useCustomerAccountMenu from "@customerPortal/hooks/useCustomerAccountMenu";
 import { useWishlistCount } from "@frontend/hooks/useWishlist";
 import { formatCurrency } from "@/shared/utils/currencyFormat";
 
 const PRIMARY = "bg-[var(--theme-primary,#2563eb)]";
 
 /** Promo strip: the "Header Top Bar" menu (Menu Builder), shown above the header on wide screens. */
+/** Language picker; shown only when the site has more than one language. */
+function LanguagePicker({ className = "" }) {
+    const { languages, locale, selectLanguage, hasMultipleLanguages } = useLanguageSwitcher();
+    if (!hasMultipleLanguages) return null;
+
+    return (
+        <label className={`relative inline-flex items-center gap-1.5 ${className}`}>
+            <Globe size={14} className="pointer-events-none" />
+            <select value={locale} onChange={(event) => selectLanguage(event.target.value)} aria-label="Language"
+                className="cursor-pointer appearance-none border-0 bg-transparent p-0 pr-1 text-inherit focus:ring-0">
+                {languages.map((language) => <option key={language.code} value={language.code} className="text-slate-900">{language.label}</option>)}
+            </select>
+        </label>
+    );
+}
+
 function TopBar({ items }) {
-    if (items.length === 0) return null;
+    if (items.length === 0) return <div className="hidden justify-end bg-slate-950 px-5 py-2 text-[12px] text-slate-300 md:flex"><LanguagePicker /></div>;
 
     return (
         <div className="hidden bg-slate-950 text-[12px] font-medium text-slate-300 md:block">
@@ -36,6 +57,7 @@ function TopBar({ items }) {
                             {item.label}
                         </FrontendLink>
                     ))}
+                    <LanguagePicker className="hover:text-white" />
                 </div>
             </div>
         </div>
@@ -43,6 +65,7 @@ function TopBar({ items }) {
 }
 
 function SearchForm({ categories, className = "" }) {
+    const t = useStoreText();
     const navigate = useNavigate();
     const [term, setTerm] = useState("");
     const [category, setCategory] = useState("");
@@ -58,16 +81,16 @@ function SearchForm({ categories, className = "" }) {
     return (
         <form onSubmit={submit} role="search"
             className={`flex h-11 items-center overflow-hidden rounded-full border-2 border-[var(--theme-primary,#2563eb)] bg-white ${className}`}>
-            <select value={category} onChange={(event) => setCategory(event.target.value)} aria-label="Search in department"
+            <select value={category} onChange={(event) => setCategory(event.target.value)} aria-label={t("Search in department")}
                 className="hidden h-full max-w-44 border-0 border-r border-slate-200 bg-slate-50 pl-4 pr-8 text-xs font-semibold text-slate-700 focus:ring-0 lg:block">
-                <option value="">All Departments</option>
+                <option value="">{t("All Departments")}</option>
                 {categories.map((item) => <option key={item.id} value={item.slug}>{item.name}</option>)}
             </select>
             <input type="search" value={term} onChange={(event) => setTerm(event.target.value)}
-                placeholder="Search products, brands and categories…" aria-label="Search products"
-                className="h-full min-w-0 flex-1 border-0 bg-transparent px-4 text-sm text-slate-800 placeholder:text-slate-400 focus:ring-0" />
+                placeholder={t("Search products, brands and categories…")} aria-label={t("Search products")} enterKeyHint="search"
+                className="h-full min-w-0 flex-1 border-0 bg-transparent px-4 text-[15px] sm:text-sm text-slate-800 placeholder:text-slate-400 focus:ring-0" />
             <button type="submit" className={`${PRIMARY} mr-1 inline-flex h-9 items-center gap-2 rounded-full px-5 text-sm font-bold text-white hover:opacity-90`}>
-                <Search size={16} /> <span className="hidden sm:inline">Search</span>
+                <Search size={16} /> <span className="hidden sm:inline">{t("Search")}</span>
             </button>
         </form>
     );
@@ -88,6 +111,7 @@ function HeaderIconLink({ to, label, count, children }) {
 
 /** "Browse all categories" button with a two-level category menu. */
 function CategoryMenu({ categories }) {
+    const t = useStoreText();
     const [open, setOpen] = useState(false);
     const ref = useRef(null);
 
@@ -102,11 +126,11 @@ function CategoryMenu({ categories }) {
         <div ref={ref} className="relative shrink-0">
             <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open}
                 className="flex h-12 items-center gap-2.5 bg-black/15 px-5 text-xs font-extrabold uppercase tracking-wide text-white hover:bg-black/25">
-                <LayoutGrid size={17} /> Browse all categories <ChevronDown size={15} className={`transition ${open ? "rotate-180" : ""}`} />
+                <LayoutGrid size={17} /> {t("Browse all categories")} <ChevronDown size={15} className={`transition ${open ? "rotate-180" : ""}`} />
             </button>
             {open ? (
                 <div className="absolute left-0 top-full z-[70] w-72 rounded-b-xl border border-slate-200 bg-white py-2 shadow-2xl">
-                    {categories.length === 0 ? <p className="px-4 py-3 text-sm text-slate-500">No categories yet.</p> : null}
+                    {categories.length === 0 ? <p className="px-4 py-3 text-sm text-slate-500">{t("No categories yet.")}</p> : null}
                     {categories.map((category) => {
                         const Icon = storeIcon(category.icon);
 
@@ -131,7 +155,7 @@ function CategoryMenu({ categories }) {
                         );
                     })}
                     <Link to="/products" onClick={() => setOpen(false)} className="mx-4 mt-2 block border-t border-slate-100 pt-3 text-xs font-bold text-[var(--theme-primary,#2563eb)]">
-                        View all products →
+                        {t("View all products")} →
                     </Link>
                 </div>
             ) : null}
@@ -139,48 +163,130 @@ function CategoryMenu({ categories }) {
     );
 }
 
+/** Phones: a menu drawer that slides in from the left (links, language, account). */
+function MobileDrawer({ open, onClose, menuItems }) {
+    const t = useStoreText();
+    const { customer, firstName } = useCustomerAccountMenu({ includeModuleSections: false });
+
+    useEffect(() => {
+        if (!open) return undefined;
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.body.style.overflow = previous;
+        };
+    }, [open]);
+
+    if (!open) return null;
+
+    // Portalled to <body>: inside the sticky header it would sit under the tab bar.
+    return createPortal(
+        <div className="fixed inset-0 z-[80] lg:hidden" role="dialog" aria-modal="true" aria-label={t("Menu")}>
+            <button type="button" aria-label={t("Close")} onClick={onClose} className="absolute inset-0 bg-slate-950/50 animate-in fade-in duration-200" />
+            <nav className="absolute inset-y-0 left-0 flex w-[84%] max-w-sm flex-col bg-white pt-[env(safe-area-inset-top)] shadow-2xl animate-in slide-in-from-left duration-300">
+                <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
+                    <FrontendLogoLink title="Home" logoClassName="h-8 w-auto" className="min-w-0 text-base font-extrabold text-slate-900" />
+                    <button type="button" onClick={onClose} aria-label={t("Close")} className="grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-600 active:scale-95">
+                        <X size={18} />
+                    </button>
+                </div>
+                <div className="border-b border-slate-100 p-4">
+                    {customer ? (
+                        <Link to="/account" onClick={onClose} className="flex items-center gap-3 rounded-2xl bg-slate-50 p-3 active:scale-[0.98]">
+                            <span className="grid h-11 w-11 place-items-center rounded-full bg-[var(--theme-primary,#2563eb)] text-white"><UserRound size={20} /></span>
+                            <span className="min-w-0 flex-1">
+                                <span className="block truncate text-sm font-extrabold text-slate-900">{t("Hi, {name}", { name: firstName || customer.name || "" })}</span>
+                                <span className="block text-xs text-slate-500">{t("My account")}</span>
+                            </span>
+                            <ChevronRight size={16} className="text-slate-300" />
+                        </Link>
+                    ) : (
+                        <div className="grid grid-cols-2 gap-2">
+                            <Link to="/login" onClick={onClose} className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-800 active:scale-[0.98]">
+                                <LogIn size={16} /> {t("Sign in")}
+                            </Link>
+                            <Link to="/register" onClick={onClose} className="flex h-11 items-center justify-center rounded-xl bg-[var(--theme-primary,#2563eb)] text-sm font-bold text-white active:scale-[0.98]">
+                                {t("Create account")}
+                            </Link>
+                        </div>
+                    )}
+                </div>
+                <div className="flex-1 overflow-y-auto overscroll-contain px-2 py-2">
+                    {menuItems.map((link) => (
+                        <FrontendLink key={link.id} href={link.href} target={link.target} onClick={onClose}
+                            className="flex items-center justify-between rounded-xl px-3 py-3 text-[15px] font-semibold text-slate-800 active:bg-slate-100">
+                            {link.label} <ChevronRight size={16} className="text-slate-300" />
+                        </FrontendLink>
+                    ))}
+                </div>
+                <div className="border-t border-slate-100 px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-sm font-semibold text-slate-600">
+                    <LanguagePicker />
+                </div>
+            </nav>
+        </div>,
+        document.body,
+    );
+}
+
 export default function DefaultHeader() {
+    const t = useStoreText();
     const [open, setOpen] = useState(false);
+    const { pathname } = useLocation();
     const menuItems = useFrontendMenu("header_primary");
     const topItems = useFrontendMenu("header_top");
     const { categories } = useStorefrontCatalog();
     const cart = useStorefrontCart();
     const wishlistCount = useWishlistCount();
+    // Phones: once the page scrolls, the logo row folds away and only the search bar stays on top, like an app.
+    const scrolled = useHeaderScrollState(72);
+
+    useEffect(() => setOpen(false), [pathname]);
 
     return (
-        <header className="sticky top-0 z-50 bg-white shadow-[0_1px_0_rgba(15,23,42,0.08)]">
+        <header className="sticky top-0 z-50 bg-white pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(15,23,42,0.08)]">
             <TopBar items={topItems} />
 
-            <div className="mx-auto flex max-w-[var(--theme-container,1320px)] flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
-                <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label="Toggle navigation"
-                    className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 lg:hidden">
-                    {open ? <X size={20} /> : <Menu size={20} />}
-                </button>
-                <FrontendLogoLink title="Home" logoClassName="h-8 w-auto sm:h-10" className="min-w-0 shrink text-lg font-extrabold text-slate-900" />
-                <SearchForm categories={categories} className="order-last w-full md:order-none md:w-auto md:flex-1" />
-                <div className="ml-auto flex items-center gap-1 md:ml-0">
-                    <CustomerHeaderBell />
-                    <CustomerAccountActions className="hidden sm:flex" />
-                    <HeaderIconLink to="/account/wishlist" label="Wishlist" count={wishlistCount}><Heart size={21} /></HeaderIconLink>
-                    <Link to="/cart" aria-label="Cart" className="flex items-center gap-2.5 rounded-full py-1 pl-1 pr-2 hover:bg-slate-100">
-                        <span className={`${PRIMARY} relative grid h-10 w-10 place-items-center rounded-full text-white`}>
-                            <ShoppingCart size={19} />
-                            <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border-2 border-white bg-rose-500 px-1 text-[10px] font-bold">
-                                {cart.count > 99 ? "99+" : cart.count}
+            <div className={`grid transition-[grid-template-rows] duration-300 lg:grid-rows-[1fr] ${scrolled ? "grid-rows-[0fr]" : "grid-rows-[1fr]"}`}>
+                <div className={`min-h-0 ${scrolled ? "overflow-hidden lg:overflow-visible" : ""}`}>
+                    <div className="mx-auto flex max-w-[var(--theme-container,1320px)] items-center gap-2 px-4 pt-3 sm:px-5 lg:gap-6 lg:py-3.5">
+                        <button type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-label={t("Open menu")}
+                            className="-ml-1.5 grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-700 active:bg-slate-100 lg:hidden">
+                            <Menu size={22} />
+                        </button>
+                        <FrontendLogoLink title="Home" logoClassName="h-8 w-auto sm:h-10" className="min-w-0 shrink text-lg font-extrabold text-slate-900" />
+                        <SearchForm categories={categories} className="hidden flex-1 lg:flex" />
+                        <div className="ml-auto flex items-center gap-1 lg:ml-0">
+                            <CustomerHeaderBell />
+                            <CustomerAccountActions className="hidden lg:flex" />
+                            <span className="hidden lg:inline-flex">
+                                <HeaderIconLink to="/account/wishlist" label={t("Wishlist")} count={wishlistCount}><Heart size={21} /></HeaderIconLink>
                             </span>
-                        </span>
-                        <span className="hidden text-left leading-tight xl:block">
-                            <span className="block text-[11px] font-medium text-slate-500">My cart</span>
-                            <span className="block text-sm font-extrabold text-slate-900">{formatCurrency(cart.subtotal, cart.currency)}</span>
-                        </span>
-                    </Link>
+                            <Link to="/cart" aria-label={t("Cart")} className="hidden items-center gap-2.5 rounded-full py-1 pl-1 pr-2 hover:bg-slate-100 lg:flex">
+                                <span className={`${PRIMARY} relative grid h-10 w-10 place-items-center rounded-full text-white`}>
+                                    <ShoppingCart size={19} />
+                                    <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border-2 border-white bg-rose-500 px-1 text-[10px] font-bold">
+                                        {cart.count > 99 ? "99+" : cart.count}
+                                    </span>
+                                </span>
+                                <span className="hidden text-left leading-tight xl:block">
+                                    <span className="block text-[11px] font-medium text-slate-500">{t("My cart")}</span>
+                                    <span className="block text-sm font-extrabold text-slate-900">{formatCurrency(cart.subtotal, cart.currency)}</span>
+                                </span>
+                            </Link>
+                        </div>
+                    </div>
                 </div>
+            </div>
+
+            <div className="px-4 pb-3 pt-2.5 sm:px-5 lg:hidden">
+                <SearchForm categories={categories} className="w-full" />
             </div>
 
             <div className={`${PRIMARY} hidden lg:block`}>
                 <div className="mx-auto flex max-w-[var(--theme-container,1320px)] items-center gap-2 px-5">
                     <CategoryMenu categories={categories} />
-                    <nav aria-label="Primary navigation" className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                    <nav aria-label={t("Primary navigation")} className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         {menuItems.map((link) => (
                             <FrontendLink key={link.id} href={link.href} target={link.target}
                                 className="whitespace-nowrap rounded-md px-3.5 py-3 text-[13px] font-bold text-white/90 hover:bg-white/10 hover:text-white">
@@ -191,28 +297,7 @@ export default function DefaultHeader() {
                 </div>
             </div>
 
-            {open ? (
-                <nav aria-label="Mobile navigation" className="max-h-[70vh] overflow-y-auto border-t border-slate-200 bg-white px-5 py-3 lg:hidden">
-                    <CustomerAccountActions className="mb-2 sm:hidden" />
-                    {menuItems.map((link) => (
-                        <FrontendLink key={link.id} href={link.href} target={link.target} onClick={() => setOpen(false)}
-                            className="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
-                            {link.label}
-                        </FrontendLink>
-                    ))}
-                    {categories.length ? <p className="mt-3 px-3 text-[11px] font-bold uppercase tracking-wide text-slate-400">Categories</p> : null}
-                    {categories.map((category) => {
-                        const Icon = storeIcon(category.icon);
-
-                        return (
-                            <Link key={category.id} to={`/products?category=${encodeURIComponent(category.slug)}`} onClick={() => setOpen(false)}
-                                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-50">
-                                <Icon size={16} className="text-slate-400" /> {category.name}
-                            </Link>
-                        );
-                    })}
-                </nav>
-            ) : null}
+            <MobileDrawer open={open} onClose={() => setOpen(false)} menuItems={menuItems} />
         </header>
     );
 }

@@ -241,3 +241,32 @@
 .default-theme a {
     transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
+
+/* Storefront: app-like touch feel on phones. */
+html {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Horizontal swipe rail (product and category carousels on phones); `lg:` utilities turn it back into a grid.
+   In the components layer so Tailwind utilities (lg:grid…) win over it. */
+@layer components {
+    .store-rail {
+        display: flex;
+        gap: 0.75rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 1rem;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .store-rail::-webkit-scrollbar {
+        display: none;
+    }
+
+    .store-rail > * {
+        flex: none;
+        scroll-snap-align: start;
+    }
+}

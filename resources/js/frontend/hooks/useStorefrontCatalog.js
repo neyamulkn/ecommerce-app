@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 
 import api from '@frontend/api/axios';
 
-let catalogRequest = null;
-let catalogData = null;
+// Kept on window so the core header and module widgets (separate bundles) share one request per page load.
+const shared = (window.__storefrontCatalog ??= { request: null, data: null });
 
 const buildTree = (categories) => {
     const byParent = new Map();
@@ -17,26 +17,26 @@ const buildTree = (categories) => {
 };
 
 const loadCatalog = () => {
-    catalogRequest ??= api.get('/ecommerce/catalog-options')
+    shared.request ??= api.get('/ecommerce/catalog-options')
         .then((response) => {
             const data = response.data?.data || {};
             const categories = Array.isArray(data.categories) ? data.categories : [];
-            catalogData = { categories: buildTree(categories), brands: Array.isArray(data.brands) ? data.brands : [] };
+            shared.data = { categories: buildTree(categories), flat: categories, brands: Array.isArray(data.brands) ? data.brands : [] };
 
-            return catalogData;
+            return shared.data;
         })
         .catch(() => {
-            catalogRequest = null;
+            shared.request = null;
 
-            return { categories: [], brands: [] };
+            return { categories: [], flat: [], brands: [] };
         });
 
-    return catalogRequest;
+    return shared.request;
 };
 
 /** Store categories (top level, each with its children) and brands, fetched once per page load. */
 export default function useStorefrontCatalog() {
-    const [catalog, setCatalog] = useState(catalogData || { categories: [], brands: [] });
+    const [catalog, setCatalog] = useState(shared.data || { categories: [], flat: [], brands: [] });
 
     useEffect(() => {
         let active = true;

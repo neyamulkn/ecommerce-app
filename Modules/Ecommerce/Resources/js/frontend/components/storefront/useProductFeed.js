@@ -2,11 +2,11 @@ import { useCallback, useEffect, useState } from "react";
 
 import { ecommerceStorefrontService } from "../../services/ecommerceStorefrontService";
 
-/** Published products for a homepage section; loadMore() appends the next page. */
+/** Published products for a homepage section; loadMore() appends the next page. Stays "loading" until enabled. */
 export default function useProductFeed(params, { enabled = true } = {}) {
     const [items, setItems] = useState([]);
     const [meta, setMeta] = useState(null);
-    const [loading, setLoading] = useState(enabled);
+    const [loading, setLoading] = useState(true);
     const [loadingMore, setLoadingMore] = useState(false);
     const [error, setError] = useState("");
     const key = JSON.stringify(params);

@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/newsletter/unsubscribe/{subscriber}', [\App\Http\Controllers\NewsletterUnsubscribeController::class, 'show'])->middleware(['signed', 'throttle:20,1'])->whereNumber('subscriber')->name('newsletter.unsubscribe');
 Route::post('/newsletter/unsubscribe/{subscriber}', [\App\Http\Controllers\NewsletterUnsubscribeController::class, 'store'])->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class)->middleware(['signed', 'throttle:20,1'])->whereNumber('subscriber');
 
+Route::get('/manifest.webmanifest', \App\Http\Controllers\StorefrontManifestController::class)->name('storefront.manifest');
 Route::get('/theme-preview/exit', [ThemePreviewController::class, 'exit'])->name('theme.preview.exit');
 Route::get('/theme-preview/{theme}', ThemePreviewController::class)
     ->middleware('signed')

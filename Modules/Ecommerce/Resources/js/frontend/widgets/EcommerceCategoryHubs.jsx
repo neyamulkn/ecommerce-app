@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 
 import FrontendLink from "@frontend/components/navigation/FrontendLink";
 import { useOptionalFrontendSettings } from "@frontend/context/FrontendSettingsContext";
+import useNearViewport from "@frontend/hooks/useNearViewport";
+import useStoreText from "@frontend/hooks/useStoreText";
 import { formatCurrency } from "@/shared/utils/currencyFormat";
 
 import StoreSection, { StoreSectionHeading } from "../components/storefront/StoreSection";
@@ -12,11 +14,12 @@ import { resolveStorefrontCurrency, resolveStorefrontPrice } from "../utils/stor
 const unitPrice = (product) => Number(resolveStorefrontPrice(product)?.unitPrice || 0);
 
 function FeaturedHub({ data }) {
+    const t = useStoreText();
     const tags = String(data.featuredTags || "").split(",").map((tag) => tag.trim()).filter(Boolean);
 
     return (
         <FrontendLink href={data.featuredLink || "/products"}
-            className="relative flex min-h-[250px] flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-[var(--theme-primary,#2563eb)] p-5 text-white">
+            className="relative flex h-full min-h-[230px] flex-col overflow-hidden rounded-2xl active:scale-[0.99] bg-gradient-to-br from-indigo-600 to-[var(--theme-primary,#2563eb)] p-5 text-white">
             <span className="pointer-events-none absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-white/10" />
             {data.featuredBadge ? <span className="w-fit rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider">{data.featuredBadge}</span> : null}
             <h3 className="mt-3 text-2xl font-extrabold leading-tight">{data.featuredTitle}</h3>
@@ -28,7 +31,7 @@ function FeaturedHub({ data }) {
             ) : null}
             <div className="mt-auto flex items-end justify-between pt-5">
                 {data.featuredPrice ? (
-                    <span className="text-[11px] font-semibold text-white/70">{data.featuredPriceLabel || "Starting at"}
+                    <span className="text-[11px] font-semibold text-white/70">{data.featuredPriceLabel || t("Starting at")}
                         <span className="block text-lg font-extrabold text-amber-300">{data.featuredPrice}</span>
                     </span>
                 ) : <span />}
@@ -38,16 +41,17 @@ function FeaturedHub({ data }) {
     );
 }
 
-function HubCard({ hub, currency }) {
-    const { items, loading } = useProductFeed({ category: hub.category || undefined, sort: "discount", per_page: 3 });
+function HubCard({ hub, currency, enabled }) {
+    const t = useStoreText();
+    const { items, loading } = useProductFeed({ category: hub.category || undefined, sort: "discount", per_page: 3 }, { enabled });
     const link = hub.category ? `/products?category=${encodeURIComponent(hub.category)}` : "/products";
     const from = items.length ? Math.min(...items.map(unitPrice)) : null;
 
     return (
-        <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-4">
             <div className="flex items-baseline justify-between gap-2">
                 <h3 className="truncate text-sm font-extrabold text-slate-900">{hub.title}</h3>
-                {from !== null ? <span className="shrink-0 text-[11px] font-bold text-rose-500">From {formatCurrency(from, currency)}</span> : null}
+                {from !== null ? <span className="shrink-0 text-[11px] font-bold text-rose-500">{t("From {price}", { price: formatCurrency(from, currency) })}</span> : null}
             </div>
             <div className="mt-4 grid grid-cols-3 gap-2">
                 {(loading ? Array.from({ length: 3 }, () => null) : items).map((product, index) => (
@@ -62,7 +66,7 @@ function HubCard({ hub, currency }) {
                 ))}
             </div>
             <Link to={link} className="mt-auto flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-bold text-slate-600 hover:text-[var(--theme-primary,#2563eb)]">
-                {hub.linkText || `Explore ${hub.title}`} <ChevronRight size={15} />
+                {hub.linkText || t("Explore {name}", { name: hub.title })} <ChevronRight size={15} />
             </Link>
         </div>
     );
@@ -70,15 +74,18 @@ function HubCard({ hub, currency }) {
 
 /** Page-builder section: a featured category banner beside category cards that preview their top products. */
 export default function EcommerceCategoryHubs({ data = {} }) {
+    const t = useStoreText();
     const currency = resolveStorefrontCurrency(useOptionalFrontendSettings());
     const hubs = (Array.isArray(data.hubs) ? data.hubs : []).filter((hub) => hub?.title).slice(0, 3);
+    const { ref, enabled } = useNearViewport();
 
     return (
-        <StoreSection>
-            <StoreSectionHeading title={data.title || "Explore popular hubs"} subtitle={data.subtitle} linkText={data.linkText} linkUrl={data.linkUrl} />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.15fr_repeat(3,minmax(0,1fr))]">
+        <StoreSection sectionRef={ref}>
+            <StoreSectionHeading title={data.title || t("Explore popular hubs")} subtitle={data.subtitle} linkText={data.linkText} linkUrl={data.linkUrl} />
+            {/* Phones: swipe through the hubs; wide screens: one row. */}
+            <div className="store-rail -mx-4 px-4 sm:-mx-5 sm:px-5 lg:mx-0 lg:grid lg:grid-cols-[1.15fr_repeat(3,minmax(0,1fr))] lg:gap-4 lg:overflow-visible lg:px-0 [&>*]:w-[82%] sm:[&>*]:w-[46%] lg:[&>*]:w-auto">
                 {data.featuredTitle ? <FeaturedHub data={data} /> : null}
-                {hubs.map((hub, index) => <HubCard key={`${hub.category}-${index}`} hub={hub} currency={currency} />)}
+                {hubs.map((hub, index) => <HubCard key={`${hub.category}-${index}`} hub={hub} currency={currency} enabled={enabled} />)}
             </div>
         </StoreSection>
     );
