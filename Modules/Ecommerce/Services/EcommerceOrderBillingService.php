@@ -5,11 +5,11 @@ namespace Modules\Ecommerce\Services;
 use App\Models\Invoice;
 use App\Services\Invoice\InvoiceManager;
 use App\Support\AddressFormatter;
-use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Event;
 use Modules\Ecommerce\Models\EcommerceOrder;
 use Modules\Ecommerce\Models\EcommerceOrderItem;
 use Modules\Ecommerce\Models\EcommerceReturnItem;
+use Modules\Ecommerce\Support\OrderItemVariantLabel;
 
 class EcommerceOrderBillingService
 {
@@ -111,14 +111,7 @@ class EcommerceOrderBillingService
     public function syncAfterItemCancellation(EcommerceOrder $order): ?Invoice
     {
         $order->loadMissing('items');
-        $refundedReturns = EcommerceReturnItem::query()
-            ->join('ecommerce_returns', 'ecommerce_returns.id', '=', 'ecommerce_return_items.return_id')
-            ->where('ecommerce_returns.order_id', $order->id)
-            ->where('ecommerce_returns.status', 'completed')
-            ->where('ecommerce_returns.refunded_amount', '>', 0)
-            ->groupBy('ecommerce_return_items.order_item_id')
-            ->selectRaw('ecommerce_return_items.order_item_id, SUM(ecommerce_return_items.quantity) as returned')
-            ->pluck('returned', 'order_item_id');
+        $refundedReturns = EcommerceReturnItem::refundedQuantitiesForOrder($order->id);
         $activeItems = $order->items->map(function (EcommerceOrderItem $item) use ($refundedReturns): array {
             $quantity = max(0, (int) $item->quantity - (int) $item->cancelled_quantity - (int) ($refundedReturns[$item->id] ?? 0));
 
@@ -234,45 +227,11 @@ class EcommerceOrderBillingService
         }
 
         if ($item->variant_snapshot) {
-            $parts[] = collect($item->variant_snapshot)
-                ->map(fn ($option, $key): ?string => $this->variantOptionDescription($option, $key))
-                ->filter()
-                ->implode(', ');
+            $parts[] = OrderItemVariantLabel::from($item->variant_snapshot);
         }
 
         $description = collect($parts)->filter();
 
         return $description->isEmpty() ? null : $description->implode(' | ');
-    }
-
-    private function variantOptionDescription(mixed $option, mixed $key): ?string
-    {
-        if (! is_array($option)) {
-            if (! is_scalar($option)) {
-                return null;
-            }
-
-            return is_string($key)
-                ? Str::headline($key).': '.(string) $option
-                : (string) $option;
-        }
-
-        $label = $option['attributeName']
-            ?? $option['attribute_name']
-            ?? $option['attribute']
-            ?? $option['attributeId']
-            ?? (is_string($key) ? $key : null);
-        $rawValue = $option['value'] ?? $option['name'] ?? $option['label'] ?? null;
-        $value = is_array($rawValue)
-            ? ($rawValue['name'] ?? $rawValue['label'] ?? $rawValue['value'] ?? $rawValue['id'] ?? null)
-            : $rawValue;
-
-        if (! is_scalar($value) || trim((string) $value) === '') {
-            return null;
-        }
-
-        return $label
-            ? Str::headline((string) $label).': '.trim((string) $value)
-            : trim((string) $value);
     }
 }

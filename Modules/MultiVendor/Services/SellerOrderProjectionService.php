@@ -6,6 +6,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Modules\Ecommerce\Models\EcommerceOrder;
 use Modules\Ecommerce\Models\EcommerceOrderItem;
+use Modules\Ecommerce\Models\EcommerceReturnItem;
 use Modules\MultiVendor\Models\SellerOrder;
 
 class SellerOrderProjectionService
@@ -62,7 +63,7 @@ class SellerOrderProjectionService
                 return;
             }
             $groups = $items->groupBy(fn (EcommerceOrderItem $item): int => $snapshots[$item->id]['seller_id']);
-            $returned = $this->refundedReturnQuantities($order);
+            $returned = EcommerceReturnItem::refundedQuantitiesForOrder($order->id);
             $now = now();
             $rows = $groups->map(function (Collection $sellerItems, int|string $sellerId) use ($order, $now, $snapshots, $returned): array {
                 $orderCancelled = $order->order_status === 'cancelled';
@@ -124,20 +125,6 @@ class SellerOrderProjectionService
     }
 
     /** @return array<int, int> order item id => units returned in completed, refunded returns */
-    private function refundedReturnQuantities(EcommerceOrder $order): array
-    {
-        return DB::table('ecommerce_return_items')
-            ->join('ecommerce_returns', 'ecommerce_returns.id', '=', 'ecommerce_return_items.return_id')
-            ->where('ecommerce_returns.order_id', $order->id)
-            ->where('ecommerce_returns.status', 'completed')
-            ->where('ecommerce_returns.refunded_amount', '>', 0)
-            ->groupBy('ecommerce_return_items.order_item_id')
-            ->selectRaw('ecommerce_return_items.order_item_id, SUM(ecommerce_return_items.quantity) as returned')
-            ->pluck('returned', 'order_item_id')
-            ->map(fn ($quantity): int => (int) $quantity)
-            ->all();
-    }
-
     /** A seller's part shows its own returns; a seller whose items all stayed with the customer stays completed. */
     private function sellerStatus(EcommerceOrder $order, int $activeQuantity, int $returnedQuantity): string
     {

@@ -8,6 +8,7 @@ use App\Services\NotificationSettingsService;
 use App\Support\EmailBrand;
 use Illuminate\Support\Facades\Log;
 use Modules\Ecommerce\Models\EcommerceOrder;
+use Modules\Ecommerce\Support\OrderEmailSummary;
 use Throwable;
 
 class EcommerceOrderNotifier
@@ -22,9 +23,10 @@ class EcommerceOrderNotifier
         $this->send(
             $order,
             'order_placed',
-            'Order received',
-            "We received order {$order->order_number} and will keep you updated.",
+            'Thanks for your order',
+            "We received order {$order->order_number} and will keep you updated at every step.",
             $this->channels('orders', 'order_received'),
+            ['summary' => ['payment_instructions' => true]],
         );
         $this->sendTeam(
             $order,
@@ -99,12 +101,18 @@ class EcommerceOrderNotifier
     public function fulfillmentChanged(EcommerceOrder $order, string $shipmentNumber, string $status): void
     {
         $label = str($status)->replace('_', ' ')->title();
+        [$title, $message] = match ($status) {
+            'shipped' => ['Your order is on the way', "Order {$order->order_number} has been shipped (shipment {$shipmentNumber})."],
+            'delivered' => ['Your order was delivered', "Order {$order->order_number} was delivered. Thank you for shopping with us."],
+            default => ["Shipment {$label}", "Shipment {$shipmentNumber} for order {$order->order_number} is now {$label}."],
+        };
         $this->send(
             $order,
             'fulfillment_changed',
-            "Shipment {$label}",
-            "Shipment {$shipmentNumber} for order {$order->order_number} is now {$label}.",
+            $title,
+            $message,
             $this->channels('fulfillment', $status),
+            ['summary' => ['shipment_number' => $shipmentNumber]],
         );
     }
 
@@ -309,14 +317,30 @@ class EcommerceOrderNotifier
                 return;
             }
 
+            $brand = EmailBrand::details();
+            $returnNumber = $extraData['return_number'] ?? null;
+            // The order summary costs a few queries, so it is built only when an email goes out.
+            $summary = in_array('email', $channels, true) && ! $returnNumber
+                ? OrderEmailSummary::for(
+                    $order,
+                    withPaymentInstructions: (bool) data_get($extraData, 'summary.payment_instructions', false),
+                    shipmentNumber: data_get($extraData, 'summary.shipment_number'),
+                )
+                : null;
+            $smsText = trim((string) ($extraData['sms_message'] ?? $message));
+            $trackingUrl = data_get($summary, 'shipment.trackingUrl');
+            if ($trackingUrl) {
+                $smsText .= ' Track: '.$trackingUrl;
+            }
+
             $orderUrl = $userId ? url('/account/orders/'.$order->id) : url('/');
             $orderRoute = $userId ? '/account/orders/'.$order->id : '/';
-            $returnNumber = $extraData['return_number'] ?? null;
             $emailView = $returnNumber
                 ? 'emails.ecommerce-return-update'
                 : 'emails.ecommerce-order-update';
             $emailData = [
-                ...EmailBrand::details(),
+                ...$brand,
+                'summary' => $summary,
                 'title' => $title,
                 'message' => $message,
                 'customerName' => $order->customer_name ?: 'Customer',
@@ -349,7 +373,7 @@ class EcommerceOrderNotifier
                         : 'ecommerce.order_update',
                     'email_template' => $emailView,
                     'email_template_data' => $emailData,
-                    'sms_message' => $extraData['sms_message'] ?? null,
+                    'sms_message' => trim(($brand['siteName'] ?? '').': '.$smsText, ': '),
                     'notification_usage' => 'transactional',
                 ],
                 channels: $channels,

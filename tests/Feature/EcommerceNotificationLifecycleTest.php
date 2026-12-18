@@ -8,12 +8,14 @@ use App\Models\InstalledPackage;
 use App\Models\Notification;
 use App\Models\NotificationDelivery;
 use App\Models\NotificationUser;
+use App\Models\PaymentMethod;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\NotificationSettingsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\View;
 use Modules\Ecommerce\Models\EcommerceOrder;
 use Modules\Ecommerce\Providers\EcommerceServiceProvider;
 use Modules\Ecommerce\Services\EcommerceOrderLifecycleService;
@@ -269,6 +271,82 @@ class EcommerceNotificationLifecycleTest extends TestCase
 
         $this->assertSame(NotificationDelivery::STATUS_PENDING, $delivery->status);
         $this->assertSame('guest@example.com', data_get($delivery->payload, 'email_to'));
+    }
+
+    public function test_order_placed_email_lists_items_totals_and_how_to_pay(): void
+    {
+        Queue::fake();
+        $this->configureCustomerChannels();
+        PaymentMethod::query()->updateOrCreate(['key' => 'cash'], [
+            'name' => 'Cash on delivery',
+            'is_active' => true,
+            'configuration' => ['type' => 'cash', 'checkout_instructions' => 'Pay the courier when the parcel arrives.'],
+        ]);
+        $order = $this->guestOrder();
+        $order->items()->create([
+            'product_name' => 'Trail Running Shoes',
+            'variant_snapshot' => [['attributeName' => 'Size', 'value' => ['name' => '42']]],
+            'quantity' => 2,
+            'regular_unit_price' => 60,
+            'unit_price' => 50,
+            'line_total' => 100,
+        ]);
+
+        app(EcommerceOrderNotifier::class)->orderPlaced($order);
+
+        $payload = $this->deliveryPayload('ecommerce_order_placed', 'email');
+        $html = View::make($payload['email_template'], $payload['email_template_data'])->render();
+
+        $this->assertStringContainsString('Thanks for your order', $html);
+        $this->assertStringContainsString('Trail Running Shoes', $html);
+        $this->assertStringContainsString('Size: 42', $html);
+        $this->assertStringContainsString('How to pay', $html);
+        $this->assertStringContainsString('Pay the courier when the parcel arrives.', $html);
+        $this->assertStringContainsString(format_currency(100, 'BDT'), $html);
+
+        $sms = $this->deliveryPayload('ecommerce_order_placed', 'sms')['sms_message'];
+        $this->assertStringContainsString('EC-GUEST-NOTIFY', $sms);
+        $this->assertStringNotContainsString('<', $sms);
+    }
+
+    public function test_shipped_email_shows_courier_and_tracking_link(): void
+    {
+        Queue::fake();
+        $this->configureCustomerChannels();
+        $settings = app(NotificationSettingsService::class);
+        $settings->updateEventRule('ecommerce', 'fulfillment', 'shipped', 'email', true);
+        $settings->updateEventRule('ecommerce', 'fulfillment', 'shipped', 'sms', true);
+        $order = $this->guestOrder();
+        $order->shipments()->create([
+            'shipment_number' => 'SHP-NOTIFY-1',
+            'status' => 'shipped',
+            'courier_name' => 'Pathao Courier',
+            'tracking_number' => 'PTH-123',
+            'tracking_url' => 'https://courier.example.com/track/PTH-123',
+        ]);
+
+        app(EcommerceOrderNotifier::class)->fulfillmentChanged($order, 'SHP-NOTIFY-1', 'shipped');
+
+        $payload = $this->deliveryPayload('ecommerce_fulfillment_changed', 'email');
+        $html = View::make($payload['email_template'], $payload['email_template_data'])->render();
+
+        $this->assertStringContainsString('Your order is on the way', $html);
+        $this->assertStringContainsString('Pathao Courier', $html);
+        $this->assertStringContainsString('PTH-123', $html);
+        $this->assertStringContainsString('https://courier.example.com/track/PTH-123', $html);
+        $this->assertStringContainsString(
+            'Track: https://courier.example.com/track/PTH-123',
+            $this->deliveryPayload('ecommerce_fulfillment_changed', 'sms')['sms_message'],
+        );
+    }
+
+    private function deliveryPayload(string $type, string $channel): array
+    {
+        return (array) NotificationDelivery::query()
+            ->whereHas('notification', fn ($query) => $query->where('type', $type))
+            ->where('channel', $channel)
+            ->firstOrFail()
+            ->payload;
     }
 
     private function customerOrder(): array
