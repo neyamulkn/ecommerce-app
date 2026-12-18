@@ -86,12 +86,12 @@ export default function PasswordRecovery() {
             <PageTitle>{isReset ? "Reset Password" : "Forgot Password"}</PageTitle>
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_70%,#d9ebff_0,transparent_42%)]" aria-hidden="true" />
             <img
-                src="/assets/images/login/travel-illustration.png"
+                src="/assets/images/login/store-scene.svg"
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute right-[-80px] bottom-[-80px] hidden h-[500px] w-auto opacity-15 lg:block"
-                width="700"
-                height="765"
+                className="pointer-events-none absolute right-[-120px] bottom-[-60px] hidden h-[520px] w-auto opacity-20 lg:block"
+                width="1672"
+                height="941"
                 loading="lazy"
             />
             <div className="relative w-full max-w-[460px]">

@@ -158,7 +158,7 @@ export default function Login({ initialMode = "login" }) {
         <main className="relative isolate min-h-svh overflow-hidden bg-[#edf6fb] text-slate-900">
             <PageTitle>{mode === "forgot" ? "Forgot Password" : "Login"}</PageTitle>
             <img
-                src="/assets/images/login/travel-scene-v2.jpg"
+                src="/assets/images/login/store-scene.svg"
                 alt=""
                 className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[58%_center] opacity-75 lg:object-center lg:opacity-90"
                 width="1672"
