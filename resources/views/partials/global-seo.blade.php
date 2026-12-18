@@ -8,7 +8,7 @@
     $siteName = data_get($siteSettings, 'site_name', config('app.name'));
     $favicon = trim((string) (
         data_get($frontendSettings ?? [], 'branding_settings.favicon')
-        ?: '/upload/images/logo/fav-icon.svg'
+        ?: '/assets/images/logo/fav-icon.svg'
     ));
     $title = data_get($routeSeo, 'title') ?: data_get($pageSeo, 'title') ?: data_get($seoSettings, 'default_meta_title') ?: $siteName;
     $description = data_get($routeSeo, 'description') ?: data_get($pageSeo, 'description') ?: data_get($seoSettings, 'default_meta_description', '');

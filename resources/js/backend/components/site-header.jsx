@@ -11,7 +11,7 @@ export function SiteHeader() {
         <header className="flex h-(--header-height) fixed block w-full bg-white z-50 top-0 left-0 shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
             <div className="flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6">
                 <div className="flex w-62 justify-between items-center">
-                    <img src="/upload/images/logo/logo.svg" width={90} />
+                    <img src="/assets/images/logo/main-logo.svg" alt="Ecommerce ERP" width={120} />
                     <SidebarTrigger className="-ml-1" />
                 </div>
                 <Separator

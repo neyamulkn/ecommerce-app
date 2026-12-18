@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="GoFly">
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" role="img" aria-label="Ecommerce ERP">
     <defs>
-        <linearGradient id="installer-logo-gradient" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#4f46e5"/>
-            <stop offset="1" stop-color="#14b8a6"/>
+        <linearGradient id="ecom-favicon-mark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4F46E5"/>
+            <stop offset="1" stop-color="#14B8A6"/>
         </linearGradient>
     </defs>
-    <rect width="48" height="48" rx="12" fill="url(#installer-logo-gradient)"/>
-    <path d="M10 27 38 11l-8 29-6.8-10.2L10 27Z" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect width="48" height="48" rx="12" fill="url(#ecom-favicon-mark)"/>
+    <path d="M13 17h22l-1.9 21a2.8 2.8 0 0 1-2.8 2.5H17.7a2.8 2.8 0 0 1-2.8-2.5L13 17Z" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M18.5 20v-4a5.5 5.5 0 0 1 11 0v4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
 </svg>
