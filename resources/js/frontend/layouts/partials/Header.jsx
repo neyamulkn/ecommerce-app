@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, Globe, Heart, LayoutGrid, LogIn, Menu, Moon, Search, ShoppingCart, Sun, UserRound, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Globe, Heart, LayoutGrid, Menu, Moon, Search, ShoppingCart, Sun, UserRound, X } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -213,8 +213,9 @@ function MobileDrawer({ open, onClose, menuItems }) {
                         <X size={18} />
                     </button>
                 </div>
-                <div className="border-b border-slate-100 p-4">
-                    {customer ? (
+                {/* Guests sign in from the account icon in the header, so the drawer only greets signed-in customers. */}
+                {customer ? (
+                    <div className="border-b border-slate-100 p-4">
                         <Link to="/account" onClick={onClose} className="flex items-center gap-3 rounded-2xl bg-slate-50 p-3 active:scale-[0.98]">
                             <span className="grid h-11 w-11 place-items-center rounded-full bg-[var(--theme-primary,#2563eb)] text-white"><UserRound size={20} /></span>
                             <span className="min-w-0 flex-1">
@@ -223,17 +224,8 @@ function MobileDrawer({ open, onClose, menuItems }) {
                             </span>
                             <ChevronRight size={16} className="text-slate-300" />
                         </Link>
-                    ) : (
-                        <div className="grid grid-cols-2 gap-2">
-                            <Link to="/login" onClick={onClose} className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-800 active:scale-[0.98]">
-                                <LogIn size={16} /> {t("Sign in")}
-                            </Link>
-                            <Link to="/register" onClick={onClose} className="flex h-11 items-center justify-center rounded-xl bg-[var(--theme-primary,#2563eb)] text-sm font-bold text-white active:scale-[0.98]">
-                                {t("Create account")}
-                            </Link>
-                        </div>
-                    )}
-                </div>
+                    </div>
+                ) : null}
                 <div className="flex-1 overflow-y-auto overscroll-contain px-2 py-2">
                     {menuItems.map((link) => (
                         <FrontendLink key={link.id} href={link.href} target={link.target} onClick={onClose}
@@ -290,7 +282,11 @@ export default function DefaultHeader() {
                 <div className="ml-auto flex items-center gap-1 lg:ml-0">
                     <ColorModeToggle />
                     <CustomerHeaderBell />
-                    <CustomerAccountActions className="hidden lg:flex" />
+                    {/* Phones: cart and account icons sit in the top row, like the desktop header. */}
+                    <span className="flex items-center lg:hidden">
+                        <HeaderIconLink to="/cart" label={t("Cart")} count={cart.count}><ShoppingCart size={21} /></HeaderIconLink>
+                        <HeaderIconLink to="/account" label={t("Account")}><UserRound size={21} /></HeaderIconLink>
+                    </span>
                     <span className="hidden lg:inline-flex">
                         <HeaderIconLink to="/account/wishlist" label={t("Wishlist")} count={wishlistCount}><Heart size={21} /></HeaderIconLink>
                     </span>
@@ -307,6 +303,8 @@ export default function DefaultHeader() {
                             <span className="block text-sm font-extrabold text-slate-900">{formatCurrency(cart.subtotal, cart.currency)}</span>
                         </span>
                     </Link>
+                    {/* Account always sits at the far right. */}
+                    <CustomerAccountActions className="hidden lg:flex" />
                 </div>
             </div>
 

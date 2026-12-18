@@ -1,8 +1,8 @@
-import { ChevronDown, LogIn, LogOut, UserRound } from "lucide-react";
+import { ChevronDown, LogOut, UserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { useOptionalFrontendSettings } from "@frontend/context/FrontendSettingsContext";
+import useStoreText from "@frontend/hooks/useStoreText";
 
 import { portalIcon } from "@customerPortal/components/portalIcons";
 import useCustomerAccountMenu from "@customerPortal/hooks/useCustomerAccountMenu";
@@ -12,9 +12,7 @@ export default function CustomerAccountActions({ className = "" }) {
     const [open, setOpen] = useState(false);
     const [signingOut, setSigningOut] = useState(false);
     const { customer, firstName, shortcuts, accountLinks, signOut } = useCustomerAccountMenu({ includeModuleSections: open });
-    const frontendSettings = useOptionalFrontendSettings();
-    const registrationEnabled =
-        frontendSettings?.settings?.customer_portal?.registration?.enabled !== false;
+    const t = useStoreText();
 
     useEffect(() => {
         const close = (event) => {
@@ -51,21 +49,20 @@ export default function CustomerAccountActions({ className = "" }) {
 
     if (!customer) {
         return (
-            <div className={`flex items-center gap-2 ${className}`}>
+            <div className={`items-center ${className}`}>
                 <Link
                     to="/login"
-                    className="inline-flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-[var(--theme-text)] hover:bg-slate-50 hover:text-[var(--theme-primary)]"
+                    aria-label={t("Sign in")}
+                    className="group inline-flex items-center gap-2.5 rounded-xl px-1.5 py-1 text-[var(--theme-heading)] hover:text-[var(--theme-primary)]"
                 >
-                    <LogIn size={18} /> <span className="hidden sm:inline">Sign in</span>
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--theme-border)] bg-white text-[var(--theme-primary)] transition group-hover:border-[var(--theme-primary)]">
+                        <UserRound size={19} />
+                    </span>
+                    <span className="hidden flex-col leading-tight sm:flex">
+                        <span className="text-xs font-medium text-slate-500">{t("Sign in")}</span>
+                        <span className="text-sm font-extrabold">{t("My account")}</span>
+                    </span>
                 </Link>
-                {registrationEnabled ? (
-                    <Link
-                        to="/register"
-                        className="hidden h-10 items-center rounded-lg bg-[var(--theme-primary)] px-4 text-sm font-bold text-white hover:opacity-90 md:inline-flex"
-                    >
-                        Create account
-                    </Link>
-                ) : null}
             </div>
         );
     }

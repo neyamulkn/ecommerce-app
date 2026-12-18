@@ -1,4 +1,4 @@
-import { Save, RotateCcw, Settings2, ShieldCheck, ShoppingCart } from "lucide-react";
+import { LayoutGrid, Save, RotateCcw, Settings2, ShieldCheck, ShoppingCart } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import useCan from "@backend/hooks/useCan";
@@ -7,6 +7,7 @@ import { toastNotify } from "@backend/utils/toast";
 import { ecommerceSettingsService } from "../../services/ecommerceSettingsService";
 import { NumberField, SettingCard, Toggle } from "./components/EcommerceSettingControls";
 import OrderWorkflowSettings from "./components/OrderWorkflowSettings";
+import ProductCardSettings from "./components/ProductCardSettings";
 
 const tabs = [
     {
@@ -20,6 +21,12 @@ const tabs = [
         label: "Cancellations & returns",
         description: "Simple self-service rules and return window.",
         icon: RotateCcw,
+    },
+    {
+        id: "product_card",
+        label: "Product card",
+        description: "What product cards show in the shop and how they look.",
+        icon: LayoutGrid,
     },
 ];
 
@@ -77,7 +84,7 @@ export default function EcommerceSettingsTabs() {
                             Ecommerce settings
                         </h1>
                         <p className="mt-1 text-sm text-slate-500">
-                            Configure the order lifecycle, returns and customer updates.
+                            Configure the order lifecycle, returns, customer updates and product cards.
                         </p>
                     </div>
                 </div>
@@ -126,6 +133,13 @@ export default function EcommerceSettingsTabs() {
                     <div className="p-4 md:p-6">
                         {activeTab === "orders" && (
                             <OrderWorkflowSettings
+                                settings={settings}
+                                canEdit={canEdit}
+                                updateSection={updateSection}
+                            />
+                        )}
+                        {activeTab === "product_card" && (
+                            <ProductCardSettings
                                 settings={settings}
                                 canEdit={canEdit}
                                 updateSection={updateSection}

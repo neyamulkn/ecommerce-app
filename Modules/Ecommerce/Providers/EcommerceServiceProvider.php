@@ -3,7 +3,10 @@
 namespace Modules\Ecommerce\Providers;
 
 use App\Models\Customer;
+use App\Contracts\PublicSettingsProvider;
 use App\Models\InstalledPackage;
+use App\Services\CacheManagementService;
+use Modules\Ecommerce\Services\EcommercePublicSettings;
 use App\Models\Invoice;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Event;
@@ -19,6 +22,7 @@ class EcommerceServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__.'/../Config/config.php', 'ecommerce');
+        $this->app->tag([EcommercePublicSettings::class], PublicSettingsProvider::TAG);
         config()->set(
             'notification_events.modules.ecommerce',
             config('ecommerce.notification_events', []),
@@ -50,6 +54,8 @@ class EcommerceServiceProvider extends ServiceProvider
         InstalledPackage::saved(function (InstalledPackage $module): void {
             if ($module->slug === 'ecommerce') {
                 EcommerceSettingsService::forgetSharedCache();
+                // The storefront's site settings carry the product card settings: let browsers refresh them.
+                CacheManagementService::touchSettingsVersion();
             }
         });
         InstalledPackage::deleted(function (InstalledPackage $module): void {

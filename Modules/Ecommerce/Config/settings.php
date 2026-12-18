@@ -40,6 +40,27 @@ return [
     'cancellations' => [
         'customer_requests_enabled' => true,
     ],
+    // Storefront product card look (Ecommerce settings → Product card). Keys mirror Resources/js/productCardSettings.js.
+    'product_card' => [
+        'preset' => 'standard',
+        'show_discount_badge' => true,
+        'show_wishlist' => true,
+        'show_brand' => false,
+        'show_rating' => true,
+        'show_review_count' => true,
+        'show_compare_price' => true,
+        'show_savings' => false,
+        'low_stock' => 'offers',
+        'show_add_to_cart' => true,
+        'image_ratio' => 'square',
+        'image_fit' => 'cover',
+        'corners' => 'rounded',
+        'surface' => 'border',
+        'hover' => 'lift',
+        'title_lines' => 2,
+        'button_style' => 'outline',
+        'button_text' => '',
+    ],
     'returns' => [
         'customer_requests_enabled' => true,
         'return_window_days' => 14,

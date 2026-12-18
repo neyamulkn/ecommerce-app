@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\PublicSettingsProvider;
 use App\Models\Currency;
 use App\Models\Language;
 use App\Models\Menu;
@@ -76,6 +77,10 @@ class FrontendSettingsService
             Menu::LOCATION_HEADER_PRIMARY => $this->menus->publicByLocation(Menu::LOCATION_HEADER_PRIMARY),
             Menu::LOCATION_HEADER_TOP => $this->menus->publicByLocation(Menu::LOCATION_HEADER_TOP),
         ];
+        // Module settings for visitors (e.g. Ecommerce product card); see PublicSettingsProvider.
+        foreach (app()->tagged(PublicSettingsProvider::TAG) as $provider) {
+            $settings = array_replace($settings, $provider->publicSettings());
+        }
         $settings['_cache_versions'] = array_replace(
             is_array($settings['_cache_versions'] ?? null) ? $settings['_cache_versions'] : [],
             [
