@@ -322,7 +322,7 @@ export default function ProductDetailsPage() {
             await ecommerceStorefrontService.addToCart(cartPayload());
             setCartMessageError(false);
             setCartMessage(quantity === 1 ? t("1 item added to your cart.") : t("{count} items added to your cart.", { count: quantity }));
-            window.dispatchEvent(new CustomEvent("ecommerce:cart-updated"));
+            window.dispatchEvent(new CustomEvent("ecommerce:cart-updated", { detail: { added: true } }));
         } catch (requestError) {
             setCartMessageError(true);
             setCartMessage(requestError.response?.data?.message || t("Unable to update your cart."));

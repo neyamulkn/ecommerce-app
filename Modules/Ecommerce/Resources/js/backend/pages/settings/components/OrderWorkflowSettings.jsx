@@ -88,6 +88,14 @@ export default function OrderWorkflowSettings({ settings, canEdit, updateSection
                             disabled={!canEdit}
                             onChange={(value) => updateSection("checkout", "checkout_session_minutes", value)}
                         />
+                        <OptionalAmountField
+                            label="Free shipping from"
+                            note="Orders at or above this amount ship free, and the cart shows how much is left. Leave empty to turn it off."
+                            placeholder="Off"
+                            value={settings.checkout.free_shipping_minimum}
+                            disabled={!canEdit}
+                            onChange={(value) => updateSection("checkout", "free_shipping_minimum", value)}
+                        />
                     </SettingCard>
                 </div>
             </WorkflowSection>

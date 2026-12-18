@@ -88,7 +88,7 @@ class EcommerceCheckoutService
                     $item->quantity,
                 ));
 
-                $session->update(['cart_id' => $cart->id]);
+                $session->update(['cart_id' => $cart->id, 'coupon_code' => $cart->coupon_code]);
                 $items->each(fn (EcommerceCartItem $item) => $session->items()->create([
                     'cart_item_id' => $item->id,
                     'configuration' => $item->configuration,
@@ -125,7 +125,17 @@ class EcommerceCheckoutService
             return $session;
         });
 
-        return $this->summary($session, $request, $rawToken);
+        try {
+            return $this->summary($session, $request, $rawToken);
+        } catch (ValidationException $exception) {
+            // The cart's coupon may not fit the items picked for checkout: start without it.
+            if (! $session->coupon_code || ! array_key_exists('coupon', $exception->errors())) {
+                throw $exception;
+            }
+            $session->update(['coupon_code' => null]);
+
+            return $this->summary($session, $request, $rawToken);
+        }
     }
 
     public function current(Request $request): array
@@ -274,6 +284,10 @@ class EcommerceCheckoutService
         $shipping = max(0, $shipping
             - (float) ($promotion['shipping_discount'] ?? 0)
             - (float) ($coupon['shipping_discount'] ?? 0));
+        $freeShippingMinimum = (float) $this->settings->value('checkout.free_shipping_minimum', 0);
+        if ($freeShippingMinimum > 0 && $subtotal - $discount >= $freeShippingMinimum) {
+            $shipping = 0.0;
+        }
         $grandTotal = max(0, round($subtotal - $discount + $shipping, 2));
 
         return [
@@ -569,7 +583,8 @@ class EcommerceCheckoutService
             }
 
             if ($lockedSession->cart_id) {
-                $lockedSession->cart()->update(['last_activity_at' => now()]);
+                // The coupon was used by this order, so the cart starts the next one without it.
+                $lockedSession->cart()->update(['last_activity_at' => now(), 'coupon_code' => null]);
             }
 
             $invoice = $this->billing->createInvoiceForOrder($order);

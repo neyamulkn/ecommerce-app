@@ -13,6 +13,7 @@ Route::prefix('ecommerce')->name('ecommerce.storefront.')->group(function (): vo
     Route::post('/cart/items', [EcommerceCartController::class, 'store'])->middleware('throttle:120,1')->name('cart.items.store');
     Route::patch('/cart/items/{item}', [EcommerceCartController::class, 'update'])->middleware('throttle:120,1')->name('cart.items.update');
     Route::delete('/cart/items/{item}', [EcommerceCartController::class, 'destroy'])->middleware('throttle:120,1')->name('cart.items.destroy');
+    Route::patch('/cart/coupon', [EcommerceCartController::class, 'coupon'])->middleware('throttle:20,1')->name('cart.coupon');
     Route::post('/checkout', [EcommerceCheckoutController::class, 'store'])->middleware('throttle:30,1')->name('checkout.store');
     Route::get('/checkout', [EcommerceCheckoutController::class, 'show'])->name('checkout.show');
     Route::patch('/checkout/coupon', [EcommerceCheckoutController::class, 'coupon'])->middleware('throttle:20,1')->name('checkout.coupon');

@@ -18,6 +18,8 @@ return [
         'allow_account_creation' => true,
         'guest_cart_expiry_days' => 30,
         'checkout_session_minutes' => 60,
+        // Orders at or above this amount ship free (empty = off). Shown as a progress bar in the cart.
+        'free_shipping_minimum' => null,
     ],
     'order_approval' => [
         'automation_enabled' => false,

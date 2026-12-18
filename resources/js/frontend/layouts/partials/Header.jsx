@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronRight, Globe, Heart, LayoutGrid, LogIn, Menu, Moon, Search, ShoppingCart, Sun, UserRound, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -19,6 +19,10 @@ import { useWishlistCount } from "@frontend/hooks/useWishlist";
 import { formatCurrency } from "@/shared/utils/currencyFormat";
 
 const PRIMARY = "bg-[var(--theme-primary,#2563eb)]";
+
+// Loaded the first time it opens, so it costs nothing on page load.
+const CartDrawer = lazy(() => import("@frontend/components/storefront/CartDrawer"));
+const isWideScreen = () => window.matchMedia("(min-width: 1024px)").matches;
 
 /** Promo strip: the "Header Top Bar" menu (Menu Builder), shown above the header on wide screens. */
 /** Language picker; shown only when the site has more than one language. */
@@ -251,6 +255,8 @@ function MobileDrawer({ open, onClose, menuItems }) {
 export default function DefaultHeader() {
     const t = useStoreText();
     const [open, setOpen] = useState(false);
+    const [cartOpen, setCartOpen] = useState(false);
+    const closeCart = useCallback(() => setCartOpen(false), []);
     const { pathname } = useLocation();
     const menuItems = useFrontendMenu("header_primary");
     const topItems = useFrontendMenu("header_top");
@@ -259,6 +265,13 @@ export default function DefaultHeader() {
     const wishlistCount = useWishlistCount();
 
     useEffect(() => setOpen(false), [pathname]);
+
+    // Wide screens: after "Add to cart" the mini cart slides in. Phones keep the page's own toast.
+    useEffect(() => {
+        const openAfterAdd = (event) => event.detail?.added && isWideScreen() && setCartOpen(true);
+        window.addEventListener("ecommerce:cart-updated", openAfterAdd);
+        return () => window.removeEventListener("ecommerce:cart-updated", openAfterAdd);
+    }, []);
 
     return (
         // Phones: the header sticks 3rem above the top, so the logo row scrolls away and the
@@ -281,7 +294,8 @@ export default function DefaultHeader() {
                     <span className="hidden lg:inline-flex">
                         <HeaderIconLink to="/account/wishlist" label={t("Wishlist")} count={wishlistCount}><Heart size={21} /></HeaderIconLink>
                     </span>
-                    <Link to="/cart" aria-label={t("Cart")} className="hidden items-center gap-2.5 rounded-full py-1 pl-1 pr-2 hover:bg-slate-100 lg:flex">
+                    <Link to="/cart" aria-label={t("Cart")} onClick={(event) => { event.preventDefault(); setCartOpen(true); }}
+                        className="hidden items-center gap-2.5 rounded-full py-1 pl-1 pr-2 hover:bg-slate-100 lg:flex">
                         <span className={`${PRIMARY} relative grid h-10 w-10 place-items-center rounded-full text-white`}>
                             <ShoppingCart size={19} />
                             <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border-2 border-white bg-rose-500 px-1 text-[10px] font-bold">
@@ -311,6 +325,7 @@ export default function DefaultHeader() {
             </div>
 
             <MobileDrawer open={open} onClose={() => setOpen(false)} menuItems={menuItems} />
+            {cartOpen ? <Suspense fallback={null}><CartDrawer onClose={closeCart} /></Suspense> : null}
         </header>
     );
 }

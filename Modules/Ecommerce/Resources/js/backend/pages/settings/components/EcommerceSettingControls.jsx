@@ -61,7 +61,7 @@ export function NumberField({ label, suffix, value, min, max, disabled, onChange
     );
 }
 
-export function OptionalAmountField({ label, note, value, disabled, onChange }) {
+export function OptionalAmountField({ label, note, value, disabled, onChange, placeholder = "No amount limit" }) {
     return (
         <label className={disabled ? "block opacity-60" : "block"}>
             <span className="text-sm font-medium text-slate-700">{label}</span>
@@ -72,7 +72,7 @@ export function OptionalAmountField({ label, note, value, disabled, onChange }) 
                     step="0.01"
                     disabled={disabled}
                     value={value ?? ""}
-                    placeholder="No amount limit"
+                    placeholder={placeholder}
                     onChange={(event) =>
                         onChange(event.target.value === "" ? null : Number(event.target.value))
                     }

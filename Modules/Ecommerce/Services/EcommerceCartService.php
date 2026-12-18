@@ -5,6 +5,7 @@ namespace Modules\Ecommerce\Services;
 use App\Models\Customer;
 use App\Services\CurrencyService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -19,6 +20,7 @@ class EcommerceCartService
         private readonly EcommercePriceResolver $prices,
         private readonly EcommerceSettingsService $settings,
         private readonly CurrencyService $currencies,
+        private readonly EcommerceCouponService $coupons,
     ) {}
 
     public function current(Request $request, bool $create = true): array
@@ -138,7 +140,21 @@ class EcommerceCartService
         return $this->summary($cart, $request, $rawToken);
     }
 
-    public function summary(EcommerceCart $cart, Request $request, ?string $rawToken): array
+    /** Applies a coupon to the cart (null removes it). An invalid code is rejected and not saved. */
+    public function applyCoupon(Request $request, ?string $code): array
+    {
+        return DB::transaction(function () use ($request, $code): array {
+            [$cart, $token] = $this->current($request);
+            $cart = EcommerceCart::query()->lockForUpdate()->findOrFail($cart->id);
+            $cart->coupon_code = filled($code) ? strtoupper(trim($code)) : null;
+            $summary = $this->summary($cart, $request, $token, strictCoupon: true);
+            $cart->save();
+
+            return $summary;
+        });
+    }
+
+    public function summary(EcommerceCart $cart, Request $request, ?string $rawToken, bool $strictCoupon = false): array
     {
         $defaultCurrency = $this->currencies->defaultCode();
         if ($cart->currency !== $defaultCurrency) {
@@ -194,12 +210,24 @@ class EcommerceCartService
                 'offer' => $quote['offer'] ?? null,
                 'offer_discount' => $quote['offer_discount'] ?? 0,
                 'coupon_allowed' => $quote['coupon_allowed'] ?? true,
+                'is_sale' => (float) $quote['standard_price'] < (float) $quote['regular_price'],
+                'category_ids' => $item->product->categories->modelKeys(),
+                'requires_shipping' => $item->product->product_type === 'physical',
+                'shipping_charge' => $item->product->product_type === 'physical' && $item->product->shipping_type !== 'free'
+                    ? (float) $item->product->shipping_cost : 0,
                 'can_purchase' => $productAvailable && $quote['can_purchase'],
                 'quantity_valid' => $item->quantity >= $minimum && $item->quantity <= $maximum,
                 'in_stock' => ! $item->product->manage_stock || $this->availableStock($item->product, $item->variant) >= $item->quantity
                     || $item->product->allow_backorders,
             ];
         })->values();
+        [$coupon, $couponError] = $this->couponPreview($cart, $items, $request, $strictCoupon);
+        $couponDiscount = (float) ($coupon['discount_total'] ?? 0);
+        $freeShippingMinimum = (float) $this->settings->value('checkout.free_shipping_minimum', 0);
+        $savings = $items->sum(fn (array $item): float => max(
+            0,
+            ((float) $item['regular_unit_price'] - (float) $item['unit_price']) * $item['quantity'],
+        ));
 
         return [
             'cart_token' => $rawToken,
@@ -210,12 +238,41 @@ class EcommerceCartService
                 'items' => $items,
                 'items_count' => $items->sum('quantity'),
                 'subtotal' => number_format($subtotal, 2, '.', ''),
+                'savings_total' => number_format($savings, 2, '.', ''),
+                'coupon_code' => $cart->coupon_code,
+                'coupon_discount' => number_format($couponDiscount, 2, '.', ''),
+                'coupon_error' => $couponError,
+                // Progress toward free shipping; null when it is off or nothing ships.
+                'free_shipping' => $freeShippingMinimum > 0 && $items->contains('requires_shipping', true) ? [
+                    'minimum' => number_format($freeShippingMinimum, 2, '.', ''),
+                    'remaining' => number_format(max(0, $freeShippingMinimum - max(0, $subtotal - $couponDiscount)), 2, '.', ''),
+                ] : null,
                 'can_checkout' => $items->isNotEmpty()
                     && $items->every(fn (array $item): bool => $item['can_purchase']
                         && $item['quantity_valid']
                         && $item['in_stock']),
             ],
         ];
+    }
+
+    /** The cart coupon worked out on the items that can be bought: [coupon, error message]. */
+    private function couponPreview(EcommerceCart $cart, Collection $items, Request $request, bool $strict): array
+    {
+        if (! filled($cart->coupon_code)) {
+            return [null, null];
+        }
+
+        try {
+            $eligible = $items->filter(fn (array $item): bool => $item['can_purchase'] && $item['in_stock'])->values()->all();
+
+            return [$this->coupons->calculate($cart->coupon_code, $eligible, $this->customer($request), $cart->currency), null];
+        } catch (ValidationException $exception) {
+            if ($strict) {
+                throw $exception;
+            }
+
+            return [null, data_get($exception->errors(), 'coupon.0')];
+        }
     }
 
     public function customer(Request $request): ?Customer

@@ -21,6 +21,7 @@ class UpdateEcommerceSettingsRequest extends FormRequest
             'settings.checkout.allow_account_creation' => ['required', 'boolean'],
             'settings.checkout.guest_cart_expiry_days' => ['required', 'integer', 'min:1', 'max:365'],
             'settings.checkout.checkout_session_minutes' => ['required', 'integer', 'min:10', 'max:1440'],
+            'settings.checkout.free_shipping_minimum' => ['nullable', 'numeric', 'min:0'],
             'settings.order_approval' => ['required', 'array'],
             'settings.order_approval.automation_enabled' => ['required', 'boolean'],
             'settings.order_approval.auto_confirm_returning_customers' => ['required', 'boolean'],

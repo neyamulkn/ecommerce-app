@@ -49,7 +49,7 @@ function QuickAdd({ product, highlight }) {
         setState("busy");
         try {
             await ecommerceStorefrontService.addToCart({ product_id: product.id, quantity: 1 });
-            window.dispatchEvent(new CustomEvent("ecommerce:cart-updated"));
+            window.dispatchEvent(new CustomEvent("ecommerce:cart-updated", { detail: { added: true } }));
             setState("done");
             window.setTimeout(() => setState("idle"), 1800);
         } catch {
