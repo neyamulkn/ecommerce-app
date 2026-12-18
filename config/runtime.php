@@ -9,7 +9,7 @@ return [
     // TODO: set back to false when development is finished.
     'skip_package_license_check' => true,
     'product_slug' => 'travelsuiteerp',
-    'product_name' => 'TravelSuiteERP',
+    'product_name' => 'Ecommerce ERP',
     'product_logo_path' => 'product-logo.svg',
     'release' => (string) env('APP_VERSION', '1.0.0'),
     'portal_url' => $portalUrl,

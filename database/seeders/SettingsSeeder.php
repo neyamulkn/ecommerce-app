@@ -22,13 +22,13 @@ class SettingsSeeder extends Seeder
             ->value('code') ?: 'USD';
 
         $settings = [
-            ['key' => 'site_name',  'value' => 'Travelsuiteerp', 'lang' => 'en'],
+            ['key' => 'site_name',  'value' => 'Ecommerce ERP', 'lang' => 'en'],
             ['key' => 'default_language', 'value' => 'en'],
             [
                 'key' => 'site_settings',
                 'value' => [
                     'site_url' => config('app.url'),
-                    'site_name' => 'Travelsuiteerp',
+                    'site_name' => 'Ecommerce ERP',
                     'site_tagline' => '',
                     'company_legal_name' => '',
                     'business_registration_number' => '',
