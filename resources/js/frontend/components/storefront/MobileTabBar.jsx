@@ -1,10 +1,9 @@
-import { Heart, House, LayoutGrid, ShoppingCart, UserRound } from "lucide-react";
+import { BadgePercent, Heart, House, LayoutGrid, UserRound } from "lucide-react";
 import { useCallback, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import CategorySheet from "@frontend/components/storefront/CategorySheet";
 import useStoreText from "@frontend/hooks/useStoreText";
-import useStorefrontCart from "@frontend/hooks/useStorefrontCart";
 import useStorefrontCatalog from "@frontend/hooks/useStorefrontCatalog";
 import { useWishlistCount } from "@frontend/hooks/useWishlist";
 
@@ -21,13 +20,15 @@ function Badge({ count }) {
     );
 }
 
-/** App-style bottom navigation for phones and tablets: Home, Categories, Cart, Wishlist and Account. */
+/**
+ * App-style bottom navigation for phones and tablets: Home, Categories, Offers, Wishlist and Account.
+ * Cart lives in the header, so the centre slot is a raised Offers button.
+ */
 export default function MobileTabBar() {
     const t = useStoreText();
     const { pathname } = useLocation();
     const [sheetOpen, setSheetOpen] = useState(false);
     const { categories } = useStorefrontCatalog();
-    const cart = useStorefrontCart();
     const wishlistCount = useWishlistCount();
     const closeSheet = useCallback(() => setSheetOpen(false), []);
 
@@ -36,7 +37,7 @@ export default function MobileTabBar() {
     const tabs = [
         { key: "home", label: t("Home"), icon: House, to: "/", active: pathname === "/" },
         { key: "categories", label: t("Categories"), icon: LayoutGrid, onClick: () => setSheetOpen(true), active: sheetOpen || pathname.startsWith("/products") && !pathname.match(/^\/products\/.+/) },
-        { key: "cart", label: t("Cart"), icon: ShoppingCart, to: "/cart", active: pathname.startsWith("/cart"), count: cart.count },
+        { key: "offers", label: t("Offers"), icon: BadgePercent, to: "/offers", active: pathname.startsWith("/offers"), featured: true },
         { key: "wishlist", label: t("Wishlist"), icon: Heart, to: "/account/wishlist", active: pathname.startsWith("/account/wishlist"), count: wishlistCount },
         { key: "account", label: t("Account"), icon: UserRound, to: "/account", active: pathname.startsWith("/account") && !pathname.startsWith("/account/wishlist") || pathname === "/login" },
     ];
@@ -49,7 +50,14 @@ export default function MobileTabBar() {
                     {tabs.map((tab) => {
                         const Icon = tab.icon;
                         const className = `relative flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition active:scale-90 ${tab.active ? "text-[var(--theme-primary,#2563eb)]" : "text-slate-500"}`;
-                        const content = (
+                        const content = tab.featured ? (
+                            <>
+                                <span className="-mt-7 grid h-14 w-14 place-items-center rounded-full bg-[var(--theme-primary,#2563eb)] text-white shadow-lg shadow-[var(--theme-primary,#2563eb)]/30 ring-4 ring-white">
+                                    <Icon size={24} strokeWidth={2.2} />
+                                </span>
+                                {tab.label}
+                            </>
+                        ) : (
                             <>
                                 {tab.active ? <span className="absolute top-0 h-[3px] w-8 rounded-b-full bg-[var(--theme-primary,#2563eb)]" /> : null}
                                 <span className="relative">

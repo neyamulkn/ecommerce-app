@@ -212,7 +212,7 @@
                                         "subtitle": "The deepest discounts of the day, refreshed every day.",
                                         "countdownLabel": "Ending in",
                                         "endsAt": "",
-                                        "limit": 6,
+                                        "limit": 10,
                                         "category": "",
                                         "linkText": "View all deals",
                                         "linkUrl": "/products?sort=discount"

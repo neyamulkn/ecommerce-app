@@ -45,7 +45,7 @@ function CartSuggestions({ productIds, currency }) {
     return (
         <StoreSection sectionRef={ref} className="mt-4" innerClassName="!px-0">
             <StoreSectionHeading icon={Sparkles} title={t("You may also like")} />
-            <ProductRail columns={6}>
+            <ProductRail columns={5}>
                 {loading
                     ? Array.from({ length: 6 }).map((_, index) => <ProductCardSkeleton key={index} />)
                     : suggestions.map((product) => (

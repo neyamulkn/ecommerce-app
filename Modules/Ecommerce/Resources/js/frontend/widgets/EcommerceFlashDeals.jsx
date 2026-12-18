@@ -15,7 +15,7 @@ import { resolveStorefrontCurrency } from "../utils/storefrontProduct";
 export default function EcommerceFlashDeals({ data = {} }) {
     const t = useStoreText();
     const currency = resolveStorefrontCurrency(useOptionalFrontendSettings());
-    const limit = Math.max(2, Math.min(Number(data.limit) || 6, 12));
+    const limit = Math.max(2, Math.min(Number(data.limit) || 10, 12));
     const { items, loading } = useProductFeed({ on_sale: 1, sort: "discount", category: data.category || undefined, per_page: limit });
     const endsAt = useMemo(() => dealEndsAt(data.endsAt), [data.endsAt]);
 
@@ -28,7 +28,7 @@ export default function EcommerceFlashDeals({ data = {} }) {
                     linkText={data.linkText} linkUrl={data.linkUrl} stretch>
                     <Countdown target={endsAt} label={data.countdownLabel || t("Ending in")} />
                 </StoreSectionHeading>
-                <ProductRail columns={6}>
+                <ProductRail columns={5}>
                     {loading
                         ? Array.from({ length: limit }, (_, index) => <ProductCardSkeleton key={index} />)
                         : items.map((product) => <DealProductCard key={product.id} product={product} currency={currency} variant="deal" />)}

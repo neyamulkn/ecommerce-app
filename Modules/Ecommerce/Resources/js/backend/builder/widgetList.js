@@ -80,7 +80,7 @@ const ecommerceWidgetList = [
                     subtitle: "Today's biggest discounts.",
                     countdownLabel: 'Ending in',
                     endsAt: '',
-                    limit: 6,
+                    limit: 10,
                     category: '',
                     linkText: 'View all deals',
                     linkUrl: '/products',

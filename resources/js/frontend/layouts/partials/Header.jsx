@@ -285,7 +285,9 @@ export default function DefaultHeader() {
                     {/* Phones: cart and account icons sit in the top row, like the desktop header. */}
                     <span className="flex items-center lg:hidden">
                         <HeaderIconLink to="/cart" label={t("Cart")} count={cart.count}><ShoppingCart size={21} /></HeaderIconLink>
-                        <HeaderIconLink to="/account" label={t("Account")}><UserRound size={21} /></HeaderIconLink>
+                        <Link to="/account" aria-label={t("Account")} className="ml-1 grid h-9 w-9 place-items-center rounded-full border border-[var(--theme-border,#e2e8f0)] bg-[color-mix(in_srgb,var(--theme-primary,#2563eb)_8%,white)] text-[var(--theme-primary,#2563eb)] active:scale-95">
+                            <UserRound size={18} strokeWidth={2.2} />
+                        </Link>
                     </span>
                     <span className="hidden lg:inline-flex">
                         <HeaderIconLink to="/account/wishlist" label={t("Wishlist")} count={wishlistCount}><Heart size={21} /></HeaderIconLink>
