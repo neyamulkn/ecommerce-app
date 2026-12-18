@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f8e8e8"/></linearGradient>
+<linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d26b6b"/><stop offset="1" stop-color="#B91C1C"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<circle cx="505" cy="95" r="48" fill="#eec6c6"/><circle cx="95" cy="505" r="30" fill="#f1d2d2"/>
+<ellipse cx="300" cy="500" rx="170" ry="22" fill="#B91C1C" fill-opacity=".14"/>
+<circle cx="300" cy="285" r="190" fill="url(#orb)"/>
+<circle cx="300" cy="285" r="190" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="250" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true" x="175" y="160"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg>
+</svg>

@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Role;
 use App\Models\SettingOption;
 use App\Models\User;
-use App\Support\Builder\LayoutTemplateDefaults;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Sanctum\Sanctum;
@@ -45,7 +44,7 @@ class CoreWithoutModulesTest extends TestCase
 
     public function test_a_new_sites_footer_holds_no_other_companys_contact_details(): void
     {
-        $footer = json_encode(LayoutTemplateDefaults::footer());
+        $footer = file_get_contents(resource_path('js/frontend/demo/templates/site-footer.en.json'));
 
         foreach (['globalsky', '+971', 'Fahidi', 'Mahtab', 'Comilla'] as $text) {
             $this->assertStringNotContainsStringIgnoringCase($text, $footer);

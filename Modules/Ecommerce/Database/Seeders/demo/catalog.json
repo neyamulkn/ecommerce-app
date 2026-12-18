@@ -1,0 +1,627 @@
+{
+    "categories": [
+        {
+            "slug": "ecommerce-electronics",
+            "name": "Electronics",
+            "icon": "Smartphone",
+            "sort_order": 1
+        },
+        {
+            "slug": "ecommerce-audio",
+            "name": "Audio & Headphones",
+            "parent": "ecommerce-electronics",
+            "icon": "Headphones",
+            "sort_order": 1
+        },
+        {
+            "slug": "ecommerce-smart-watches",
+            "name": "Smart Watches",
+            "parent": "ecommerce-electronics",
+            "icon": "Watch",
+            "sort_order": 2
+        },
+        {
+            "slug": "ecommerce-mobile-phones",
+            "name": "Mobile & Accessories",
+            "parent": "ecommerce-electronics",
+            "icon": "Smartphone",
+            "sort_order": 3
+        },
+        {
+            "slug": "ecommerce-computers-gaming",
+            "name": "Computers & Gaming",
+            "icon": "Laptop",
+            "sort_order": 2
+        },
+        {
+            "slug": "ecommerce-home-kitchen",
+            "name": "Home & Kitchen",
+            "icon": "Sofa",
+            "sort_order": 3
+        },
+        {
+            "slug": "ecommerce-fashion",
+            "name": "Fashion",
+            "icon": "Shirt",
+            "sort_order": 4
+        },
+        {
+            "slug": "ecommerce-t-shirts",
+            "name": "T-Shirts",
+            "parent": "ecommerce-fashion",
+            "icon": "Shirt",
+            "sort_order": 1
+        },
+        {
+            "slug": "ecommerce-bags-shoes",
+            "name": "Bags, Shoes & Accessories",
+            "parent": "ecommerce-fashion",
+            "icon": "Backpack",
+            "sort_order": 2
+        },
+        {
+            "slug": "ecommerce-beauty-health",
+            "name": "Beauty & Health",
+            "icon": "Sparkles",
+            "sort_order": 5
+        },
+        {
+            "slug": "ecommerce-sports-outdoor",
+            "name": "Sports & Outdoor",
+            "icon": "Dumbbell",
+            "sort_order": 6
+        },
+        {
+            "slug": "ecommerce-tools-hardware",
+            "name": "Tools & Hardware",
+            "icon": "Wrench",
+            "sort_order": 7
+        },
+        {
+            "slug": "ecommerce-toys-hobbies",
+            "name": "Toys & Hobbies",
+            "icon": "ToyBrick",
+            "sort_order": 8
+        },
+        {
+            "slug": "ecommerce-automotive",
+            "name": "Automotive",
+            "icon": "Car",
+            "sort_order": 9
+        },
+        {
+            "slug": "ecommerce-digital-products",
+            "name": "Digital Products",
+            "icon": "NotebookPen",
+            "sort_order": 10
+        }
+    ],
+    "products": [
+        {
+            "slug": "premium-cotton-t-shirt",
+            "icon": "Shirt",
+            "color": "#0EA5E9"
+        },
+        {
+            "slug": "nova-x5-android-smartphone",
+            "icon": "Smartphone",
+            "color": "#6366F1"
+        },
+        {
+            "slug": "social-media-content-planner",
+            "icon": "NotebookPen",
+            "color": "#F59E0B"
+        },
+        {
+            "slug": "aerobeat-pro-wireless-earbuds",
+            "title": "AeroBeat Pro Wireless Earbuds with Active Noise Cancelling",
+            "brand": "Sonix",
+            "category": "ecommerce-audio",
+            "icon": "Headphones",
+            "color": "#2563EB",
+            "regular_price": 49.99,
+            "sale_price": 29.99,
+            "stock": 64,
+            "featured": true,
+            "tags": [
+                "earbuds",
+                "bluetooth",
+                "anc"
+            ]
+        },
+        {
+            "slug": "bassboom-portable-bluetooth-speaker",
+            "title": "BassBoom Portable Bluetooth Speaker, 20W Waterproof",
+            "brand": "Sonix",
+            "category": "ecommerce-audio",
+            "icon": "Speaker",
+            "color": "#0F766E",
+            "regular_price": 34.99,
+            "sale_price": 24.99,
+            "stock": 38,
+            "tags": [
+                "speaker",
+                "bluetooth"
+            ]
+        },
+        {
+            "slug": "studio-max-over-ear-headphones",
+            "title": "Studio Max Over-Ear Headphones, 40h Battery",
+            "brand": "Sonix",
+            "category": "ecommerce-audio",
+            "icon": "Headphones",
+            "color": "#7C3AED",
+            "regular_price": 88.99,
+            "sale_price": 64.99,
+            "stock": 22,
+            "tags": [
+                "headphones"
+            ]
+        },
+        {
+            "slug": "pulse-fit-smart-watch-s2",
+            "title": "Pulse Fit Smart Watch S2 with Heart Rate & SpO2",
+            "brand": "Vortex",
+            "category": "ecommerce-smart-watches",
+            "icon": "Watch",
+            "color": "#F43F5E",
+            "regular_price": 64.99,
+            "sale_price": 39.99,
+            "stock": 47,
+            "featured": true,
+            "tags": [
+                "smartwatch",
+                "fitness"
+            ]
+        },
+        {
+            "slug": "kids-gps-tracker-watch",
+            "title": "Kids GPS Tracker Watch with SOS Call",
+            "brand": "Vortex",
+            "category": "ecommerce-smart-watches",
+            "icon": "Watch",
+            "color": "#10B981",
+            "regular_price": 31.99,
+            "sale_price": 27.99,
+            "stock": 30,
+            "tags": [
+                "kids",
+                "gps"
+            ]
+        },
+        {
+            "slug": "volt-20w-fast-charger-kit",
+            "title": "Volt 20W USB-C Fast Charger Kit",
+            "brand": "Voltix",
+            "category": "ecommerce-mobile-phones",
+            "icon": "BatteryCharging",
+            "color": "#F97316",
+            "regular_price": 14.99,
+            "sale_price": 9.99,
+            "stock": 120,
+            "tags": [
+                "charger",
+                "usb-c"
+            ]
+        },
+        {
+            "slug": "magsafe-10000mah-power-bank",
+            "title": "MagGrip 10000mAh Magnetic Power Bank",
+            "brand": "Voltix",
+            "category": "ecommerce-mobile-phones",
+            "icon": "BatteryFull",
+            "color": "#0284C7",
+            "regular_price": 27.99,
+            "sale_price": 18.99,
+            "stock": 75,
+            "tags": [
+                "power bank"
+            ]
+        },
+        {
+            "slug": "swift-14-ultrabook-laptop",
+            "title": "Swift 14 Ultrabook Laptop, 16GB RAM, 512GB SSD",
+            "brand": "Nexa",
+            "category": "ecommerce-computers-gaming",
+            "icon": "Laptop",
+            "color": "#334155",
+            "regular_price": 889.99,
+            "sale_price": 798.99,
+            "stock": 12,
+            "featured": true,
+            "tags": [
+                "laptop"
+            ]
+        },
+        {
+            "slug": "phantom-rgb-gaming-mouse",
+            "title": "Phantom RGB Gaming Mouse, 16000 DPI",
+            "brand": "Nexa",
+            "category": "ecommerce-computers-gaming",
+            "icon": "Mouse",
+            "color": "#DC2626",
+            "regular_price": 21.99,
+            "sale_price": 14.99,
+            "stock": 88,
+            "tags": [
+                "gaming",
+                "mouse"
+            ]
+        },
+        {
+            "slug": "mech75-wireless-mechanical-keyboard",
+            "title": "Mech75 Wireless Mechanical Keyboard, Hot-Swap",
+            "brand": "Nexa",
+            "category": "ecommerce-computers-gaming",
+            "icon": "Keyboard",
+            "color": "#4F46E5",
+            "regular_price": 58.99,
+            "sale_price": 44.99,
+            "stock": 34,
+            "tags": [
+                "keyboard"
+            ]
+        },
+        {
+            "slug": "arc-27-4k-monitor",
+            "title": "Arc 27\" 4K IPS Monitor, 144Hz",
+            "brand": "Nexa",
+            "category": "ecommerce-computers-gaming",
+            "icon": "Monitor",
+            "color": "#0891B2",
+            "regular_price": 379.99,
+            "sale_price": 328.99,
+            "stock": 9,
+            "tags": [
+                "monitor",
+                "4k"
+            ]
+        },
+        {
+            "slug": "proplay-wireless-controller",
+            "title": "ProPlay Wireless Game Controller",
+            "brand": "Nexa",
+            "category": "ecommerce-computers-gaming",
+            "icon": "Gamepad2",
+            "color": "#9333EA",
+            "regular_price": 44.99,
+            "sale_price": 32.99,
+            "stock": 41,
+            "tags": [
+                "controller"
+            ]
+        },
+        {
+            "slug": "brewmaster-coffee-maker",
+            "title": "BrewMaster Programmable Coffee Maker, 12 Cups",
+            "brand": "HomeEase",
+            "category": "ecommerce-home-kitchen",
+            "icon": "Coffee",
+            "color": "#92400E",
+            "regular_price": 77.99,
+            "sale_price": 58.99,
+            "stock": 18,
+            "featured": true,
+            "tags": [
+                "coffee",
+                "kitchen"
+            ]
+        },
+        {
+            "slug": "aircrisp-digital-air-fryer-5l",
+            "title": "AirCrisp Digital Air Fryer 5L",
+            "brand": "HomeEase",
+            "category": "ecommerce-home-kitchen",
+            "icon": "CookingPot",
+            "color": "#EA580C",
+            "regular_price": 94.99,
+            "sale_price": 69.99,
+            "stock": 26,
+            "tags": [
+                "air fryer"
+            ]
+        },
+        {
+            "slug": "lumi-smart-led-desk-lamp",
+            "title": "Lumi Smart LED Desk Lamp with Wireless Charger",
+            "brand": "HomeEase",
+            "category": "ecommerce-home-kitchen",
+            "icon": "Lamp",
+            "color": "#CA8A04",
+            "regular_price": 23.99,
+            "sale_price": 16.99,
+            "stock": 52,
+            "tags": [
+                "lamp",
+                "led"
+            ]
+        },
+        {
+            "slug": "nordic-ceramic-dinner-set",
+            "title": "Nordic Ceramic Dinner Set, 16 Pieces",
+            "brand": "HomeEase",
+            "category": "ecommerce-home-kitchen",
+            "icon": "UtensilsCrossed",
+            "color": "#64748B",
+            "regular_price": 41.99,
+            "stock": 15,
+            "tags": [
+                "dinnerware"
+            ]
+        },
+        {
+            "slug": "urban-commuter-backpack",
+            "title": "Urban Commuter Laptop Backpack, Water Resistant",
+            "brand": "Trekly",
+            "category": "ecommerce-bags-shoes",
+            "icon": "Backpack",
+            "color": "#1E40AF",
+            "regular_price": 35.99,
+            "sale_price": 24.99,
+            "stock": 44,
+            "tags": [
+                "backpack"
+            ]
+        },
+        {
+            "slug": "cloudstep-running-sneakers",
+            "title": "CloudStep Lightweight Running Sneakers",
+            "brand": "Stride",
+            "category": "ecommerce-bags-shoes",
+            "icon": "Footprints",
+            "color": "#E11D48",
+            "regular_price": 51.99,
+            "sale_price": 39.99,
+            "stock": 36,
+            "featured": true,
+            "tags": [
+                "sneakers",
+                "running"
+            ]
+        },
+        {
+            "slug": "classic-leather-wallet",
+            "title": "Classic Genuine Leather Wallet",
+            "brand": "Trekly",
+            "category": "ecommerce-bags-shoes",
+            "icon": "Wallet",
+            "color": "#78350F",
+            "regular_price": 17.99,
+            "sale_price": 12.99,
+            "stock": 70,
+            "tags": [
+                "wallet"
+            ]
+        },
+        {
+            "slug": "polarized-aviator-sunglasses",
+            "title": "Polarized Aviator Sunglasses, UV400",
+            "brand": "Stride",
+            "category": "ecommerce-bags-shoes",
+            "icon": "Glasses",
+            "color": "#0F172A",
+            "regular_price": 24.99,
+            "sale_price": 14.99,
+            "stock": 58,
+            "tags": [
+                "sunglasses"
+            ]
+        },
+        {
+            "slug": "glowcare-vitamin-c-serum",
+            "title": "GlowCare Vitamin C Brightening Serum 30ml",
+            "brand": "Glowra",
+            "category": "ecommerce-beauty-health",
+            "icon": "Droplet",
+            "color": "#F59E0B",
+            "regular_price": 16.99,
+            "sale_price": 11.99,
+            "stock": 95,
+            "tags": [
+                "skincare"
+            ]
+        },
+        {
+            "slug": "silkpro-hair-dryer-2000w",
+            "title": "SilkPro Ionic Hair Dryer 2000W",
+            "brand": "Glowra",
+            "category": "ecommerce-beauty-health",
+            "icon": "Wind",
+            "color": "#DB2777",
+            "regular_price": 41.99,
+            "sale_price": 29.99,
+            "stock": 27,
+            "tags": [
+                "hair dryer"
+            ]
+        },
+        {
+            "slug": "digital-body-weight-scale",
+            "title": "Smart Digital Body Weight Scale",
+            "brand": "Glowra",
+            "category": "ecommerce-beauty-health",
+            "icon": "Scale",
+            "color": "#059669",
+            "regular_price": 21.99,
+            "sale_price": 15.99,
+            "stock": 40,
+            "tags": [
+                "scale",
+                "health"
+            ]
+        },
+        {
+            "slug": "flexgrip-adjustable-dumbbell-set",
+            "title": "FlexGrip Adjustable Dumbbell Set, 24kg",
+            "brand": "Ironfit",
+            "category": "ecommerce-sports-outdoor",
+            "icon": "Dumbbell",
+            "color": "#374151",
+            "regular_price": 124.99,
+            "sale_price": 98.99,
+            "stock": 14,
+            "tags": [
+                "fitness"
+            ]
+        },
+        {
+            "slug": "traillite-2-person-camping-tent",
+            "title": "TrailLite 2-Person Waterproof Camping Tent",
+            "brand": "Trekly",
+            "category": "ecommerce-sports-outdoor",
+            "icon": "Tent",
+            "color": "#15803D",
+            "regular_price": 97.99,
+            "sale_price": 74.99,
+            "stock": 11,
+            "tags": [
+                "camping"
+            ]
+        },
+        {
+            "slug": "hydroflow-insulated-bottle-1l",
+            "title": "HydroFlow Insulated Steel Bottle 1L",
+            "brand": "Trekly",
+            "category": "ecommerce-sports-outdoor",
+            "icon": "CupSoda",
+            "color": "#0EA5E9",
+            "regular_price": 11.99,
+            "sale_price": 8.99,
+            "stock": 150,
+            "tags": [
+                "bottle"
+            ]
+        },
+        {
+            "slug": "torquemax-20v-cordless-drill",
+            "title": "TorqueMax 20V Cordless Drill Driver Kit",
+            "brand": "Forgeline",
+            "category": "ecommerce-tools-hardware",
+            "icon": "Drill",
+            "color": "#F59E0B",
+            "regular_price": 88.99,
+            "sale_price": 64.99,
+            "stock": 21,
+            "featured": true,
+            "tags": [
+                "drill",
+                "power tools"
+            ]
+        },
+        {
+            "slug": "profix-120-piece-tool-kit",
+            "title": "ProFix 120-Piece Household Tool Kit",
+            "brand": "Forgeline",
+            "category": "ecommerce-tools-hardware",
+            "icon": "Wrench",
+            "color": "#B91C1C",
+            "regular_price": 55.99,
+            "sale_price": 39.99,
+            "stock": 33,
+            "tags": [
+                "tool kit"
+            ]
+        },
+        {
+            "slug": "precision-digital-multimeter",
+            "title": "Precision True-RMS Digital Multimeter",
+            "brand": "Forgeline",
+            "category": "ecommerce-tools-hardware",
+            "icon": "Gauge",
+            "color": "#1D4ED8",
+            "regular_price": 25.99,
+            "sale_price": 18.99,
+            "stock": 48,
+            "tags": [
+                "multimeter"
+            ]
+        },
+        {
+            "slug": "skyhawk-mini-camera-drone",
+            "title": "SkyHawk Mini Camera Drone, 4K, Foldable",
+            "brand": "Aerix",
+            "category": "ecommerce-toys-hobbies",
+            "icon": "Plane",
+            "color": "#0369A1",
+            "regular_price": 74.99,
+            "sale_price": 49.99,
+            "stock": 19,
+            "featured": true,
+            "tags": [
+                "drone"
+            ]
+        },
+        {
+            "slug": "turbo-4wd-rc-racing-car",
+            "title": "Turbo 4WD High-Speed RC Racing Car",
+            "brand": "Aerix",
+            "category": "ecommerce-toys-hobbies",
+            "icon": "CarFront",
+            "color": "#DC2626",
+            "regular_price": 51.99,
+            "sale_price": 36.99,
+            "stock": 25,
+            "tags": [
+                "rc car"
+            ]
+        },
+        {
+            "slug": "buildit-500-piece-block-set",
+            "title": "BuildIt 500-Piece Creative Block Set",
+            "brand": "Aerix",
+            "category": "ecommerce-toys-hobbies",
+            "icon": "ToyBrick",
+            "color": "#EAB308",
+            "regular_price": 28.99,
+            "sale_price": 21.99,
+            "stock": 60,
+            "tags": [
+                "blocks",
+                "kids"
+            ]
+        },
+        {
+            "slug": "dashcam-4k-car-recorder",
+            "title": "DashCam 4K Car Recorder with Night Vision",
+            "brand": "Drivo",
+            "category": "ecommerce-automotive",
+            "icon": "Camera",
+            "color": "#111827",
+            "regular_price": 68.99,
+            "sale_price": 47.99,
+            "stock": 23,
+            "tags": [
+                "dashcam"
+            ]
+        },
+        {
+            "slug": "tirepro-digital-air-inflator",
+            "title": "TirePro Cordless Digital Air Inflator",
+            "brand": "Drivo",
+            "category": "ecommerce-automotive",
+            "icon": "Gauge",
+            "color": "#0D9488",
+            "regular_price": 33.99,
+            "sale_price": 24.99,
+            "stock": 29,
+            "tags": [
+                "tire",
+                "inflator"
+            ]
+        },
+        {
+            "slug": "magmount-car-phone-holder",
+            "title": "MagMount Car Phone Holder",
+            "brand": "Drivo",
+            "category": "ecommerce-automotive",
+            "icon": "Smartphone",
+            "color": "#475569",
+            "regular_price": 9.99,
+            "sale_price": 6.99,
+            "stock": 140,
+            "tags": [
+                "car accessories"
+            ]
+        }
+    ]
+}

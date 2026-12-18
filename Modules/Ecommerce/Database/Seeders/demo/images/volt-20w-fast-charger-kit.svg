@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fef1e8"/></linearGradient>
+<linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fba468"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<circle cx="505" cy="95" r="48" fill="#fedcc5"/><circle cx="95" cy="505" r="30" fill="#fee3d0"/>
+<ellipse cx="300" cy="500" rx="170" ry="22" fill="#F97316" fill-opacity=".14"/>
+<circle cx="300" cy="285" r="190" fill="url(#orb)"/>
+<circle cx="300" cy="285" r="190" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="250" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-battery-charging" aria-hidden="true" x="175" y="160"><path d="m11 7-3 5h4l-3 5"></path><path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935"></path><path d="M22 14v-4"></path><path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936"></path></svg>
+</svg>

@@ -199,6 +199,7 @@ export default function ProductListPage() {
                             className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-blue-500"
                         >
                             <option value="latest">Newest first</option>
+                            <option value="discount">Biggest discount</option>
                             <option value="name">Product name</option>
                             <option value="price_low">Price: low to high</option>
                             <option value="price_high">Price: high to low</option>

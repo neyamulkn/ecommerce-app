@@ -20,9 +20,6 @@ use Throwable;
 
 class InstallationService
 {
-    /** The theme a local install (no license catalog) starts on. */
-    private const LOCAL_THEME = 'gofly';
-
     public function __construct(
         private readonly RuntimeState $state,
         private readonly CertificateVerifier $verifier,
@@ -66,10 +63,10 @@ class InstallationService
             $catalogUnavailable = false;
 
             try {
-                // A local install has no license catalog: it starts on the bundled theme, and
-                // further modules are installed from Module Manager.
+                // A local install has no license catalog: it starts on the default storefront, and
+                // further modules and themes are installed from the admin.
                 $catalog = $localInstall
-                    ? ['modules' => [], 'addons' => [], 'install_theme' => self::LOCAL_THEME]
+                    ? ['modules' => [], 'addons' => []]
                     : $this->catalog->get($domain, true);
             } catch (AuthorityRejectedException $exception) {
                 throw $exception;

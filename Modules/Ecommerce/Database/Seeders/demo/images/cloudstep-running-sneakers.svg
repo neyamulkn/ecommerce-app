@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fce8ed"/></linearGradient>
+<linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec6c88"/><stop offset="1" stop-color="#E11D48"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<circle cx="505" cy="95" r="48" fill="#f8c7d1"/><circle cx="95" cy="505" r="30" fill="#f9d2da"/>
+<ellipse cx="300" cy="500" rx="170" ry="22" fill="#E11D48" fill-opacity=".14"/>
+<circle cx="300" cy="285" r="190" fill="url(#orb)"/>
+<circle cx="300" cy="285" r="190" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="250" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-footprints" aria-hidden="true" x="175" y="160"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path><path d="M16 17h4"></path><path d="M4 13h4"></path></svg>
+</svg>

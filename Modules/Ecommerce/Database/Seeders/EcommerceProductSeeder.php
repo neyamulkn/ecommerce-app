@@ -3,32 +3,37 @@
 namespace Modules\Ecommerce\Database\Seeders;
 
 use App\Models\Category;
+use App\Models\Review;
+use App\Services\MediaService;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
 use Modules\Ecommerce\Models\EcommerceProduct;
+use Throwable;
 
 class EcommerceProductSeeder extends Seeder
 {
     public function run(): void
     {
-        $electronics = $this->category('Electronics', 'ecommerce-electronics');
-        $phones = $this->category('Mobile Phones', 'ecommerce-mobile-phones', $electronics->id);
-        $fashion = $this->category('Fashion', 'ecommerce-fashion');
-        $shirts = $this->category('T-Shirts', 'ecommerce-t-shirts', $fashion->id);
-        $digital = $this->category('Digital Products', 'ecommerce-digital-products');
+        $catalog = json_decode(File::get(__DIR__.'/demo/catalog.json'), true, 512, JSON_THROW_ON_ERROR);
+        $categories = $this->seedCategories($catalog['categories']);
+        $shirts = $categories['ecommerce-t-shirts'];
+        $phones = $categories['ecommerce-mobile-phones'];
+        $digital = $categories['ecommerce-digital-products'];
 
         $this->seedProduct([
             'title' => 'Premium Cotton T-Shirt',
             'slug' => 'premium-cotton-t-shirt',
             'short_description' => 'Soft, breathable premium cotton T-shirt for everyday comfort.',
             'description' => '<p>A comfortable everyday T-shirt made from combed cotton.</p>',
-            'cost_price' => 650,
-            'regular_price' => 1200,
-            'sale_price' => 999,
+            'cost_price' => 8,
+            'regular_price' => 19.99,
+            'sale_price' => 14.99,
             'sku' => 'TSHIRT-001',
             'stock' => 40,
             'brand' => 'No Brand',
             'tags' => ['cotton', 't-shirt', 'summer'],
-            'shipping_cost' => 80,
+            'shipping_cost' => 4.99,
             'weight' => .25,
             'package_weight' => .35,
             'status' => 'published',
@@ -52,14 +57,14 @@ class EcommerceProductSeeder extends Seeder
             'slug' => 'nova-x5-android-smartphone',
             'short_description' => 'Large-display dual-SIM smartphone with reliable all-day battery life.',
             'description' => '<p>Designed for calls, entertainment and everyday productivity.</p>',
-            'cost_price' => 9200,
-            'regular_price' => 12990,
-            'sale_price' => 11990,
+            'cost_price' => 170,
+            'regular_price' => 249.99,
+            'sale_price' => 219.99,
             'sku' => 'NOVA-X5',
             'stock' => 25,
             'brand' => 'No Brand',
             'tags' => ['android', 'smartphone', 'dual-sim'],
-            'shipping_cost' => 120,
+            'shipping_cost' => 6.99,
             'weight' => .19,
             'package_weight' => .42,
             'contains_battery' => true,
@@ -77,8 +82,8 @@ class EcommerceProductSeeder extends Seeder
             'description' => '<p>Includes editable planning sheets and publishing checklists.</p>',
             'product_type' => 'digital',
             'cost_price' => 0,
-            'regular_price' => 750,
-            'sale_price' => 590,
+            'regular_price' => 12.99,
+            'sale_price' => 8.99,
             'sku' => 'DIGI-PLANNER-01',
             'stock' => 9999,
             'manage_stock' => false,
@@ -88,14 +93,111 @@ class EcommerceProductSeeder extends Seeder
             'digital_file_url' => 'https://example.com/download-after-purchase',
             'status' => 'published',
         ], $digital->id);
+
+        foreach ($catalog['products'] as $index => $item) {
+            if (isset($item['title'])) {
+                $this->seedProduct([
+                    'title' => $item['title'],
+                    'slug' => $item['slug'],
+                    'short_description' => $item['title'].' from '.$item['brand'].', backed by our easy returns.',
+                    'description' => '<p>'.e($item['title']).' by '.e($item['brand']).'. Quality checked and shipped from our local warehouse.</p>',
+                    'cost_price' => round($item['regular_price'] * .55),
+                    'regular_price' => $item['regular_price'],
+                    'sale_price' => $item['sale_price'] ?? null,
+                    'sku' => strtoupper(substr(str_replace('-', '', $item['slug']), 0, 10)).'-'.($index + 1),
+                    'stock' => $item['stock'],
+                    'brand' => $item['brand'],
+                    'tags' => $item['tags'] ?? [],
+                    'shipping_cost' => 4.99,
+                    'status' => 'published',
+                    'is_featured' => (bool) ($item['featured'] ?? false),
+                ], $categories[$item['category']]->id);
+            }
+
+            $product = EcommerceProduct::query()->where('slug', $item['slug'])->first();
+            if ($product) {
+                $this->attachImage($product);
+                $this->seedReviews($product);
+            }
+        }
     }
 
-    private function category(string $name, string $slug, ?int $parentId = null): Category
+    /**
+     * @param  list<array{slug: string, name: string, parent?: string, icon?: string, sort_order?: int}>  $definitions
+     * @return array<string, Category>
+     */
+    private function seedCategories(array $definitions): array
     {
-        return Category::updateOrCreate(
-            ['slug' => $slug],
-            ['name' => $name, 'module_key' => 'ecommerce', 'parent_id' => $parentId, 'status' => true],
-        );
+        $categories = [];
+
+        foreach ($definitions as $definition) {
+            $categories[$definition['slug']] = Category::updateOrCreate(
+                ['slug' => $definition['slug']],
+                [
+                    'name' => $definition['name'],
+                    'module_key' => 'ecommerce',
+                    'parent_id' => isset($definition['parent']) ? $categories[$definition['parent']]->id : null,
+                    'icon' => $definition['icon'] ?? null,
+                    'sort_order' => $definition['sort_order'] ?? 0,
+                    'status' => true,
+                ],
+            );
+        }
+
+        return $categories;
+    }
+
+    /** Sample product art (demo/images/<slug>.svg) is added to the media library once. */
+    private function attachImage(EcommerceProduct $product): void
+    {
+        $file = __DIR__.'/demo/images/'.$product->slug.'.svg';
+        if ($product->thumbnail_media_id || ! File::isFile($file)) {
+            return;
+        }
+
+        try {
+            $media = app(MediaService::class)->upload(
+                new UploadedFile($file, $product->slug.'.svg', 'image/svg+xml', null, true),
+                ['title' => $product->title, 'alt_text' => $product->title, 'library_visible' => true],
+            );
+            $product->forceFill(['thumbnail_media_id' => $media->id])->save();
+        } catch (Throwable $exception) {
+            // Sample images are optional: the store still works with the card placeholder.
+            report($exception);
+        }
+    }
+
+    /** A few approved sample reviews, so product cards show a star rating. */
+    private function seedReviews(EcommerceProduct $product): void
+    {
+        $reviewable = ['reviewable_type' => $product->getMorphClass(), 'reviewable_id' => $product->id];
+        if (Review::query()->where($reviewable)->exists()) {
+            return;
+        }
+
+        $seed = crc32($product->slug);
+        $names = ['Ayesha Rahman', 'Tanvir Hasan', 'Nusrat Jahan', 'Rafiq Islam', 'Sadia Akter', 'Imran Hossain'];
+        $comments = [
+            'Great quality for the price, delivered quickly.',
+            'Exactly as described. Would buy again.',
+            'Works well, packaging was neat and safe.',
+            'Good value. Customer support answered fast.',
+            'Very happy with this purchase.',
+        ];
+
+        for ($i = 0, $count = 3 + $seed % 4; $i < $count; $i++) {
+            Review::query()->create([
+                ...$reviewable,
+                'module_key' => 'product',
+                'name' => $names[($seed + $i) % count($names)],
+                'title' => 'Verified purchase',
+                'rating' => ($seed >> $i) % 5 === 0 ? 4 : 5,
+                'comment' => $comments[($seed + $i) % count($comments)],
+                'is_verified' => true,
+                'status' => 'approved',
+                'approved_at' => now(),
+            ]);
+        }
     }
 
     private function seedProduct(array $values, int $categoryId, array $variants = []): void
@@ -156,9 +258,9 @@ class EcommerceProductSeeder extends Seeder
                 ['attributeId' => 'size', 'value' => ['id' => strtolower($size), 'name' => $size]],
             ],
             'sku' => $sku,
-            'cost_price' => 650,
-            'regular_price' => 1200,
-            'sale_price' => 999,
+            'cost_price' => 8,
+            'regular_price' => 19.99,
+            'sale_price' => 14.99,
             'stock' => $stock,
             'low_stock_threshold' => 5,
             'is_active' => true,

@@ -11,6 +11,11 @@ class Menu extends Model
 {
     public const LOCATION_HEADER_PRIMARY = 'header_primary';
 
+    /** The thin promo strip above the default storefront header. */
+    public const LOCATION_HEADER_TOP = 'header_top';
+
+    public const LOCATIONS = [self::LOCATION_HEADER_PRIMARY, self::LOCATION_HEADER_TOP];
+
     protected $guarded = [];
 
     protected function casts(): array

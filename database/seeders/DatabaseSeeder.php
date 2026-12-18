@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
             CurrencySeeder::class,
             SettingsSeeder::class,
             MediaStorageProfileSeeder::class,
-            LayoutTemplateSeeder::class,
+            StorefrontDemoSeeder::class,
             GlobalSettingOptionSeeder::class,
             PaymentMethodSeeder::class,
             LanguageSeeder::class,

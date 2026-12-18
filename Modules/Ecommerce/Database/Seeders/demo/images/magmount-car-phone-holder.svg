@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edeef0"/></linearGradient>
+<linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#87919e"/><stop offset="1" stop-color="#475569"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<circle cx="505" cy="95" r="48" fill="#d1d5da"/><circle cx="95" cy="505" r="30" fill="#dadde1"/>
+<ellipse cx="300" cy="500" rx="170" ry="22" fill="#475569" fill-opacity=".14"/>
+<circle cx="300" cy="285" r="190" fill="url(#orb)"/>
+<circle cx="300" cy="285" r="190" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="250" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone" aria-hidden="true" x="175" y="160"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
+</svg>

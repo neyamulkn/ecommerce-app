@@ -1,0 +1,176 @@
+{
+    "module": "core",
+    "context": "site-footer",
+    "locale": "en",
+    "name": "Site Footer",
+    "sections": [
+        {
+            "id": "store-footer",
+            "isActive": true,
+            "layout": {
+                "columns": 1,
+                "widthMode": "full",
+                "width": {
+                    "desktop": "100%",
+                    "tablet": "100%",
+                    "mobile": "100%"
+                },
+                "gap": {
+                    "desktop": 0,
+                    "tablet": 0,
+                    "mobile": 0
+                },
+                "align": {
+                    "desktop": "center",
+                    "tablet": "center",
+                    "mobile": "center"
+                }
+            },
+            "columns": [
+                {
+                    "id": "store-footer-column",
+                    "width": {
+                        "desktop": "100%",
+                        "tablet": "100%",
+                        "mobile": "100%"
+                    },
+                    "widgets": [
+                        {
+                            "id": "store-footer-widget",
+                            "type": "StoreFooter",
+                            "source": "core",
+                            "moduleKey": "",
+                            "addonKey": "",
+                            "content": {
+                                "newsletterEyebrow": "VIP insider club",
+                                "newsletterTitle": "Subscribe for exclusive coupons & early product drops",
+                                "newsletterText": "Get weekend deals and new arrivals before anyone else. No spam, unsubscribe any time.",
+                                "newsletterPlaceholder": "Enter your email address",
+                                "newsletterButton": "Join & save",
+                                "newsletterSuccess": "Welcome to the club! Check your inbox for your coupon.",
+                                "columns": [
+                                    {
+                                        "title": "Customer Care",
+                                        "menu": "@menu:Customer Care"
+                                    },
+                                    {
+                                        "title": "About the Store",
+                                        "menu": "@menu:About the Store"
+                                    },
+                                    {
+                                        "title": "Shop by Category",
+                                        "menu": "@menu:Shop by Category"
+                                    }
+                                ],
+                                "appTitle": "Download our app",
+                                "appText": "Scan to get app-only deals and order updates on your phone.",
+                                "appBadge": "iOS & Android",
+                                "appRating": "Rated 4.8 by shoppers",
+                                "appLink": "/contact",
+                                "socialTitle": "Connect with us",
+                                "socials": [
+                                    {
+                                        "network": "facebook",
+                                        "url": "https://facebook.com"
+                                    },
+                                    {
+                                        "network": "instagram",
+                                        "url": "https://instagram.com"
+                                    },
+                                    {
+                                        "network": "youtube",
+                                        "url": "https://youtube.com"
+                                    },
+                                    {
+                                        "network": "x",
+                                        "url": "https://x.com"
+                                    },
+                                    {
+                                        "network": "tiktok",
+                                        "url": "https://tiktok.com"
+                                    }
+                                ],
+                                "hotlineLabel": "Customer support hotline",
+                                "hotline": "+1 (800) 555-0199",
+                                "email": "support@example.com",
+                                "copyright": "© {year} Ecommerce ERP. All rights reserved.",
+                                "bottomMenu": "@menu:Legal",
+                                "paymentLabels": "VISA, Mastercard, PayPal, Apple Pay, Cash on delivery"
+                            },
+                            "settings": {},
+                            "isActive": true
+                        }
+                    ],
+                    "settings": []
+                }
+            ],
+            "settings": {
+                "background": {
+                    "type": "color",
+                    "color": "transparent"
+                },
+                "padding": {
+                    "desktop": {
+                        "top": "0px",
+                        "right": "0px",
+                        "bottom": "0px",
+                        "left": "0px"
+                    },
+                    "tablet": {
+                        "top": "0px",
+                        "right": "0px",
+                        "bottom": "0px",
+                        "left": "0px"
+                    },
+                    "mobile": {
+                        "top": "0px",
+                        "right": "0px",
+                        "bottom": "0px",
+                        "left": "0px"
+                    }
+                },
+                "margin": {
+                    "desktop": {
+                        "top": "0px",
+                        "right": "0px",
+                        "bottom": "0px",
+                        "left": "0px"
+                    },
+                    "tablet": {
+                        "top": "0px",
+                        "right": "0px",
+                        "bottom": "0px",
+                        "left": "0px"
+                    },
+                    "mobile": {
+                        "top": "0px",
+                        "right": "0px",
+                        "bottom": "0px",
+                        "left": "0px"
+                    }
+                },
+                "borderRadius": {
+                    "desktop": {
+                        "topLeft": "0px",
+                        "topRight": "0px",
+                        "bottomRight": "0px",
+                        "bottomLeft": "0px"
+                    },
+                    "tablet": {
+                        "topLeft": "0px",
+                        "topRight": "0px",
+                        "bottomRight": "0px",
+                        "bottomLeft": "0px"
+                    },
+                    "mobile": {
+                        "topLeft": "0px",
+                        "topRight": "0px",
+                        "bottomRight": "0px",
+                        "bottomLeft": "0px"
+                    }
+                }
+            },
+            "sort_order": 0
+        }
+    ]
+}

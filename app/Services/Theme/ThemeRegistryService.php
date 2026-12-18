@@ -37,7 +37,7 @@ class ThemeRegistryService
             'description' => 'The standard look that comes with your website.',
             'version' => '',
             'author' => '',
-            'has_demo' => false,
+            'has_demo' => ThemeDemoStore::exists(resource_path('js/frontend')),
             'usable' => true,
             'license' => null,
             'removable' => false,
@@ -240,6 +240,11 @@ class ThemeRegistryService
      */
     public function path(string $key): ?string
     {
+        // The default storefront keeps its demo content (demo/menus.json, pages, templates) with the core frontend.
+        if ($key === ActiveTheme::BASE) {
+            return resource_path('js/frontend');
+        }
+
         return $this->entries()->get($key)['path'] ?? null;
     }
 

@@ -4,11 +4,13 @@ namespace Modules\Ecommerce\Models;
 
 use App\Models\Category;
 use App\Models\Media;
+use App\Models\Review;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -47,6 +49,12 @@ class EcommerceProduct extends Model
     public function getFeatureImageAttribute(): ?string
     {
         return $this->thumbnailMedia?->url;
+    }
+
+    /** Approved customer reviews (the shared core reviews table). */
+    public function approvedReviews(): MorphMany
+    {
+        return $this->morphMany(Review::class, 'reviewable')->where('status', 'approved');
     }
 
     public function categories(): BelongsToMany

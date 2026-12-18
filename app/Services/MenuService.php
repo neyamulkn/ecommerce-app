@@ -51,6 +51,7 @@ class MenuService
     {
         return [
             ['value' => Menu::LOCATION_HEADER_PRIMARY, 'label' => 'Site Header'],
+            ['value' => Menu::LOCATION_HEADER_TOP, 'label' => 'Header Top Bar'],
             ['value' => '', 'label' => 'Unassigned'],
         ];
     }

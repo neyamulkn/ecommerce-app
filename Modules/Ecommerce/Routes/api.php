@@ -18,6 +18,7 @@ Route::prefix('ecommerce')->name('ecommerce.storefront.')->group(function (): vo
     Route::patch('/checkout/coupon', [EcommerceCheckoutController::class, 'coupon'])->middleware('throttle:20,1')->name('checkout.coupon');
     Route::post('/checkout/place-order', [EcommerceCheckoutController::class, 'place'])->middleware('throttle:10,1')->name('checkout.place');
     Route::get('/products', [EcommerceStorefrontController::class, 'index'])->name('products.index');
+    Route::get('/catalog-options', [EcommerceStorefrontController::class, 'catalogOptions'])->name('catalog-options');
     Route::get('/products/{slug}', [EcommerceStorefrontController::class, 'show'])->name('products.show');
 });
 

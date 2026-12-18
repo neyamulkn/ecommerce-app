@@ -1,0 +1,168 @@
+[
+    {
+        "title": "Main Menu",
+        "location": "header_primary",
+        "sort_order": 10,
+        "items": [
+            {
+                "title": "Home",
+                "url": "/"
+            },
+            {
+                "title": "Shop All",
+                "url": "/products"
+            },
+            {
+                "title": "Electronics",
+                "url": "/products?category=ecommerce-electronics"
+            },
+            {
+                "title": "Computers & Gaming",
+                "url": "/products?category=ecommerce-computers-gaming"
+            },
+            {
+                "title": "Home & Kitchen",
+                "url": "/products?category=ecommerce-home-kitchen"
+            },
+            {
+                "title": "Fashion",
+                "url": "/products?category=ecommerce-fashion"
+            },
+            {
+                "title": "Sports & Outdoor",
+                "url": "/products?category=ecommerce-sports-outdoor"
+            },
+            {
+                "title": "Blog",
+                "url": "/blog"
+            },
+            {
+                "title": "Contact",
+                "url": "/contact"
+            }
+        ]
+    },
+    {
+        "title": "Header Top Bar",
+        "location": "header_top",
+        "sort_order": 11,
+        "items": [
+            {
+                "title": "Flash deals: up to 40% off today",
+                "url": "/products?sort=discount"
+            },
+            {
+                "title": "Free delivery on orders over $49",
+                "url": "/products"
+            },
+            {
+                "title": "100% buyer protection",
+                "url": "/about-us"
+            },
+            {
+                "title": "Easy 14-day returns",
+                "url": "/contact"
+            },
+            {
+                "title": "Track my order",
+                "url": "/account/orders"
+            },
+            {
+                "title": "Help & support",
+                "url": "/contact"
+            }
+        ]
+    },
+    {
+        "title": "Customer Care",
+        "sort_order": 20,
+        "items": [
+            {
+                "title": "Help Center",
+                "url": "/contact"
+            },
+            {
+                "title": "Track My Order",
+                "url": "/account/orders"
+            },
+            {
+                "title": "Returns & Refunds",
+                "url": "/contact"
+            },
+            {
+                "title": "Shipping Information",
+                "url": "/about-us"
+            },
+            {
+                "title": "My Account",
+                "url": "/account"
+            }
+        ]
+    },
+    {
+        "title": "About the Store",
+        "sort_order": 30,
+        "items": [
+            {
+                "title": "About Us",
+                "url": "/about-us"
+            },
+            {
+                "title": "Blog",
+                "url": "/blog"
+            },
+            {
+                "title": "Contact Us",
+                "url": "/contact"
+            },
+            {
+                "title": "Wishlist",
+                "url": "/account/wishlist"
+            },
+            {
+                "title": "Shopping Cart",
+                "url": "/cart"
+            }
+        ]
+    },
+    {
+        "title": "Shop by Category",
+        "sort_order": 40,
+        "items": [
+            {
+                "title": "All Products",
+                "url": "/products"
+            },
+            {
+                "title": "Electronics",
+                "url": "/products?category=ecommerce-electronics"
+            },
+            {
+                "title": "Home & Kitchen",
+                "url": "/products?category=ecommerce-home-kitchen"
+            },
+            {
+                "title": "Fashion",
+                "url": "/products?category=ecommerce-fashion"
+            },
+            {
+                "title": "Beauty & Health",
+                "url": "/products?category=ecommerce-beauty-health"
+            }
+        ]
+    },
+    {
+        "title": "Legal",
+        "sort_order": 50,
+        "items": [
+            {
+                "title": "Privacy Policy",
+                "url": "/privacy-policy"
+            },
+            {
+                "title": "Terms & Conditions",
+                "url": "/terms-conditions"
+            }
+        ]
+    }
+]

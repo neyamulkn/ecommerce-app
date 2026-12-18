@@ -44,6 +44,8 @@ class StorefrontProductResource extends JsonResource
                 : ($this->thumbnailMedia?->thumb_url ?: $this->thumbnailMedia?->url),
             'feature_image_alt' => $this->feature_image_alt,
             'is_featured' => $this->is_featured,
+            'rating_average' => $this->rating_average !== null ? round((float) $this->rating_average, 1) : null,
+            'reviews_count' => (int) ($this->reviews_count ?? 0),
             'purchasable' => $this->visibility === 'public' && $canPurchase,
             'manage_stock' => $this->manage_stock,
             'allow_backorders' => $this->allow_backorders,

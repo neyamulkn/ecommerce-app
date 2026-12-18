@@ -1,0 +1,185 @@
+{
+    "slug": "blog",
+    "name": "Blog",
+    "type": "custom",
+    "is_home": false,
+    "is_system": false,
+    "translations": {
+        "en": {
+            "title": "Blog",
+            "meta_title": "Blog",
+            "meta_description": "Buying guides, product tips and store news."
+        }
+    },
+    "layouts": {
+        "en": [
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "full",
+                        "contentWidthPreset": "full",
+                        "width": "100%",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "store-blog-archive-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "store-blog-archive",
+                                    "type": "BlogArchive",
+                                    "source": "core",
+                                    "moduleKey": "",
+                                    "addonKey": "",
+                                    "content": {
+                                        "title": "Latest stories",
+                                        "subtitle": "Buying guides, product tips, and updates from our team.",
+                                        "category": "",
+                                        "postsPerPage": 9,
+                                        "showFilters": true,
+                                        "columnsDesktop": 3,
+                                        "columnsTablet": 2,
+                                        "columnsMobile": 1,
+                                        "buttonLabel": "View all articles",
+                                        "buttonLink": "/blog"
+                                    },
+                                    "settings": {
+                                        "textControl": {
+                                            "color": "#374151"
+                                        },
+                                        "padding": {
+                                            "desktop": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "tablet": {
+                                                "top": "10px",
+                                                "right": "10px",
+                                                "bottom": "10px",
+                                                "left": "10px"
+                                            },
+                                            "mobile": {
+                                                "top": "8px",
+                                                "right": "8px",
+                                                "bottom": "8px",
+                                                "left": "8px"
+                                            }
+                                        },
+                                        "margin": {
+                                            "desktop": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "tablet": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "mobile": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            }
+                                        },
+                                        "background": {
+                                            "type": "color",
+                                            "color": "transparent"
+                                        }
+                                    },
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

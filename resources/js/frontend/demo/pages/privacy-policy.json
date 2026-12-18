@@ -1,0 +1,128 @@
+{
+    "slug": "privacy-policy",
+    "name": "Privacy Policy",
+    "type": "custom",
+    "is_home": false,
+    "is_system": false,
+    "translations": {
+        "en": {
+            "title": "Privacy Policy",
+            "meta_title": "Privacy Policy",
+            "meta_description": "How we collect, use and protect your personal information."
+        }
+    },
+    "layouts": {
+        "en": [
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "boxed",
+                        "contentWidthPreset": "custom",
+                        "width": "860px",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "store-privacy-policy-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "store-privacy-policy-text",
+                                    "type": "TextEditor",
+                                    "source": "core",
+                                    "moduleKey": "",
+                                    "addonKey": "",
+                                    "content": {
+                                        "html": "<h1>Privacy Policy</h1><p>This policy explains what personal information we collect when you shop with us, how we use it and the choices you have.</p><h3>Information we collect</h3><p>Your name, contact details and delivery address when you place an order or create an account, and the details of your orders.</p><h3>How we use it</h3><p>To process and deliver orders, provide customer support, and, if you agree, send you offers. We never sell your personal information.</p><h3>Your choices</h3><p>You can update your details in your account or <a href=\"/contact\">contact us</a> to access or delete your data.</p><p><em>Replace this sample text with your own policy.</em></p>"
+                                    },
+                                    "settings": {},
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "56px",
+                            "right": "24px",
+                            "bottom": "56px",
+                            "left": "24px"
+                        },
+                        "tablet": {
+                            "top": "44px",
+                            "right": "24px",
+                            "bottom": "44px",
+                            "left": "24px"
+                        },
+                        "mobile": {
+                            "top": "32px",
+                            "right": "20px",
+                            "bottom": "32px",
+                            "left": "20px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

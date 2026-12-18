@@ -86,8 +86,8 @@ const externalGlobals = {
     "@customerPortal/api/axios": "GoFlyPackageHost.shared.CustomerPortalApi",
     // One account menu logic for the core header and every theme header.
     "@customerPortal/hooks/useCustomerAccountMenu": "GoFlyPackageHost.shared.useCustomerAccountMenu",
-    // Booking-page help (contact buttons and messages), one copy for every module's booking pages.
-    "@customerPortal/components/BookingSupport": "GoFlyPackageHost.shared.BookingSupport",
+    // Order-page help (contact buttons and messages), one copy for every module's order pages.
+    "@customerPortal/components/OrderSupport": "GoFlyPackageHost.shared.OrderSupport",
 };
 
 const slug = (value) =>

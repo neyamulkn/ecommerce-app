@@ -1353,6 +1353,24 @@ const widgetList = [
         title: 'Advanced',
         widgets: [
             {
+                type: 'StoreFooter',
+                label: 'Store Footer',
+                icon: 'PanelBottom',
+                availableIn: ['footer'],
+                defaultContent: {
+                    newsletterEyebrow: 'Newsletter',
+                    newsletterTitle: 'Subscribe for exclusive deals',
+                    newsletterText: 'New arrivals and offers, straight to your inbox.',
+                    newsletterButton: 'Subscribe',
+                    columns: [],
+                    socialTitle: 'Connect with us',
+                    socials: [],
+                    copyright: '© {year} All rights reserved.',
+                },
+                defaultSettings: {},
+                fields: [],
+            },
+            {
                 type: 'SearchAction',
                 label: 'Search & Action',
                 icon: 'Search',

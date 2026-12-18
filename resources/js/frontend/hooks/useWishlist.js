@@ -181,3 +181,10 @@ export default function useWishlist(type, id) {
 
     return { wished, toggle };
 }
+
+/** How many items are on the wishlist (for header badges). */
+export function useWishlistCount() {
+    useEffect(start, []);
+
+    return useSyncExternalStore(subscribe, () => keys.size, () => 0);
+}

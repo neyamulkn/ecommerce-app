@@ -1,0 +1,128 @@
+{
+    "slug": "terms-conditions",
+    "name": "Terms & Conditions",
+    "type": "custom",
+    "is_home": false,
+    "is_system": false,
+    "translations": {
+        "en": {
+            "title": "Terms & Conditions",
+            "meta_title": "Terms & Conditions",
+            "meta_description": "The terms that apply when you shop on our store."
+        }
+    },
+    "layouts": {
+        "en": [
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "boxed",
+                        "contentWidthPreset": "custom",
+                        "width": "860px",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "store-terms-conditions-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "store-terms-conditions-text",
+                                    "type": "TextEditor",
+                                    "source": "core",
+                                    "moduleKey": "",
+                                    "addonKey": "",
+                                    "content": {
+                                        "html": "<h1>Terms &amp; Conditions</h1><p>By placing an order on this store you agree to the terms below.</p><h3>Orders and prices</h3><p>All prices are shown in the store currency and include applicable taxes unless stated otherwise. We may cancel an order if a product is unavailable or mispriced.</p><h3>Delivery</h3><p>Delivery times are estimates and start once payment is confirmed.</p><h3>Returns</h3><p>Eligible items can be returned within the return window shown on the product page.</p><p><em>Replace this sample text with your own terms.</em></p>"
+                                    },
+                                    "settings": {},
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "56px",
+                            "right": "24px",
+                            "bottom": "56px",
+                            "left": "24px"
+                        },
+                        "tablet": {
+                            "top": "44px",
+                            "right": "24px",
+                            "bottom": "44px",
+                            "left": "24px"
+                        },
+                        "mobile": {
+                            "top": "32px",
+                            "right": "20px",
+                            "bottom": "32px",
+                            "left": "20px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

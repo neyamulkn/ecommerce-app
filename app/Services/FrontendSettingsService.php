@@ -74,6 +74,7 @@ class FrontendSettingsService
         $settings['languages'] = $this->activeLanguages();
         $settings['menus'] = [
             Menu::LOCATION_HEADER_PRIMARY => $this->menus->publicByLocation(Menu::LOCATION_HEADER_PRIMARY),
+            Menu::LOCATION_HEADER_TOP => $this->menus->publicByLocation(Menu::LOCATION_HEADER_TOP),
         ];
         $settings['_cache_versions'] = array_replace(
             is_array($settings['_cache_versions'] ?? null) ? $settings['_cache_versions'] : [],

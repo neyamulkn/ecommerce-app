@@ -1,0 +1,128 @@
+{
+    "slug": "about-us",
+    "name": "About Us",
+    "type": "custom",
+    "is_home": false,
+    "is_system": false,
+    "translations": {
+        "en": {
+            "title": "About Us",
+            "meta_title": "About Us",
+            "meta_description": "Who we are and how we serve our customers."
+        }
+    },
+    "layouts": {
+        "en": [
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "boxed",
+                        "contentWidthPreset": "custom",
+                        "width": "860px",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "store-about-us-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "store-about-us-text",
+                                    "type": "TextEditor",
+                                    "source": "core",
+                                    "moduleKey": "",
+                                    "addonKey": "",
+                                    "content": {
+                                        "html": "<h1>About our store</h1><p>We bring together quality products, fair prices and reliable delivery so shopping online feels simple and safe.</p><h3>What we stand for</h3><ul><li><strong>Genuine products</strong>: sourced from trusted brands and sellers only.</li><li><strong>Reliable delivery</strong>: orders are packed with care and shipped on time.</li><li><strong>Real support</strong>: friendly help before and after your purchase.</li></ul><p>Questions? <a href=\"/contact\">Contact our team</a>, we are happy to help.</p>"
+                                    },
+                                    "settings": {},
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "56px",
+                            "right": "24px",
+                            "bottom": "56px",
+                            "left": "24px"
+                        },
+                        "tablet": {
+                            "top": "44px",
+                            "right": "24px",
+                            "bottom": "44px",
+                            "left": "24px"
+                        },
+                        "mobile": {
+                            "top": "32px",
+                            "right": "20px",
+                            "bottom": "32px",
+                            "left": "20px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

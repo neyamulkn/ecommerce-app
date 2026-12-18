@@ -33,6 +33,10 @@ class EcommerceStorefrontService
                 fn (Builder $query) => $query->whereIn('categories.id', $categoryIds),
             ))
             ->when($filters['brand'] ?? null, fn (Builder $query, string $brand) => $query->where('brand', $brand))
+            ->when($filters['on_sale'] ?? false, fn (Builder $query) => $query->whereNotNull('sale_price')
+                ->where('sale_price', '>', 0)
+                ->whereColumn('sale_price', '<', 'regular_price'))
+            ->when($filters['featured'] ?? false, fn (Builder $query) => $query->where('is_featured', true))
             ->tap(fn (Builder $query) => $this->applySorting($query, $filters['sort'] ?? 'latest'))
             ->paginate(min(48, max(1, (int) ($filters['per_page'] ?? 12))));
 
@@ -112,7 +116,9 @@ class EcommerceStorefrontService
             ->with([
                 'categories:id,name,slug,parent_id',
                 'thumbnailMedia:id,storage_profile_id,disk,path,thumbnail_path',
-            ]);
+            ])
+            ->withAvg('approvedReviews as rating_average', 'rating')
+            ->withCount('approvedReviews as reviews_count');
     }
 
     public function prepareProductCards(Collection $products, Request $request): Collection
@@ -128,8 +134,9 @@ class EcommerceStorefrontService
             'categories' => Category::query()
                 ->where('module_key', 'ecommerce')
                 ->where('status', true)
+                ->orderBy('sort_order')
                 ->orderBy('name')
-                ->get(['id', 'name', 'slug']),
+                ->get(['id', 'parent_id', 'name', 'slug', 'icon']),
             'brands' => $this->visibleProducts()
                 ->whereNotNull('brand')
                 ->where('brand', '<>', '')
@@ -183,6 +190,8 @@ class EcommerceStorefrontService
             'name' => $query->orderBy('title'),
             'price_low' => $query->orderByRaw('COALESCE(sale_price, regular_price) asc'),
             'price_high' => $query->orderByRaw('COALESCE(sale_price, regular_price) desc'),
+            // Biggest saving first: products without a sale price sort last.
+            'discount' => $query->orderByRaw('CASE WHEN sale_price > 0 AND sale_price < regular_price THEN (regular_price - sale_price) / regular_price ELSE 0 END desc')->latest('id'),
             default => $query->latest('id'),
         };
     }

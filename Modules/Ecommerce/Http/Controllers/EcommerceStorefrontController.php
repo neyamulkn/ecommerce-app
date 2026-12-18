@@ -39,6 +39,16 @@ class EcommerceStorefrontController extends Controller
         ]);
     }
 
+    /** Categories (with parent and icon) and brands for storefront navigation and search. */
+    public function catalogOptions(): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => 'Catalog options loaded successfully.',
+            'data' => $this->storefront->filterOptions(),
+        ]);
+    }
+
     public function show(Request $request, string $slug): JsonResponse
     {
         $product = $this->storefront->findBySlug($slug);

@@ -1,0 +1,716 @@
+{
+    "slug": "home",
+    "name": "Home",
+    "type": "home",
+    "is_home": true,
+    "is_system": false,
+    "translations": {
+        "en": {
+            "title": "Home",
+            "meta_title": "Online Store",
+            "meta_description": "Shop electronics, home, fashion and more with fast delivery, secure payment and easy returns."
+        }
+    },
+    "layouts": {
+        "en": [
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "full",
+                        "contentWidthPreset": "full",
+                        "width": "100%",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "store-hero-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "store-hero-widget",
+                                    "type": "EcommerceHeroShowcase",
+                                    "source": "module",
+                                    "moduleKey": "ecommerce",
+                                    "addonKey": "",
+                                    "content": {
+                                        "categoriesLimit": 9,
+                                        "promoEyebrow": "Local warehouse",
+                                        "promoTitle": "Fast nationwide delivery",
+                                        "promoText": "Delivered in 1–3 business days.",
+                                        "promoLink": "/products",
+                                        "slides": [
+                                            {
+                                                "badge": "End-of-season mega sale",
+                                                "tag": "Limited 72-hour window",
+                                                "title": "Smart Gear & Electronics Drop",
+                                                "subtitle": "Wireless audio, smart watches, laptops and gaming gear from the brands you trust.",
+                                                "highlight": "UP TO 40%",
+                                                "highlightSuffix": "off regular prices",
+                                                "primaryText": "Shop the sale",
+                                                "primaryLink": "/products?sort=discount",
+                                                "secondaryText": "Browse new arrivals",
+                                                "secondaryLink": "/products",
+                                                "colorFrom": "#0f172a",
+                                                "colorTo": "#4338ca"
+                                            },
+                                            {
+                                                "badge": "Home refresh",
+                                                "tag": "New arrivals",
+                                                "title": "Upgrade Your Kitchen & Living Space",
+                                                "subtitle": "Coffee makers, air fryers, lighting and dinnerware for everyday comfort.",
+                                                "highlight": "FROM $16",
+                                                "highlightSuffix": "with free delivery over $49",
+                                                "primaryText": "Shop home & kitchen",
+                                                "primaryLink": "/products?category=ecommerce-home-kitchen",
+                                                "secondaryText": "View all deals",
+                                                "secondaryLink": "/products?sort=discount",
+                                                "colorFrom": "#022c22",
+                                                "colorTo": "#0f766e"
+                                            },
+                                            {
+                                                "badge": "Outdoor season",
+                                                "tag": "Top rated",
+                                                "title": "Gear Up for Sports & Adventure",
+                                                "subtitle": "Tents, bottles, dumbbells and running shoes built to keep up with you.",
+                                                "highlight": "SAVE 25%",
+                                                "highlightSuffix": "on selected gear",
+                                                "primaryText": "Shop outdoor",
+                                                "primaryLink": "/products?category=ecommerce-sports-outdoor",
+                                                "secondaryText": "Shop fashion",
+                                                "secondaryLink": "/products?category=ecommerce-fashion",
+                                                "colorFrom": "#1e1b4b",
+                                                "colorTo": "#be123c"
+                                            }
+                                        ],
+                                        "giftEyebrow": "Welcome gift",
+                                        "giftNote": "New customers",
+                                        "giftTitle": "New customer bonus",
+                                        "giftAmount": "10% OFF",
+                                        "giftText": "Create an account and save on your first order.",
+                                        "giftButtonText": "Claim welcome offer",
+                                        "giftButtonLink": "/register",
+                                        "dealTitle": "Deal of the hour",
+                                        "dealButtonText": "Grab the deal"
+                                    },
+                                    "settings": {},
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            },
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "full",
+                        "contentWidthPreset": "full",
+                        "width": "100%",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "store-flash-deals-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "store-flash-deals-widget",
+                                    "type": "EcommerceFlashDeals",
+                                    "source": "module",
+                                    "moduleKey": "ecommerce",
+                                    "addonKey": "",
+                                    "content": {
+                                        "title": "Flash Deals",
+                                        "badge": "Live",
+                                        "subtitle": "The deepest discounts of the day, refreshed every day.",
+                                        "countdownLabel": "Ending in",
+                                        "endsAt": "",
+                                        "limit": 6,
+                                        "category": "",
+                                        "linkText": "View all deals",
+                                        "linkUrl": "/products?sort=discount"
+                                    },
+                                    "settings": {},
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            },
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "full",
+                        "contentWidthPreset": "full",
+                        "width": "100%",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "store-category-hubs-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "store-category-hubs-widget",
+                                    "type": "EcommerceCategoryHubs",
+                                    "source": "module",
+                                    "moduleKey": "ecommerce",
+                                    "addonKey": "",
+                                    "content": {
+                                        "title": "Explore popular hubs",
+                                        "subtitle": "Fast dispatch from our local warehouse.",
+                                        "linkText": "Browse all categories",
+                                        "linkUrl": "/products",
+                                        "featuredBadge": "Featured department",
+                                        "featuredTitle": "Computers & Gaming",
+                                        "featuredText": "Ultrabooks, 4K monitors, mechanical keyboards and controllers for work and play.",
+                                        "featuredTags": "Laptops, Monitors, Keyboards",
+                                        "featuredPriceLabel": "Featured deals starting at",
+                                        "featuredPrice": "$14.99",
+                                        "featuredLink": "/products?category=ecommerce-computers-gaming",
+                                        "hubs": [
+                                            {
+                                                "title": "Audio & Smart Watches",
+                                                "category": "ecommerce-electronics",
+                                                "linkText": "Explore electronics"
+                                            },
+                                            {
+                                                "title": "Home & Kitchen",
+                                                "category": "ecommerce-home-kitchen",
+                                                "linkText": "Explore home & kitchen"
+                                            },
+                                            {
+                                                "title": "Tools & Hardware",
+                                                "category": "ecommerce-tools-hardware",
+                                                "linkText": "Explore tools"
+                                            }
+                                        ]
+                                    },
+                                    "settings": {},
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            },
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "full",
+                        "contentWidthPreset": "full",
+                        "width": "100%",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "store-picks-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "store-picks-widget",
+                                    "type": "EcommerceProductTabs",
+                                    "source": "module",
+                                    "moduleKey": "ecommerce",
+                                    "addonKey": "",
+                                    "content": {
+                                        "title": "Picks for you",
+                                        "badge": "Personalized feed",
+                                        "subtitle": "Ranked by popularity, verified reviews and price drops.",
+                                        "perPage": 12,
+                                        "columns": "6",
+                                        "loadMoreText": "Load more products",
+                                        "tabs": [
+                                            {
+                                                "label": "All recommended",
+                                                "sort": "latest",
+                                                "category": "",
+                                                "onSale": false,
+                                                "featured": false
+                                            },
+                                            {
+                                                "label": "Biggest price drops",
+                                                "sort": "discount",
+                                                "category": "",
+                                                "onSale": true,
+                                                "featured": false
+                                            },
+                                            {
+                                                "label": "Best sellers",
+                                                "sort": "latest",
+                                                "category": "",
+                                                "onSale": false,
+                                                "featured": true
+                                            },
+                                            {
+                                                "label": "Lowest prices",
+                                                "sort": "price_low",
+                                                "category": "",
+                                                "onSale": false,
+                                                "featured": false
+                                            }
+                                        ]
+                                    },
+                                    "settings": {},
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            },
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "full",
+                        "contentWidthPreset": "full",
+                        "width": "100%",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "store-highlights-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "store-highlights-widget",
+                                    "type": "EcommerceServiceHighlights",
+                                    "source": "module",
+                                    "moduleKey": "ecommerce",
+                                    "addonKey": "",
+                                    "content": {
+                                        "items": [
+                                            {
+                                                "icon": "BadgeCheck",
+                                                "title": "Quality & authentic products",
+                                                "text": "Every item is checked and sourced from trusted brands and sellers."
+                                            },
+                                            {
+                                                "icon": "Warehouse",
+                                                "title": "Local warehouse",
+                                                "text": "Fast, tracked delivery to your door in 1–3 business days."
+                                            },
+                                            {
+                                                "icon": "Lock",
+                                                "title": "Secure payment",
+                                                "text": "Encrypted checkout with cards, mobile wallets and cash on delivery."
+                                            },
+                                            {
+                                                "icon": "Headset",
+                                                "title": "Dedicated support",
+                                                "text": "Friendly help with orders, returns and warranty, every day."
+                                            }
+                                        ]
+                                    },
+                                    "settings": {},
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -17,7 +17,7 @@ class SaveMenuRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'location' => ['nullable', Rule::in([Menu::LOCATION_HEADER_PRIMARY])],
+            'location' => ['nullable', Rule::in(Menu::LOCATIONS)],
         ];
     }
 }

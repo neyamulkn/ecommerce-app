@@ -45,6 +45,7 @@ const orderFormData = (payload) => {
 export const ecommerceStorefrontService = {
     bundleQuote: (id, payload, config = {}) => api.post(`/ecommerce/bundles/${id}/quote`, payload, config),
     list: (params = {}, config = {}) => api.get("/ecommerce/products", { ...config, params }),
+    catalogOptions: (config = {}) => api.get("/ecommerce/catalog-options", config),
     show: (slug, config = {}) => api.get(`/ecommerce/products/${encodeURIComponent(slug)}`, config),
     cart: () =>
         api
