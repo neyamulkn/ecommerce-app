@@ -2,6 +2,7 @@ import { CheckCircle2, Clock3, Package, RotateCcw, Send } from "lucide-react";
 import { useMemo, useState } from "react";
 import { formatDate } from "@frontend/utils/frontendDateTimeFormat";
 
+import { formatVariant } from "../../../formatVariant";
 import { customerOrderService } from "../../services/customerOrderService";
 
 const reasons = [
@@ -138,10 +139,17 @@ export default function CustomerReturns({ order, onChanged }) {
                                 order.returns?.item_policies?.[String(item.id)];
                             return (
                                 <label key={item.id} className="flex items-center gap-3 border-b border-slate-100 p-3 last:border-0">
-                                    <input type="checkbox" checked={quantity > 0} onChange={(event) => setSelected((current) => ({ ...current, [item.id]: event.target.checked ? maximum : 0 }))} className="size-4 rounded text-blue-600" />
-                                    <span className="grid size-10 place-items-center rounded-lg bg-slate-100 text-slate-400"><Package size={18} /></span>
+                                    <input type="checkbox" checked={quantity > 0} onChange={(event) => { setError(""); setSelected((current) => ({ ...current, [item.id]: event.target.checked ? maximum : 0 })); }} className="size-4 shrink-0 rounded text-blue-600" />
+                                    {item.image ? (
+                                        <img src={item.image} alt="" loading="lazy" className="size-12 shrink-0 rounded-lg border border-slate-100 object-cover" />
+                                    ) : (
+                                        <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-400"><Package size={18} /></span>
+                                    )}
                                     <span className="min-w-0 flex-1">
-                                        <strong className="block truncate text-sm text-slate-800">{item.product_name}</strong>
+                                        <strong className="line-clamp-2 text-sm leading-snug text-slate-800">{item.product_name}</strong>
+                                        {formatVariant(item.variant, { includeLabels: true }) ? (
+                                            <span className="block text-xs text-slate-500">{formatVariant(item.variant, { includeLabels: true })}</span>
+                                        ) : null}
                                         <span className="text-xs text-slate-500">
                                             Up to {maximum} unit(s)
                                             {policy?.deadline
@@ -149,7 +157,7 @@ export default function CustomerReturns({ order, onChanged }) {
                                                 : ""}
                                         </span>
                                     </span>
-                                    <input type="number" min="1" max={maximum} disabled={!quantity} value={quantity || ""} aria-label={`Return quantity for ${item.product_name}`} onChange={(event) => setSelected((current) => ({ ...current, [item.id]: Math.min(maximum, Math.max(1, Number(event.target.value))) }))} className="h-9 w-20 rounded-lg border border-slate-200 px-2 text-center disabled:bg-slate-100" />
+                                    <input type="number" min="1" max={maximum} disabled={!quantity} value={quantity || ""} aria-label={`Return quantity for ${item.product_name}`} onChange={(event) => setSelected((current) => ({ ...current, [item.id]: Math.min(maximum, Math.max(1, Number(event.target.value))) }))} className="h-9 w-14 shrink-0 rounded-lg border border-slate-200 px-1 text-center disabled:bg-slate-100 sm:w-20" />
                                 </label>
                             );
                         })}

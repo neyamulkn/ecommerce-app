@@ -67,6 +67,36 @@ class EcommerceCartCouponTest extends TestCase
             ->assertJsonPath('data.cart.coupon_discount', '0.00');
     }
 
+    public function test_returning_customer_checkout_offers_the_last_delivery_address(): void
+    {
+        $product = $this->product();
+        $user = \App\Models\User::factory()->create(['status' => 'active']);
+        $customer = \App\Models\Customer::query()->forceCreate([
+            'customer_code' => 'CUS-ADDR-1',
+            'name' => 'Returning Buyer',
+            'email' => 'returning@example.test',
+            'portal_user_id' => $user->id,
+        ]);
+        \Modules\Ecommerce\Models\EcommerceOrder::query()->create([
+            'order_number' => 'EC-ADDR-1',
+            'customer_id' => $customer->id,
+            'customer_name' => 'Returning Buyer',
+            'currency' => 'USD',
+            'subtotal' => 10, 'discount_total' => 0, 'shipping_total' => 0, 'tax_total' => 0, 'grand_total' => 10,
+            'order_status' => 'completed',
+            'payment_status' => 'paid',
+            'shipping_address' => ['address' => 'House 12, Road 5', 'city' => 'Dhaka', 'country' => 'BD', 'name' => 'ignored'],
+            'placed_at' => now()->subDay(),
+        ]);
+
+        $this->actingAs($user, 'sanctum');
+        $added = $this->postJson('/api/v1/ecommerce/cart/items', ['product_id' => $product->id, 'quantity' => 1])->assertOk();
+        $headers = ['X-Cart-Token' => $added->json('data.cart_token')];
+
+        $this->postJson('/api/v1/ecommerce/checkout', ['source' => 'cart', 'cart_item_ids' => [$added->json('data.cart.items.0.id')]], $headers)
+            ->assertCreated()
+            ->assertJsonPath('data.session.saved_address', ['address' => 'House 12, Road 5', 'city' => 'Dhaka', 'country' => 'BD']);
+    }
     private function product(): EcommerceProduct
     {
         return EcommerceProduct::query()->create([

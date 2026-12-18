@@ -401,6 +401,23 @@ class MultiVendorSellerFulfillmentTest extends TestCase
     }
 
     /** @return array{EcommerceOrder, Seller, Seller} */
+    public function test_seller_dashboard_shows_only_the_sellers_own_numbers(): void
+    {
+        [$order, $sellerA] = $this->mixedSellerOrder();
+        app(SellerOrderProjectionService::class)->project($order);
+        $this->product($sellerA, 'Almost gone', 'almost-gone', 100)->forceFill(['manage_stock' => true, 'stock' => 2])->save();
+
+        $this->actingAs($sellerA->user, 'seller');
+        $data = $this->getJson('/api/v1/seller/dashboard')->assertOk()->json('data');
+
+        $this->assertSame(1, $data['orders']['total']);
+        $this->assertSame(1, $data['orders']['open']);
+        $this->assertEquals(1700, $data['orders']['month_sales']);
+        $this->assertSame('ORD-MULTI-1', $data['orders']['recent'][0]['order_number']);
+        $this->assertSame(3, $data['products']['published']);
+        $this->assertSame(1, $data['products']['low_stock']);
+        $this->assertSame(0, $data['returns']['open']);
+    }
     private function mixedSellerOrder(): array
     {
         $sellerA = $this->seller('Seller A', 'seller-a@example.test');

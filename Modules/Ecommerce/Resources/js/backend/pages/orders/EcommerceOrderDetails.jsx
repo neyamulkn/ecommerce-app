@@ -128,9 +128,12 @@ export default function EcommerceOrderDetails() {
                 <>
                     {order.invoice && can("invoice") ? <button type="button" onClick={() => navigate(`/admin/invoices/${order.invoice.id}`)} className="inline-flex h-10 items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 text-sm font-semibold text-blue-700 hover:bg-blue-100"><FileText className="size-4" /> View invoice</button> : null}
                     {(canEdit || canCancel) && statusOptions.length > 1 ? (
-                        <select value={order.order_status} disabled={saving} onChange={(event) => updateStatus(event.target.value)} className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-blue-500 disabled:opacity-60">
-                            {statusOptions.map((status) => <option key={status} value={status}>{status === "completed" ? "Delivered" : status.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase())}</option>)}
-                        </select>
+                        <span className="relative inline-flex items-center">
+                            <select value={order.order_status} disabled={saving} aria-busy={saving} onChange={(event) => updateStatus(event.target.value)} className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-blue-500 disabled:opacity-60">
+                                {statusOptions.map((status) => <option key={status} value={status}>{status === "completed" ? "Delivered" : status.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase())}</option>)}
+                            </select>
+                            {saving ? <span className="ml-2 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500"><LoaderCircle className="size-4 animate-spin" /> Updating…</span> : null}
+                        </span>
                     ) : null}
                 </>
             }

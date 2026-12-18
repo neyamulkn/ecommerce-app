@@ -1,4 +1,4 @@
-import { Ban, CheckCircle2, PackageCheck, Send, Truck, X, XCircle } from "lucide-react";
+import { Ban, CheckCircle2, Loader2, PackageCheck, Send, Truck, X, XCircle } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { ConfirmAlertModal, useConfirmAlertModalHook } from "@backend/modal/ConfirmAlertModal";
@@ -368,14 +368,29 @@ function Field({ label, value, onChange, placeholder }) {
     );
 }
 
-function ActionButton({ icon: Icon, children, ...props }) {
+/** Shows a spinner on the clicked button until its (async) action finishes, so it can't be sent twice. */
+function ActionButton({ icon: Icon, children, onClick, disabled, ...props }) {
+    const [pending, setPending] = useState(false);
+    const click = async (event) => {
+        if (pending) return;
+        setPending(true);
+        try {
+            await onClick?.(event);
+        } finally {
+            setPending(false);
+        }
+    };
+
     return (
         <button
             type="button"
             className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-blue-600 px-3 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+            disabled={disabled || pending}
+            aria-busy={pending}
+            onClick={click}
             {...props}
         >
-            <Icon className="size-3.5" /> {children}
+            {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Icon className="size-3.5" />} {children}
         </button>
     );
 }

@@ -298,6 +298,7 @@ class EcommerceCheckoutService
                 'currency' => $session->currency,
                 'customer_id' => $session->customer_id,
                 'contact' => $session->contact,
+                'saved_address' => $requiresShipping ? $this->lastShippingAddress($session->customer_id) : null,
                 'default_country' => $this->checkoutCountry($customer),
                 'items' => $items,
                 'requires_shipping' => $requiresShipping,
@@ -732,6 +733,25 @@ class EcommerceCheckoutService
         }
 
         return [$session, $rawToken];
+    }
+
+    /** The delivery address of the customer's latest order, so a returning buyer doesn't type it again. */
+    private function lastShippingAddress(?int $customerId): ?array
+    {
+        if (! $customerId) {
+            return null;
+        }
+
+        $address = EcommerceOrder::query()
+            ->where('customer_id', $customerId)
+            ->whereNotNull('shipping_address')
+            ->latest('id')
+            ->value('shipping_address');
+        $address = is_string($address) ? json_decode($address, true) : $address;
+
+        return is_array($address) && filled($address['address'] ?? null)
+            ? array_intersect_key($address, array_flip(['address', 'city', 'state', 'postal_code', 'country']))
+            : null;
     }
 
     private function orderResponse(EcommerceOrder $order): array

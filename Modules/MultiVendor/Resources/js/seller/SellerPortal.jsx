@@ -22,6 +22,7 @@ const SellerProductList = lazy(() =>
 const SellerProductForm = lazy(() => import("./SellerSharedProductForm"));
 const SellerBundleWorkspace = lazy(() => import("./SellerBundleWorkspace"));
 const SellerLayout = lazy(() => import("./SellerLayout"));
+const SellerHome = lazy(() => import("./SellerHome"));
 const SellerOrders = lazy(() => import("./SellerOrders"));
 const SellerReturns = lazy(() => import("./SellerReturns"));
 const SellerFinance = lazy(() => import("./SellerFinance"));
@@ -493,22 +494,7 @@ function Dashboard({ seller, onLogout, children }) {
             }
         >
             <SellerLayout seller={seller} onLogout={onLogout}>
-                {children || (
-                    <div>
-                        <h1 className="text-2xl font-bold text-slate-950">
-                            Welcome, {seller.user.name}
-                        </h1>
-                        <p className="mt-2 text-slate-600">
-                            Manage your product drafts and review their publishing status.
-                        </p>
-                        <Link
-                            to="/seller/products"
-                            className="mt-5 inline-block rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white"
-                        >
-                            Manage products
-                        </Link>
-                    </div>
-                )}
+                {children || <SellerHome seller={seller} />}
             </SellerLayout>
         </Suspense>
     );

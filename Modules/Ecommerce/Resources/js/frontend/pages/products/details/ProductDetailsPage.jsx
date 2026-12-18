@@ -151,6 +151,21 @@ export default function ProductDetailsPage() {
         );
     }, [attributes, product?.variants, selections]);
 
+    // An option is sold out when no variant with it (and the other options already picked) has stock left.
+    const tracksStock = Boolean(product?.manage_stock && !product?.allow_backorders);
+    const isOptionSoldOut = (attributeId, optionKey) => {
+        if (!tracksStock) return false;
+        const wanted = { ...selections, [attributeId]: optionKey };
+
+        return !(product?.variants || []).some((variant) => Number(variant.stock || 0) > 0
+            && attributes.every((attribute) => {
+                const chosen = wanted[attribute.attributeId];
+                if (!chosen) return true;
+                const option = variant.combination?.find((item) => String(item.attributeId) === String(attribute.attributeId));
+                return valueId(option?.value) === chosen;
+            }));
+    };
+
     useEffect(() => {
         if (!product) return;
 
@@ -600,11 +615,14 @@ export default function ProductDetailsPage() {
                                         const optionKey = valueId(option);
                                         const selected =
                                             selections[attribute.attributeId] === optionKey;
+                                        const soldOut = isOptionSoldOut(attribute.attributeId, optionKey);
                                         return (
                                             <button
                                                 key={optionKey}
                                                 type="button"
                                                 aria-pressed={selected}
+                                                aria-label={soldOut ? `${option.name || option.label || option.id} – ${t("Out of stock")}` : undefined}
+                                                title={soldOut ? t("Out of stock") : undefined}
                                                 onClick={() => {
                                                     setSelections((current) => ({
                                                         ...current,
@@ -612,7 +630,7 @@ export default function ProductDetailsPage() {
                                                     }));
                                                     setCartMessage("");
                                                 }}
-                                                className={`min-w-12 rounded-xl border px-3 py-2 text-sm font-semibold transition ${selected ? "border-blue-600 bg-blue-50 text-blue-700 ring-1 ring-blue-600" : "border-slate-200 hover:border-blue-300"}`}
+                                                className={`min-w-12 rounded-xl border px-3 py-2 text-sm font-semibold transition ${selected ? "border-blue-600 bg-blue-50 text-blue-700 ring-1 ring-blue-600" : "border-slate-200 hover:border-blue-300"} ${soldOut ? "border-dashed text-slate-400 line-through decoration-slate-400" : ""}`}
                                             >
                                                 {option.name || option.label || option.id}
                                             </button>

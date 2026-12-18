@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
+use Modules\MultiVendor\Http\Controllers\SellerDashboardController;
 use Modules\MultiVendor\Http\Controllers\SellerFinanceController;
 use Modules\MultiVendor\Http\Controllers\SellerOrderController;
 use Modules\MultiVendor\Http\Controllers\SellerPasswordResetController;
@@ -27,6 +28,7 @@ Route::prefix('seller')->middleware(EnsureFrontendRequestsAreStateful::class)->g
         Route::get('/bundles/{product}', [\Modules\MultiVendor\Http\Controllers\SellerBundleController::class, 'show'])->middleware('seller.permission:seller-bundles-view');
         Route::put('/bundles/{product}', [\Modules\MultiVendor\Http\Controllers\SellerBundleController::class, 'update'])->middleware('seller.permission:seller-products-manage');
         Route::get('/me', [SellerPortalAuthController::class, 'me']);
+        Route::get('/dashboard', SellerDashboardController::class);
         Route::put('/profile', [SellerPortalAuthController::class, 'updatePreferences'])
             ->middleware('seller.permission:seller-settings-manage');
         Route::post('/workspace', [SellerPortalAuthController::class, 'switchWorkspace']);

@@ -82,6 +82,7 @@ export const sellerApi = {
         await prepareSession();
         return api.put(`/returns/${id}`, form);
     },
+    dashboard: () => api.get("/dashboard"),
     financeSummary: () => api.get("/finance/summary"),
     financeTransactions: (params = {}) => api.get("/finance/transactions", { params }),
     financePayouts: (params = {}) => api.get("/finance/payouts", { params }),

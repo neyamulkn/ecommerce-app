@@ -102,10 +102,14 @@ export default function CheckoutPage() {
                 setForm((current) => ({
                     ...current,
                     contact: { ...current.contact, ...(session.contact || {}) },
-                    shipping_address: {
-                        ...current.shipping_address,
-                        country: current.shipping_address.country || session.default_country || "",
-                    },
+                    // Returning buyers start with their last delivery address; anything already typed is kept.
+                    shipping_address: current.shipping_address.address
+                        ? current.shipping_address
+                        : {
+                            ...current.shipping_address,
+                            ...(session.saved_address || {}),
+                            country: session.saved_address?.country || current.shipping_address.country || session.default_country || "",
+                        },
                     payment_method: defaultPaymentMethod,
                 }));
             })
