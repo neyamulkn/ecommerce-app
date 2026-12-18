@@ -63,6 +63,11 @@ class MultiVendorServiceProvider extends ServiceProvider
 
         Event::listen('ecommerce.return.completed', function (EcommerceReturn $return): void {
             app(SellerLedgerService::class)->reverseCompletedReturn($return);
+            // Fresh copy: the ledger loads the order with only a few columns.
+            $order = EcommerceOrder::query()->find($return->order_id);
+            if ($order) {
+                app(SellerOrderProjectionService::class)->project($order);
+            }
         });
 
         Event::listen('ecommerce.product.publishing', function (array $context): void {

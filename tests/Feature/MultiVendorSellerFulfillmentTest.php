@@ -220,6 +220,33 @@ class MultiVendorSellerFulfillmentTest extends TestCase
         $this->assertSame('requested', $sellerBReturn->refresh()->status);
     }
 
+    public function test_refunded_return_updates_only_the_returning_sellers_order(): void
+    {
+        [$order, $sellerA, $sellerB] = $this->mixedSellerOrder();
+        app(SellerOrderProjectionService::class)->project($order);
+        $order->forceFill(['order_status' => 'partially_returned'])->save();
+        $item = $order->items()->where('product_name', 'Product A1')->firstOrFail();
+        $return = EcommerceReturn::query()->create([
+            'order_id' => $order->id,
+            'return_number' => 'RET-MULTI-2',
+            'status' => 'completed',
+            'reason' => 'Test return',
+            'requested_refund_amount' => 500,
+            'refunded_amount' => 500,
+            'requested_at' => now(),
+        ]);
+        $return->items()->create(['order_item_id' => $item->id, 'quantity' => 1, 'refund_amount' => 500]);
+
+        event('ecommerce.return.completed', [$return->fresh()]);
+
+        $sellerAOrder = SellerOrder::query()->where('seller_id', $sellerA->id)->firstOrFail();
+        $sellerBOrder = SellerOrder::query()->where('seller_id', $sellerB->id)->firstOrFail();
+        $this->assertSame('partially_returned', $sellerAOrder->status);
+        $this->assertEquals(1200, (float) $sellerAOrder->grand_total);
+        $this->assertSame(2, $sellerAOrder->quantity_total);
+        $this->assertSame('completed', $sellerBOrder->status);
+        $this->assertEquals(900, (float) $sellerBOrder->grand_total);
+    }
     public function test_commission_rules_follow_the_fixed_resolution_order(): void
     {
         [$order, $seller] = $this->mixedSellerOrder();

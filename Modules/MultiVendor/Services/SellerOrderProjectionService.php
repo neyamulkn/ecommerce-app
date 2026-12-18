@@ -62,33 +62,33 @@ class SellerOrderProjectionService
                 return;
             }
             $groups = $items->groupBy(fn (EcommerceOrderItem $item): int => $snapshots[$item->id]['seller_id']);
+            $returned = $this->refundedReturnQuantities($order);
             $now = now();
-            $rows = $groups->map(function (Collection $sellerItems, int|string $sellerId) use ($order, $now, $snapshots): array {
+            $rows = $groups->map(function (Collection $sellerItems, int|string $sellerId) use ($order, $now, $snapshots, $returned): array {
                 $orderCancelled = $order->order_status === 'cancelled';
-                $activeQuantity = $orderCancelled ? 0 : $sellerItems->sum(fn (EcommerceOrderItem $item): int => max(
-                    0,
-                    (int) $item->quantity - (int) $item->cancelled_quantity,
-                ));
-                $activeRatio = fn (EcommerceOrderItem $item): float => $orderCancelled ? 0 : max(
-                    0,
-                    (int) $item->quantity - (int) $item->cancelled_quantity,
-                ) / max(1, (int) $item->quantity);
+                // Units still on the order (not cancelled), and of those the units the customer returned for a refund.
+                $keptQuantity = fn (EcommerceOrderItem $item): int => $orderCancelled ? 0 : max(0, (int) $item->quantity - (int) $item->cancelled_quantity);
+                $returnedQuantity = fn (EcommerceOrderItem $item): int => min($keptQuantity($item), (int) ($returned[$item->id] ?? 0));
+                $activeQuantity = $sellerItems->sum(fn (EcommerceOrderItem $item): int => $keptQuantity($item) - $returnedQuantity($item));
+                $sellerReturned = $sellerItems->sum($returnedQuantity);
+                $activeRatio = fn (EcommerceOrderItem $item): float => ($keptQuantity($item) - $returnedQuantity($item)) / max(1, (int) $item->quantity);
 
                 return [
                     'order_id' => $order->id,
                     'seller_id' => (int) $sellerId,
                     'seller_order_number' => $order->order_number.'-S'.$sellerId,
-                    'status' => $activeQuantity === 0 ? 'cancelled' : $order->order_status,
+                    'status' => $this->sellerStatus($order, $activeQuantity, $sellerReturned),
                     'currency' => $order->currency,
-                    'items_subtotal' => round($sellerItems->sum(fn (EcommerceOrderItem $item): float => (float) $item->unit_price * max(0, (int) $item->quantity - (int) $item->cancelled_quantity)), 2),
+                    'items_subtotal' => round($sellerItems->sum(fn (EcommerceOrderItem $item): float => (float) $item->unit_price * ($keptQuantity($item) - $returnedQuantity($item))), 2),
                     'discount_total' => round($sellerItems->sum(fn (EcommerceOrderItem $item): float => (float) $item->discount_total * $activeRatio($item)), 2),
                     'grand_total' => $orderCancelled ? 0 : round($sellerItems->sum(fn (EcommerceOrderItem $item): float => max(
                         0,
-                        (float) $item->line_total - (float) $item->cancelled_total,
+                        (float) $item->line_total - (float) $item->cancelled_total
+                            - (float) $item->line_total * $returnedQuantity($item) / max(1, (int) $item->quantity),
                     )), 2),
                     'commission_total' => round($sellerItems->sum(fn (EcommerceOrderItem $item): float => $snapshots[$item->id]['commission'] * $activeRatio($item)), 2),
                     'seller_net_total' => round($sellerItems->sum(fn (EcommerceOrderItem $item): float => $snapshots[$item->id]['net'] * $activeRatio($item)), 2),
-                    'item_count' => $orderCancelled ? 0 : $sellerItems->filter(fn (EcommerceOrderItem $item): bool => (int) $item->quantity > (int) $item->cancelled_quantity)->count(),
+                    'item_count' => $sellerItems->filter(fn (EcommerceOrderItem $item): bool => $keptQuantity($item) - $returnedQuantity($item) > 0)->count(),
                     'quantity_total' => $activeQuantity,
                     'placed_at' => $order->placed_at,
                     'created_at' => $now,
@@ -121,6 +121,34 @@ class SellerOrderProjectionService
                 }
             }
         });
+    }
+
+    /** @return array<int, int> order item id => units returned in completed, refunded returns */
+    private function refundedReturnQuantities(EcommerceOrder $order): array
+    {
+        return DB::table('ecommerce_return_items')
+            ->join('ecommerce_returns', 'ecommerce_returns.id', '=', 'ecommerce_return_items.return_id')
+            ->where('ecommerce_returns.order_id', $order->id)
+            ->where('ecommerce_returns.status', 'completed')
+            ->where('ecommerce_returns.refunded_amount', '>', 0)
+            ->groupBy('ecommerce_return_items.order_item_id')
+            ->selectRaw('ecommerce_return_items.order_item_id, SUM(ecommerce_return_items.quantity) as returned')
+            ->pluck('returned', 'order_item_id')
+            ->map(fn ($quantity): int => (int) $quantity)
+            ->all();
+    }
+
+    /** A seller's part shows its own returns; a seller whose items all stayed with the customer stays completed. */
+    private function sellerStatus(EcommerceOrder $order, int $activeQuantity, int $returnedQuantity): string
+    {
+        if ($returnedQuantity > 0) {
+            return $activeQuantity === 0 ? 'returned' : 'partially_returned';
+        }
+        if ($activeQuantity === 0) {
+            return 'cancelled';
+        }
+
+        return in_array($order->order_status, ['partially_returned', 'returned'], true) ? 'completed' : $order->order_status;
     }
 
     /** @param array<int, array<string, mixed>> $snapshots */
