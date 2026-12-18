@@ -82,17 +82,7 @@ class OfferStorefrontService
         $query = $this->storefront->productCardQuery();
         $this->applyTarget($query, $offer);
         $this->applyExclusions($query, $offer);
-        $query->when(filled($filters['search'] ?? null), function (Builder $query) use ($filters): void {
-            $search = trim((string) $filters['search']);
-            $query->where(fn (Builder $query) => $query
-                ->where('title', 'like', $search.'%')
-                ->orWhere('brand', 'like', $search.'%')
-                ->orWhere('sku', $search));
-        });
-
-        ($filters['sort'] ?? 'latest') === 'name'
-            ? $query->orderBy('title')->orderBy('id')
-            : $query->orderByDesc('id');
+        $this->storefront->applyListFilters($query, $filters);
 
         $paginator = $query->paginate(
             perPage: min(48, max(1, (int) ($filters['per_page'] ?? 24))),
@@ -101,6 +91,16 @@ class OfferStorefrontService
         $this->storefront->prepareProductCards(collect($paginator->items()), $request);
 
         return $paginator;
+    }
+
+    /** Categories, brands and price range of this offer's products, for the offer page filters. */
+    public function filterOptions(Offer $offer): array
+    {
+        $query = $this->storefront->productCardQuery();
+        $this->applyTarget($query, $offer);
+        $this->applyExclusions($query, $offer);
+
+        return $this->storefront->filterOptions($query);
     }
 
     public function widgetProducts(Offer $offer, array $filters, Request $request): Collection

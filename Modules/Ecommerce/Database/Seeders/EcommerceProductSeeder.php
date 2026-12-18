@@ -8,6 +8,7 @@ use App\Services\MediaService;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Modules\Ecommerce\Models\EcommerceProduct;
 use Throwable;
 
@@ -118,6 +119,7 @@ class EcommerceProductSeeder extends Seeder
             if ($product) {
                 $this->attachImage($product);
                 $this->seedReviews($product);
+                $this->seedOptionVariants($product, $item['options'] ?? []);
             }
         }
     }
@@ -245,6 +247,65 @@ class EcommerceProductSeeder extends Seeder
         $product->categories()->sync([$categoryId => ['is_primary' => true]]);
         foreach ($variants as $index => $variant) {
             $product->variants()->create([...$variant, 'sort_order' => $index]);
+        }
+    }
+
+    /**
+     * Variants for every combination of the catalog's options, e.g. Color × Size. A value may be
+     * {"name": "16 GB / 512 GB", "add": 150} to cost more than the base price. Skipped when the product has variants.
+     *
+     * @param  list<array{name: string, values: list<string|array{name: string, add?: float}>}>  $options
+     */
+    private function seedOptionVariants(EcommerceProduct $product, array $options): void
+    {
+        if ($options === [] || $product->variants()->exists()) {
+            return;
+        }
+
+        $attributes = array_map(fn (array $option): array => [
+            'attributeId' => Str::slug($option['name']),
+            'name' => $option['name'],
+            'values' => array_map(fn ($value): array => is_array($value)
+                ? ['id' => Str::slug($value['name']), 'name' => $value['name'], 'add' => (float) ($value['add'] ?? 0)]
+                : ['id' => Str::slug($value), 'name' => $value, 'add' => 0.0], $option['values']),
+        ], $options);
+
+        $combinations = [[]];
+        foreach ($attributes as $attribute) {
+            $next = [];
+            foreach ($combinations as $combination) {
+                foreach ($attribute['values'] as $value) {
+                    $next[] = [...$combination, ['attribute' => $attribute, 'value' => $value]];
+                }
+            }
+            $combinations = $next;
+        }
+
+        $product->update(['variation_attributes' => array_map(fn (array $attribute): array => [
+            'attributeId' => $attribute['attributeId'],
+            'name' => $attribute['name'],
+            'values' => array_map(fn (array $value): array => ['id' => $value['id'], 'name' => $value['name']], $attribute['values']),
+        ], $attributes)]);
+
+        $stock = max(2, intdiv((int) $product->stock, count($combinations)));
+        foreach ($combinations as $index => $combination) {
+            $add = array_sum(array_map(fn (array $part): float => $part['value']['add'], $combination));
+            $product->variants()->create([
+                'combination' => array_map(fn (array $part): array => [
+                    'attributeId' => $part['attribute']['attributeId'],
+                    'attributeName' => $part['attribute']['name'],
+                    'value' => ['id' => $part['value']['id'], 'name' => $part['value']['name']],
+                ], $combination),
+                'sku' => $product->sku.'-'.strtoupper(implode('-', array_map(fn (array $part): string => Str::limit(str_replace('-', '', $part['value']['id']), 4, ''), $combination))),
+                'cost_price' => $product->cost_price,
+                'regular_price' => round((float) $product->regular_price + $add, 2),
+                'sale_price' => $product->sale_price !== null ? round((float) $product->sale_price + $add, 2) : null,
+                // Varied stock, one combination sold out, so the product page shows real choices.
+                'stock' => $index === count($combinations) - 1 && count($combinations) > 2 ? 0 : $stock + ($index % 3) * 3,
+                'low_stock_threshold' => 3,
+                'is_active' => true,
+                'sort_order' => $index,
+            ]);
         }
     }
 

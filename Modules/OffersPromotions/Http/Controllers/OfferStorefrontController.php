@@ -74,6 +74,7 @@ class OfferStorefrontController extends Controller
                 'to' => $products->lastItem(),
                 'total' => $products->total(),
             ],
+            ...($request->boolean('include_filters') ? ['filters' => $this->storefront->filterOptions($offer)] : []),
         ], 'Offer products loaded successfully.');
 
         return $response->header('Cache-Control', $this->cacheControl($offer->customer_scope, $user));

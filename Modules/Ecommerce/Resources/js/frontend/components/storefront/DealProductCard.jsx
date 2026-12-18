@@ -68,9 +68,9 @@ function QuickAdd({ product, highlight }) {
 
 /**
  * Product card for homepage sections. "deal" shows how much of the deal is claimed and a filled button;
- * "pick" shows stock or savings and an outlined button.
+ * "pick" has an outlined button. `showStock` adds "Only N left" for low stock (offer pages).
  */
-export default function DealProductCard({ product, currency = null, variant = "pick", badge = "" }) {
+export default function DealProductCard({ product, currency = null, variant = "pick", badge = "", showStock = false }) {
     const t = useStoreText();
     const { wished, toggle } = useWishlist("product", product.id);
     const pricing = resolveStorefrontPrice(product);
@@ -104,10 +104,7 @@ export default function DealProductCard({ product, currency = null, variant = "p
             </button>
 
             <div className="mt-2.5 flex flex-1 flex-col sm:mt-3">
-                <span className="truncate text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    {product.category?.name || product.brand || "\u00a0"}
-                </span>
-                <Link to={url} className="mt-1 line-clamp-2 min-h-9 text-[12.5px] font-semibold leading-[18px] text-slate-900 sm:text-[13px] hover:text-[var(--theme-primary,#2563eb)]">
+                <Link to={url} className="line-clamp-2 min-h-9 text-[12.5px] font-semibold leading-[18px] text-slate-900 sm:text-[13px] hover:text-[var(--theme-primary,#2563eb)]">
                     {product.title}
                 </Link>
                 <div className="mt-1.5"><Rating product={product} /></div>
@@ -123,15 +120,9 @@ export default function DealProductCard({ product, currency = null, variant = "p
                         </div>
                         <p className="mt-1 truncate text-[11px] font-semibold text-rose-500">{t("{percent}% claimed", { percent: claimed })}{stock > 0 && product.manage_stock ? ` · ${t("{count} left", { count: stock })}` : ""}</p>
                     </div>
-                ) : (
-                    <p className="mt-1.5 truncate text-[11px] font-semibold">
-                        {product.manage_stock && stock > 0 && stock <= 15
-                            ? <span className="text-amber-600">{t("Only {count} left in stock", { count: stock })}</span>
-                            : compareAt > price
-                                ? <span className="text-emerald-600">{t("You save {amount}", { amount: formatCurrency(compareAt - price, currency) })}</span>
-                                : <span className="text-slate-400">{t("In stock")}</span>}
-                    </p>
-                )}
+                ) : showStock && product.manage_stock && stock > 0 && stock <= 15 ? (
+                    <p className="mt-1.5 truncate text-[11px] font-semibold text-amber-600">{t("Only {count} left in stock", { count: stock })}</p>
+                ) : null}
                 <div className="mt-auto"><QuickAdd product={product} highlight={isDeal} /></div>
             </div>
         </article>

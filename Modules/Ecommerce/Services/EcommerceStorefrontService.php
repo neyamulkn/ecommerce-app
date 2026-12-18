@@ -3,9 +3,11 @@
 namespace Modules\Ecommerce\Services;
 
 use App\Models\Category;
+use App\Models\Review;
 use App\Support\ModuleStatus;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Modules\Ecommerce\Models\EcommerceProduct;
@@ -13,13 +15,31 @@ use Modules\Ecommerce\Models\EcommerceProductVariant;
 
 class EcommerceStorefrontService
 {
+    /** The price a shopper pays: the sale price while it is below the regular price. */
+    private const PRICE_SQL = 'CAST(CASE WHEN sale_price > 0 AND sale_price < regular_price THEN sale_price ELSE regular_price END AS DECIMAL(15,2))';
+
     public function __construct(private readonly EcommercePriceResolver $prices) {}
 
     public function paginate(array $filters): LengthAwarePaginator
     {
-        $categoryIds = $this->categoryIdsForSlug($filters['category'] ?? null);
+        $products = $this->applyListFilters($this->productCardQuery(), $filters)
+            ->paginate(min(48, max(1, (int) ($filters['per_page'] ?? 12))));
 
-        $products = $this->productCardQuery()
+        $this->attachVariantSummaries(collect($products->items()));
+
+        return $products;
+    }
+
+    /**
+     * Shopper filters and sorting for a product card query (search, categories, brands, price, discount, stock,
+     * rating, sale, featured). Shared by the shop page and offer pages, so both filter the same way.
+     */
+    public function applyListFilters(Builder $query, array $filters): Builder
+    {
+        $categoryIds = $this->categoryIdsForSlugs(self::listFilter($filters['category'] ?? null));
+        $brands = self::listFilter($filters['brand'] ?? null);
+
+        return $query
             ->when($filters['search'] ?? null, function (Builder $query, string $search): void {
                 $query->where(function (Builder $query) use ($search): void {
                     $query->where('title', 'like', "%{$search}%")
@@ -32,17 +52,30 @@ class EcommerceStorefrontService
                 'categories',
                 fn (Builder $query) => $query->whereIn('categories.id', $categoryIds),
             ))
-            ->when($filters['brand'] ?? null, fn (Builder $query, string $brand) => $query->where('brand', $brand))
+            ->when($brands, fn (Builder $query) => $query->whereIn('brand', $brands))
+            ->when(isset($filters['min_price']), fn (Builder $query) => $query->whereRaw(self::PRICE_SQL.' >= CAST(? AS DECIMAL(15,2))', [(float) $filters['min_price']]))
+            ->when(isset($filters['max_price']), fn (Builder $query) => $query->whereRaw(self::PRICE_SQL.' <= CAST(? AS DECIMAL(15,2))', [(float) $filters['max_price']]))
+            ->when($filters['min_discount'] ?? null, fn (Builder $query, $percent) => $query
+                ->whereRaw('sale_price > 0 AND sale_price < regular_price AND (regular_price - sale_price) * 100 >= regular_price * ?', [(float) $percent]))
+            ->when($filters['in_stock'] ?? false, fn (Builder $query) => $query->where(fn (Builder $query) => $query
+                ->where('manage_stock', false)
+                ->orWhere('allow_backorders', true)
+                ->orWhere('stock', '>', 0)
+                ->orWhereHas('variants', fn (Builder $variants) => $variants->where('is_active', true)->where('stock', '>', 0))))
+            ->when($filters['min_rating'] ?? null, fn (Builder $query, $rating) => $query->where(
+                Review::query()
+                    ->selectRaw('AVG(rating)')
+                    ->whereColumn('reviewable_id', 'ecommerce_products.id')
+                    ->where('reviewable_type', (new EcommerceProduct)->getMorphClass())
+                    ->where('status', 'approved'),
+                '>=',
+                (int) $rating,
+            ))
             ->when($filters['on_sale'] ?? false, fn (Builder $query) => $query->whereNotNull('sale_price')
                 ->where('sale_price', '>', 0)
                 ->whereColumn('sale_price', '<', 'regular_price'))
             ->when($filters['featured'] ?? false, fn (Builder $query) => $query->where('is_featured', true))
-            ->tap(fn (Builder $query) => $this->applySorting($query, $filters['sort'] ?? 'latest'))
-            ->paginate(min(48, max(1, (int) ($filters['per_page'] ?? 12))));
-
-        $this->attachVariantSummaries(collect($products->items()));
-
-        return $products;
+            ->tap(fn (Builder $query) => $this->applySorting($query, $filters['sort'] ?? 'latest'));
     }
 
     public function findBySlug(string $slug): EcommerceProduct
@@ -128,22 +161,53 @@ class EcommerceStorefrontService
         return $this->attachPricingExtensions($products, $request);
     }
 
-    public function filterOptions(): array
+    /**
+     * Categories, brands and price range for filters. With `$products` (a product query, e.g. one offer's products)
+     * only the categories and brands those products use are listed, with their parent categories.
+     */
+    public function filterOptions(?Builder $products = null): array
     {
+        $categoryIds = null;
+        if ($products) {
+            $allCategories = Category::query()->where('module_key', 'ecommerce')->where('status', true)->get(['id', 'parent_id']);
+            $used = DB::table('ecommerce_product_categories')
+                ->whereIn('product_id', (clone $products)->reorder()->select('ecommerce_products.id'))
+                ->distinct()
+                ->pluck('category_id')
+                ->all();
+            $categoryIds = $used;
+            // Keep each used category's parents, so the list still shows as a tree.
+            $parents = $allCategories->pluck('parent_id', 'id');
+            foreach ($used as $id) {
+                while (($id = $parents[$id] ?? null) && ! in_array($id, $categoryIds, true)) {
+                    $categoryIds[] = $id;
+                }
+            }
+        }
+        $scope = fn () => $products ? clone $products : $this->visibleProducts();
+
         return [
             'categories' => Category::query()
                 ->where('module_key', 'ecommerce')
                 ->where('status', true)
+                ->when($categoryIds !== null, fn ($query) => $query->whereIn('id', $categoryIds))
                 ->orderBy('sort_order')
                 ->orderBy('name')
                 ->get(['id', 'parent_id', 'name', 'slug', 'icon']),
-            'brands' => $this->visibleProducts()
+            'brands' => $scope()
+                ->reorder()
+                ->select('brand')
                 ->whereNotNull('brand')
                 ->where('brand', '<>', '')
                 ->distinct()
                 ->orderBy('brand')
                 ->pluck('brand')
                 ->values(),
+            'price' => (function () use ($scope): array {
+                $range = $scope()->reorder()->select([])->selectRaw('MIN('.self::PRICE_SQL.') as min_price, MAX('.self::PRICE_SQL.') as max_price')->toBase()->first();
+
+                return ['min' => (float) floor((float) ($range->min_price ?? 0)), 'max' => (float) ceil((float) ($range->max_price ?? 0))];
+            })(),
         ];
     }
 
@@ -184,21 +248,31 @@ class EcommerceStorefrontService
             ->whereIn('visibility', ['public', 'catalog']);
     }
 
-    private function applySorting(Builder $query, string $sort): void
+    public function applySorting(Builder $query, string $sort): void
     {
         match ($sort) {
             'name' => $query->orderBy('title'),
-            'price_low' => $query->orderByRaw('COALESCE(sale_price, regular_price) asc'),
-            'price_high' => $query->orderByRaw('COALESCE(sale_price, regular_price) desc'),
+            'price_low' => $query->orderByRaw(self::PRICE_SQL.' asc'),
+            'price_high' => $query->orderByRaw(self::PRICE_SQL.' desc'),
+            'rating' => $query->orderByDesc('rating_average')->orderByDesc('reviews_count'),
             // Biggest saving first: products without a sale price sort last.
             'discount' => $query->orderByRaw('CASE WHEN sale_price > 0 AND sale_price < regular_price THEN (regular_price - sale_price) / regular_price ELSE 0 END desc')->latest('id'),
             default => $query->latest('id'),
         };
     }
 
-    private function categoryIdsForSlug(?string $slug): ?array
+    /** "a,b" or ["a", "b"] → ["a", "b"]; empty → []. */
+    private static function listFilter(mixed $value): array
     {
-        if (! $slug) {
+        $values = is_array($value) ? $value : explode(',', (string) $value);
+
+        return array_values(array_unique(array_filter(array_map('trim', $values), fn ($item) => $item !== '')));
+    }
+
+    /** The selected categories and all their sub-categories; null when none is selected. */
+    private function categoryIdsForSlugs(array $slugs): ?array
+    {
+        if ($slugs === []) {
             return null;
         }
 
@@ -206,13 +280,11 @@ class EcommerceStorefrontService
             ->where('module_key', 'ecommerce')
             ->where('status', true)
             ->get(['id', 'parent_id', 'slug']);
-        $selected = $categories->firstWhere('slug', $slug);
+        $ids = $categories->whereIn('slug', $slugs)->pluck('id')->all();
 
-        if (! $selected) {
+        if ($ids === []) {
             return [0];
         }
-
-        $ids = [$selected->id];
         do {
             $children = $categories
                 ->whereIn('parent_id', $ids)

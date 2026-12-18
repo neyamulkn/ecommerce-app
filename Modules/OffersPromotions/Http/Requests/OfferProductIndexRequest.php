@@ -3,7 +3,7 @@
 namespace Modules\OffersPromotions\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
+use Modules\Ecommerce\Http\Requests\StorefrontProductIndexRequest;
 
 class OfferProductIndexRequest extends FormRequest
 {
@@ -15,10 +15,10 @@ class OfferProductIndexRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'search' => ['nullable', 'string', 'max:100'],
-            'sort' => ['nullable', Rule::in(['latest', 'name'])],
+            ...StorefrontProductIndexRequest::filterRules(),
             'page' => ['nullable', 'integer', 'min:1'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:48'],
+            'include_filters' => ['nullable', 'boolean'],
         ];
     }
 }
