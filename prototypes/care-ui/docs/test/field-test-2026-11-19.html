@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মাঠ পরীক্ষার কাগজ</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1f2933; --muted:#5b6670; --line:#c9d1d8; --brand:#0f766e; --soft:#f1f5f4; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#e9eef0; color:var(--ink); font-family:'Hind Siliguri', 'Noto Sans Bengali', sans-serif; font-size:14px; line-height:1.45; }
+  .page { width:210mm; min-height:297mm; margin:12px auto; padding:14mm 14mm 12mm; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  h1 { font-size:22px; margin:0 0 2px; color:var(--brand); }
+  h2 { font-size:17px; margin:14px 0 6px; }
+  .sub { color:var(--muted); margin:0 0 10px; }
+  .meta { display:grid; grid-template-columns:repeat(3,1fr); gap:6px 14px; margin:8px 0 12px; }
+  .meta div { border-bottom:1px solid var(--line); padding:6px 0 2px; color:var(--muted); font-size:13px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { border:1px solid var(--line); padding:7px 8px; vertical-align:top; text-align:left; }
+  th { background:var(--soft); font-weight:600; font-size:13px; }
+  td.n { width:26px; text-align:center; font-weight:700; }
+  td.task b { display:block; }
+  td.task small { color:var(--muted); display:block; margin-top:2px; }
+  td.mark { width:96px; font-size:12.5px; white-space:nowrap; }
+  td.note { width:34%; }
+  .box { border:1px solid var(--line); border-radius:8px; padding:9px 11px; margin:10px 0; background:var(--soft); }
+  .box b { color:var(--brand); }
+  ul { margin:4px 0 0 18px; padding:0; }
+  li { margin:2px 0; }
+  .q td { height:44px; }
+  .q td:first-child { width:45%; }
+  .foot { color:var(--muted); font-size:11.5px; margin-top:10px; }
+  @page { size:A4; margin:0; }
+  @media print {
+    body { background:#fff; }
+    .page { margin:0; box-shadow:none; page-break-after:always; }
+    .page:last-child { page-break-after:auto; }
+  }
+  @media (max-width:820px) { .page { width:auto; min-height:0; margin:8px; padding:16px; } .meta { grid-template-columns:1fr 1fr; } td.note { width:auto; } }
+</style>
+</head>
+<body>
+
+<!-- ============ ১. যিনি পরীক্ষা করাবেন — নিয়ম ============ -->
+<section class="page">
+  <h1>NKPharmix — মাঠ পরীক্ষা</h1>
+  <p class="sub">যিনি পরীক্ষা করাবেন তাঁর জন্য (এই পাতা নিজের কাছে রাখুন)। প্রতিজনের জন্য পরের পাতাগুলোর একটা করে প্রিন্ট নিন।</p>
+
+  <h2>কাদের নিয়ে</h2>
+  <ul>
+    <li><b>১টা ফার্মেসি</b> — মালিক বা কাউন্টারের লোক (যিনি রোজ বিক্রি করেন)।</li>
+    <li><b>১ জন ডাক্তার</b> — গাইনি বা মেডিসিন হলে ভালো (চলমান চিকিৎসা ওঁদের বেশি লাগে)।</li>
+    <li><b>২–৩ জন রোগী / পরিবারের লোক</b> — একজন বয়স্ক বা কম পড়াশোনা জানা হলে সবচেয়ে ভালো।</li>
+  </ul>
+
+  <h2>কীভাবে খুলবেন</h2>
+  <ul>
+    <li>প্রোটোটাইপ চলা ল্যাপটপ সাথে নিন (অথবা আগে বলুন — ফোনে খোলার লিংক বানিয়ে দেওয়া যাবে)।</li>
+    <li>শুরুর আগে ডেমো ডেটা নতুন করে নিন, যাতে আগের পরীক্ষার কিছু না থাকে।</li>
+    <li>ঠিকানা: <b>/portals</b> → যাঁর পরীক্ষা তাঁর পোর্টাল "খুলুন"। লগইনে ডেমো ইউজারে ট্যাপ করুন; কোড পর্দাতেই লেখা থাকে (নমুনা কোড)।</li>
+  </ul>
+
+  <div class="box">
+    <b>সবচেয়ে জরুরি নিয়ম:</b> উনি আটকালে আপনি সাহায্য করবেন না, বোতাম দেখিয়েও দেবেন না। চুপ করে দেখুন আর লিখুন — কোথায় থামলেন, কী খুঁজলেন, কী বললেন। ২ মিনিটের বেশি আটকে থাকলে "❌" দিয়ে পরের কাজে যান।
+  </div>
+
+  <h2>দাগ দেওয়ার নিয়ম</h2>
+  <ul>
+    <li><b>✅</b> নিজে পারলেন &nbsp;·&nbsp; <b>🟡</b> একটু ভেবে / একবার ভুল করে পারলেন &nbsp;·&nbsp; <b>❌</b> পারলেন না</li>
+    <li>"কোথায় আটকালেন" ঘরে উনার মুখের কথাটাই লিখুন — যেমন "বাকি কোথায় দেবো বুঝলাম না", "এই লেখা ছোট"।</li>
+  </ul>
+
+  <h2>সময়</h2>
+  <ul>
+    <li>একেকজনের সাথে ২০–৩০ মিনিট। কাজ মুখে বলবেন — কাগজ দেখাবেন না।</li>
+    <li>কাজ শেষে অ্যাপের ভেতরের <b>"ডেমো ট্যুর"</b> (/portals-এর উপরে) চাইলে চালাতে পারেন — সেটা ধাপে ধাপে দেখিয়ে দেয়, শেষে ৩ ট্যাপে মতামত। আগে ট্যুর চালাবেন না; তাহলে "নিজে পারেন কি না" বোঝা যাবে না।</li>
+  </ul>
+
+  <h2>শেষে আমাকে যা পাঠাবেন</h2>
+  <ul>
+    <li>সব কাগজের ছবি (মোবাইলে তুললেই হবে)।</li>
+    <li>৩টা কথা নিজের ভাষায়: সবচেয়ে বেশি কোথায় আটকেছে · কোনটা দেখে খুশি হয়েছে · টাকা দিয়ে নেবেন বলেছেন কি না।</li>
+  </ul>
+  <p class="foot">তারিখ: ১৯/১১/২০২৬ · প্রোটোটাইপ: care-ui (Store v84) · এই ফলাফল দেখে আসল অ্যাপের কাগজ লেখা হবে।</p>
+</section>
+
+<!-- ============ ২. ফার্মেসি ============ -->
+<section class="page">
+  <h1>ফার্মেসি — পরীক্ষার কাগজ</h1>
+  <div class="meta"><div>দোকান:</div><div>যিনি চালালেন:</div><div>পদ (মালিক / কর্মচারী):</div><div>তারিখ:</div><div>শুরু ⏱</div><div>শেষ ⏱</div></div>
+  <p class="sub">লগইন: ডেমো ইউজার "Hasan Ali · মালিক"। কাজগুলো মুখে বলুন।</p>
+  <table>
+    <tr><th>#</th><th>কাজ (মুখে বলবেন)</th><th>দাগ</th><th>কোথায় আটকালেন / কী বললেন</th></tr>
+    <tr><td class="n">১</td><td class="task"><b>"২ পাতা Napa 500 বিক্রি করুন, ক্যাশে টাকা নিন।"</b><small>দেখুন: ওষুধ খুঁজে পান কি না, পাতা/বক্স বোঝেন কি না।</small></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">২</td><td class="task"><b>"একজন চেনা কাস্টমারকে Seclo 20 বাকিতে দিন।"</b><small>দেখুন: কাস্টমার বাছা, "বাকি" খুঁজে পাওয়া।</small></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">৩</td><td class="task"><b>"ডাক্তারের প্রেসক্রিপশন এসেছে, কোড 8K4P72 — ওষুধ দিন।"</b><small>রোগীর অনুমতির কোড পর্দায় লেখা থাকে (ডেমো)। দেখুন: Rx খোলা → বিক্রিতে দেওয়া।</small></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">৪</td><td class="task"><b>"বিক্রির পর যে প্রশ্ন আসে (আবার কবে লাগবে), তার উত্তর দিন।"</b><small>দেখুন: প্রশ্নটা বোঝেন কি না, দরকারি মনে করেন কি না।</small></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">৫</td><td class="task"><b>"আজ কোন ওষুধ কিনতে হবে দেখুন, কেনার তালিকায় দিন।"</b><small>দেখুন: হোমের কার্ড বা "কেনা" মেনু খুঁজে পান কি না।</small></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">৬</td><td class="task"><b>"এক কাস্টমার পুরোনো বাকির ৳২০০ দিলেন — জমা করুন।"</b></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">৭</td><td class="task"><b>"আজকের দিনশেষ করুন — ক্যাশ গুনে মেলান।"</b></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+  </table>
+  <h2>শেষে ৪টা প্রশ্ন</h2>
+  <table class="q">
+    <tr><td>কোন কাজটা সবচেয়ে সহজ লাগল?</td><td></td></tr>
+    <tr><td>কোনটা ঝামেলা বা অদরকারি লাগল?</td><td></td></tr>
+    <tr><td>খাতা ছেড়ে এটা চালাবেন? কেন / কেন নয়?</td><td></td></tr>
+    <tr><td>মাসে কত টাকা হলে নেবেন? (৳৫০০ / ১০০০ / ১৫০০ / অন্য)</td><td></td></tr>
+  </table>
+</section>
+
+<!-- ============ ৩. ডাক্তার ============ -->
+<section class="page">
+  <h1>ডাক্তার — পরীক্ষার কাগজ</h1>
+  <div class="meta"><div>ডাক্তারের নাম:</div><div>বিভাগ:</div><div>চেম্বার:</div><div>তারিখ:</div><div>শুরু ⏱</div><div>শেষ ⏱</div></div>
+  <p class="sub">খুলুন: /portals → ডাক্তার → খুলুন (ডেমো ডাক্তার Dr. Mahmudul Hasan)। কাজগুলো মুখে বলুন।</p>
+  <table>
+    <tr><th>#</th><th>কাজ (মুখে বলবেন)</th><th>দাগ</th><th>কোথায় আটকালেন / কী বললেন</th></tr>
+    <tr><td class="n">১</td><td class="task"><b>"আজকের সিরিয়াল দেখুন, পরের রোগীকে ডাকুন।"</b></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">২</td><td class="task"><b>"Abul Kashem-কে প্রেসক্রিপশন দিন — প্রেশারের ওষুধ ১ মাস।"</b><small>দেখুন: ওষুধ বাছা, ডোজ, "প্রেসক্রিপশন দিন"। কাগজের প্যাডের চেয়ে দ্রুত না ধীর — জিজ্ঞেস করুন।</small></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">৩</td><td class="task"><b>"একজন রোগীকে কয়েক মাস ফলো-আপে রাখুন (চলমান চিকিৎসা)।"</b><small>দেখুন: রোগীর পাতা → "চলমান চিকিৎসা শুরু" খুঁজে পান কি না; ধরন বোঝেন কি না।</small></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">৪</td><td class="task"><b>"এক রোগীর মেসেজ এসেছে (প্রেশার বেশি) — উত্তর দিন।"</b><small>ফলো-আপ → চলমান চিকিৎসা → উপরের রোগী (হলুদ দাগ)। দেখুন: পাশে রোগীর খাতা চোখে পড়ে কি না।</small></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">৫</td><td class="task"><b>"নিজের প্রোফাইলে একটা ডিগ্রি আর বর্তমান কর্মস্থল যোগ করুন।"</b></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">৬</td><td class="task"><b>"চেম্বারের ফি বদলান।"</b><small>সময় ও ফি → চেম্বার।</small></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+  </table>
+  <h2>শেষে ৫টা প্রশ্ন</h2>
+  <table class="q">
+    <tr><td>রোগীরা এখন আপনাকে কীভাবে মেসেজ দেন (WhatsApp / ফোন)? এটা দিয়ে বদলাবেন?</td><td></td></tr>
+    <tr><td>অ্যাপ নিজে রোগীর খোঁজ নেবে (প্রশ্ন পাঠাবে) — কাজে লাগবে? কোন প্রশ্ন যোগ করতে চান?</td><td></td></tr>
+    <tr><td>কোনটা ঝামেলা বা অদরকারি লাগল?</td><td></td></tr>
+    <tr><td>সহকারী থাকলে তিনি কোন কাজ করবেন?</td><td></td></tr>
+    <tr><td>মাসে টাকা দিয়ে নেবেন? কত হলে ঠিক মনে হয়?</td><td></td></tr>
+  </table>
+</section>
+
+<!-- ============ ৪. রোগী / পরিবার ============ -->
+<section class="page">
+  <h1>রোগী / পরিবার — পরীক্ষার কাগজ</h1>
+  <div class="meta"><div>নাম:</div><div>বয়স:</div><div>স্মার্টফোন চালান? (হ্যাঁ / একটু / না)</div><div>তারিখ:</div><div>শুরু ⏱</div><div>শেষ ⏱</div></div>
+  <p class="sub">খুলুন: /portals → রোগী → খুলুন (ডেমো: Nasrin Akter, পরিবারে বাবা ও ছেলে)। ফোনের মাপে খুললে ভালো। কাজগুলো মুখে বলুন।</p>
+  <table>
+    <tr><th>#</th><th>কাজ (মুখে বলবেন)</th><th>দাগ</th><th>কোথায় আটকালেন / কী বললেন</th></tr>
+    <tr><td class="n">১</td><td class="task"><b>"মেডিসিনের একজন ডাক্তার খুঁজে চেম্বারে সিরিয়াল নিন।"</b><small>দেখুন: টাকা কখন দিতে হবে বোঝেন কি না।</small></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">২</td><td class="task"><b>"আজ সকালের ওষুধ খেয়েছেন — অ্যাপে জানান।"</b><small>রিমাইন্ডার → "খেয়েছি"।</small></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">৩</td><td class="task"><b>"বাবার প্রেশারের ডাক্তার কিছু জানতে চেয়েছেন — উত্তর দিন।"</b><small>হোমের কার্ড → প্রশ্ন (হ্যাঁ / না চাপ)।</small></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">৪</td><td class="task"><b>"ডাক্তারকে একটা মেসেজ পাঠান: ওষুধ কখন খাব?"</b><small>দেখুন: বেগুনি AI-এর উত্তর বোঝেন কি না, ডাক্তারের উত্তর ভাবেন কি না।</small></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">৫</td><td class="task"><b>"কোন দোকানে Napa আছে খুঁজুন।"</b></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+    <tr><td class="n">৬</td><td class="task"><b>"পরিবারে একজন সদস্য যোগ করুন।"</b></td><td class="mark">✅ 🟡 ❌</td><td class="note"></td></tr>
+  </table>
+  <h2>শেষে ৪টা প্রশ্ন</h2>
+  <table class="q">
+    <tr><td>লেখা পড়তে বা বোতাম চাপতে কষ্ট হয়েছে? কোথায়?</td><td></td></tr>
+    <tr><td>কোনটা সবচেয়ে কাজের মনে হলো?</td><td></td></tr>
+    <tr><td>ডাক্তার এই অ্যাপে যুক্ত হতে বললে যুক্ত হবেন?</td><td></td></tr>
+    <tr><td>বাসার কে কে এটা চালাবেন (নিজে / ছেলে-মেয়ে)?</td><td></td></tr>
+  </table>
+  <p class="foot">কাগজ শেষ হলে ছবি তুলে পাঠান। ধন্যবাদ!</p>
+</section>
+
+</body>
+</html>

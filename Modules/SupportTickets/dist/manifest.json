@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "format": "es",
+  "kind": "module",
+  "key": "support-tickets",
+  "version": "1.0.0",
+  "surfaces": [
+    "customer-portal",
+    "backend"
+  ],
+  "assets": {
+    "js": "1.0.0/module.B3U1AYo8.js",
+    "css": null
+  }
+}

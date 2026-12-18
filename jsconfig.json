@@ -1,0 +1,12 @@
+{
+    "compilerOptions": {
+        "ignoreDeprecations": "6.0",
+        "baseUrl": ".",
+        "paths": {
+            "@/*": ["resources/js/*"],
+            "@backend/*": ["resources/js/backend/*"],
+            "@frontend/*": ["resources/js/frontend/*"],
+            "@components/*": ["resources/js/components/*"]
+        }
+    }
+}

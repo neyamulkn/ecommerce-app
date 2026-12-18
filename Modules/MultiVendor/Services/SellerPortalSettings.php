@@ -1,0 +1,52 @@
+<?php
+
+namespace Modules\MultiVendor\Services;
+
+use App\Services\SiteSettingService;
+
+class SellerPortalSettings
+{
+    private const KEY = 'multi_vendor_portal_settings';
+
+    public function all(): array
+    {
+        $saved = site_settings(self::KEY, [], null, true);
+
+        return array_replace(
+            config('multi-vendor.portal_defaults', []),
+            is_array($saved) ? $saved : [],
+        );
+    }
+
+    public function update(array $settings): array
+    {
+        SiteSettingService::updateOrCreate(self::KEY, $settings);
+
+        return $this->all();
+    }
+
+    public function sellersManageFulfillment(): bool
+    {
+        return $this->all()['fulfillment_mode'] === 'seller';
+    }
+
+    public function sellersManageReturns(): bool
+    {
+        return $this->all()['return_management_mode'] === 'seller';
+    }
+
+    public function settlementHoldDays(): int
+    {
+        return max(0, (int) $this->all()['settlement_hold_days']);
+    }
+
+    public function minimumPayoutAmount(): float
+    {
+        return max(0, (float) $this->all()['minimum_payout_amount']);
+    }
+
+    public function commissionEnabled(): bool
+    {
+        return (bool) $this->all()['commission_enabled'];
+    }
+}

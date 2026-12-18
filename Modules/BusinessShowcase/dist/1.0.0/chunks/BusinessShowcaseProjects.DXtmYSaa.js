@@ -1,0 +1,1 @@
+import{j as o}from"./createLucideIcon.-Jpi0z2o.js";import{B as s}from"./BusinessShowcaseCollectionContentSettings.Bw2TNmuD.js";import"../module.q9YbzLB0.js";import"./GroupHeader.BNPe4nBk.js";import"./chevron-down.B7MH8rTa.js";function a(t){return o.jsx(s,{...t,itemLabel:"projects",max:18})}export{a as default};

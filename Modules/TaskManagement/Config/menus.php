@@ -1,0 +1,56 @@
+<?php
+
+return [
+    'slug' => 'task-management',
+    'name' => 'Task Management',
+    'icon' => 'ClipboardList',
+    'route' => '/task-management/tasks',
+    'page' => 'TaskManagementTasks',
+    'module_for' => 'admin',
+    'sidebar_group' => 'BUSINESS MANAGEMENT',
+    'sort_order' => 17,
+    'children' => [
+        [
+            'slug' => 'task-management-tasks',
+            'name' => 'All Tasks',
+            'icon' => 'ListTodo',
+            'route' => '/task-management/tasks',
+            'page' => 'TaskManagementTasks',
+            'sort_order' => 1,
+            'view_permission_name' => 'View Assigned/Created Tasks',
+            'permissions' => [
+                ['task-management-tasks-manage', 'View All Tasks', 'manage'],
+                ['task-management-tasks-create', 'Create Tasks', 'create'],
+                ['task-management-tasks-edit', 'Edit Task Details', 'edit'],
+                ['task-management-tasks-assign', 'Assign Tasks', 'assign'],
+                ['task-management-tasks-watchers', 'Manage Watchers', 'watchers'],
+                ['task-management-tasks-comments', 'Manage Comments', 'comments'],
+                ['task-management-tasks-checklists', 'Manage Checklists', 'checklists'],
+                ['task-management-tasks-subtasks', 'Manage Subtasks', 'subtasks'],
+                ['task-management-tasks-reminders', 'Manage Reminders', 'reminders'],
+                ['task-management-tasks-attachments', 'Manage Attachments', 'attachments'],
+                ['task-management-tasks-tags', 'Manage Tags', 'tags'],
+                ['task-management-tasks-delete', 'Delete Tasks', 'delete'],
+            ],
+        ],
+        [
+            'slug' => 'task-management-reports',
+            'name' => 'Task Reports',
+            'icon' => 'ChartNoAxesCombined',
+            'route' => '/task-management/reports',
+            'page' => 'TaskManagementReports',
+            'sort_order' => 2,
+        ],
+        [
+            'slug' => 'task-management-settings',
+            'name' => 'Task Settings',
+            'icon' => 'Settings',
+            'route' => '/task-management/settings',
+            'page' => 'TaskManagementSettings',
+            'sort_order' => 3,
+            'permissions' => [
+                ['task-management-settings-edit', 'Edit Task Management Settings', 'edit'],
+            ],
+        ],
+    ],
+];

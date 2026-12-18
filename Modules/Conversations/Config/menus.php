@@ -1,0 +1,76 @@
+<?php
+
+return [
+    'slug' => 'conversations',
+    'name' => 'Conversations',
+    'icon' => 'MessageCircle',
+    'route' => null,
+    'page' => null,
+    'module_for' => 'admin',
+    'sidebar_group' => 'COMMUNICATION',
+    'sort_order' => 40,
+    'children' => [
+        [
+            'slug' => 'conversations-dashboard',
+            'name' => 'Dashboard',
+            'icon' => 'LayoutDashboard',
+            'route' => '/conversations',
+            'page' => 'ConversationsDashboard',
+            'sort_order' => 1,
+        ],
+        [
+            'slug' => 'conversations-inbox-list',
+            'name' => 'Inbox',
+            'icon' => 'Inbox',
+            'route' => '/conversations/inbox',
+            'page' => 'ConversationsInbox',
+            'sort_order' => 2,
+            'view_permission_name' => 'View Assigned Conversations',
+            'permissions' => [
+                ['conversations-inbox-view-all', 'View All Conversations', 'view'],
+                ['conversations-inbox-reply', 'Reply in Inbox', 'reply'],
+                ['conversations-inbox-assign', 'Assign Conversation', 'assign'],
+                ['conversations-inbox-status', 'Change Conversation Status', 'status'],
+            ],
+        ],
+        [
+            'slug' => 'conversations-contacts',
+            'name' => 'Contacts',
+            'icon' => 'ContactRound',
+            'route' => '/conversations/contacts',
+            'page' => 'ConversationsContacts',
+            'sort_order' => 3,
+            'permissions' => [
+                ['conversations-contacts-edit', 'Edit Contact', 'edit'],
+            ],
+        ],
+        [
+            'slug' => 'conversations-automations',
+            'name' => 'Automations',
+            'icon' => 'Workflow',
+            'route' => '/conversations/automations',
+            'page' => 'ConversationsAutomations',
+            'sort_order' => 4,
+            'show_in_sidebar' => false,
+        ],
+        [
+            'slug' => 'conversations-reports',
+            'name' => 'Reports',
+            'icon' => 'ChartColumn',
+            'route' => '/conversations/reports',
+            'page' => 'ConversationsReports',
+            'sort_order' => 4,
+        ],
+        [
+            'slug' => 'conversations-settings',
+            'name' => 'Settings',
+            'icon' => 'Settings',
+            'route' => '/conversations/settings',
+            'page' => 'ConversationsSettings',
+            'sort_order' => 5,
+            'permissions' => [
+                ['conversations-settings-edit', 'Edit Conversation Settings', 'edit'],
+            ],
+        ],
+    ],
+];

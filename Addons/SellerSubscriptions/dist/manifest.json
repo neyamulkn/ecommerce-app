@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "addon",
+  "key": "seller-subscriptions",
+  "version": "1.0.0",
+  "scope": "module",
+  "module": "multi-vendor",
+  "surfaces": [
+    "backend"
+  ],
+  "assets": {
+    "js": "1.0.0/addon.1483974bd01b.js",
+    "css": null
+  }
+}

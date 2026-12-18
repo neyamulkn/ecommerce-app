@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "addon",
+  "key": "google-sheets",
+  "version": "1.0.0",
+  "scope": "global",
+  "module": null,
+  "surfaces": [
+    "backend"
+  ],
+  "assets": {
+    "js": "1.0.0/addon.128ba446b81c.js",
+    "css": null
+  }
+}

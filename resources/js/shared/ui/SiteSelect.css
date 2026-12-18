@@ -1,0 +1,158 @@
+/* SiteSelect: the styled stand-in for <select>. The wrapper takes no box of its own (the button sits where the select
+   sat); the field's own classes size and colour the button, these rules only lay it out and give it a fallback look. */
+.site-select {
+    display: contents;
+}
+
+.site-select__native {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Fallback look for a field that brings no classes of its own (zero specificity, so the field's classes win). */
+:where(.site-select__trigger) {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #d7ddda;
+    border-radius: 8px;
+    background-color: #fff;
+    color: inherit;
+}
+
+.site-select .site-select__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: start;
+    font: inherit;
+    line-height: 1.3;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.site-select .site-select__trigger:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--site-select-accent, var(--primary-color1, #0f6b4c)) 55%, #d7ddda);
+}
+
+.site-select .site-select__trigger:focus-visible,
+.site-select.is-open .site-select__trigger {
+    outline: none;
+    border-color: var(--site-select-accent, var(--primary-color1, #0f6b4c));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-select-accent, var(--primary-color1, #0f6b4c)) 18%, transparent);
+}
+
+.site-select .site-select__trigger:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.site-select__value {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.site-select__value.is-placeholder {
+    opacity: 0.6;
+}
+
+.site-select__chevron {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+    transition: transform 0.25s ease;
+}
+
+.site-select.is-open .site-select__chevron {
+    transform: rotate(180deg);
+}
+
+.site-select__list {
+    --site-select-accent: var(--primary-color1, #0f6b4c);
+    position: fixed;
+    z-index: 2147483000;
+    margin: 0;
+    padding: 6px;
+    overflow-y: auto;
+    list-style: none;
+    background: #fff;
+    border: 1px solid #e3e8e5;
+    border-radius: 12px;
+    box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.32), 0 2px 6px rgba(15, 23, 42, 0.06);
+    color: #1f2a24;
+    font-size: 14px;
+    line-height: 1.4;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    animation: site-select-in 0.16s ease-out;
+}
+
+.site-select__group {
+    padding: 8px 12px 4px;
+    color: #6b7570;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.site-select__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.site-select__option.is-placeholder {
+    color: #7a837e;
+}
+
+.site-select__option.is-active {
+    background: color-mix(in srgb, var(--site-select-accent) 9%, transparent);
+}
+
+.site-select__option.is-selected {
+    color: var(--site-select-accent);
+    font-weight: 600;
+}
+
+.site-select__option[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.site-select__option svg {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+}
+
+@keyframes site-select-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-select__list { animation: none; }
+    .site-select__chevron { transition: none; }
+}

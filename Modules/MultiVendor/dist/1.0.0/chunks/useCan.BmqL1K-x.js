@@ -1,0 +1,1 @@
+import{e as u}from"../module.CaVplMdn.js";const r=globalThis.GoFlyPackageHost.shared.AuthContext;function o(){const{user:e}=r.useAuth();return u.useCallback(t=>{if(!t||e?.is_super_admin)return!0;const s=e?.permission_keys||[];return s.includes("*")||s.includes(t)},[e])}export{o as u};

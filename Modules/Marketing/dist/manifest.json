@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "format": "es",
+  "kind": "module",
+  "key": "marketing",
+  "version": "1.0.0",
+  "surfaces": [
+    "frontend",
+    "backend"
+  ],
+  "assets": {
+    "js": "1.0.0/module.BAwwTseu.js",
+    "css": null
+  },
+  "frontendAssets": {
+    "js": "1.0.0/module.frontend.CZNIJiC7.js",
+    "css": null
+  }
+}

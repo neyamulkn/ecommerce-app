@@ -1,0 +1,18 @@
+{
+    "success": true,
+    "message": "Data retrieved successfully.",
+    "data": [
+        { "code": "CBC", "name": "CBC (Complete Blood Count)", "name_bn": "সিবিসি — রক্তের সাধারণ পরীক্ষা", "what_for": "রক্তশূন্যতা, সংক্রমণ আর জ্বরের কারণ বুঝতে রক্তের কোষ গোনা হয়", "sample": "blood", "fasting": false, "home": true, "report_in": "একই দিন", "aliases": ["রক্তের পরীক্ষা", "blood count"] },
+        { "code": "RBS", "name": "Blood Sugar (RBS)", "name_bn": "রক্তে সুগার (যেকোনো সময়)", "what_for": "খাওয়ার সময় না মেনে, এই মুহূর্তে রক্তে সুগার কত", "sample": "blood", "fasting": false, "home": true, "report_in": "৪ ঘণ্টা", "aliases": ["সুগার টেস্ট", "sugar"] },
+        { "code": "FBS", "name": "Fasting Blood Sugar (FBS)", "name_bn": "খালি পেটে সুগার", "what_for": "সকালে খালি পেটে রক্তে সুগার — ডায়াবেটিস ধরতে ও মাপতে", "sample": "blood", "fasting": true, "fasting_hours": 8, "home": true, "report_in": "৪ ঘণ্টা", "aliases": ["fasting sugar", "খালি পেটে সুগার"] },
+        { "code": "HbA1c", "name": "HbA1c", "name_bn": "এইচবিএওয়ানসি — ৩ মাসের গড় সুগার", "what_for": "গত ২–৩ মাসে সুগার কেমন ছিল — ডায়াবেটিস নিয়ন্ত্রণে আছে কি না", "sample": "blood", "fasting": false, "home": true, "report_in": "২৪ ঘণ্টা", "aliases": ["৩ মাসের সুগার"] },
+        { "code": "Lipid profile", "name": "Lipid Profile", "name_bn": "লিপিড প্রোফাইল — কোলেস্টেরল", "what_for": "কোলেস্টেরল ও রক্তের চর্বি — হার্ট আর স্ট্রোকের ঝুঁকি বুঝতে", "sample": "blood", "fasting": true, "fasting_hours": 10, "home": true, "report_in": "২৪ ঘণ্টা", "aliases": ["কোলেস্টেরল", "cholesterol"] },
+        { "code": "S. Creatinine", "name": "S. Creatinine", "name_bn": "ক্রিয়েটিনিন — কিডনির পরীক্ষা", "what_for": "কিডনি ঠিকমতো কাজ করছে কি না", "sample": "blood", "fasting": false, "home": true, "report_in": "একই দিন", "aliases": ["কিডনি", "kidney"] },
+        { "code": "TSH", "name": "Thyroid (TSH)", "name_bn": "থাইরয়েড (টিএসএইচ)", "what_for": "থাইরয়েড কম বা বেশি কাজ করছে কি না", "sample": "blood", "fasting": false, "home": true, "report_in": "২৪ ঘণ্টা", "aliases": ["থাইরয়েড", "thyroid"] },
+        { "code": "Dengue NS1", "name": "Dengue NS1 Antigen", "name_bn": "ডেঙ্গু এনএস১", "what_for": "জ্বরের প্রথম ১–৫ দিনে ডেঙ্গু আছে কি না", "sample": "blood", "fasting": false, "home": true, "report_in": "৬ ঘণ্টা", "aliases": ["ডেঙ্গু", "dengue"] },
+        { "code": "Urine R/E", "name": "Urine R/E", "name_bn": "প্রস্রাবের সাধারণ পরীক্ষা", "what_for": "প্রস্রাবে সংক্রমণ, সুগার বা প্রোটিন আছে কি না", "sample": "urine", "fasting": false, "home": true, "report_in": "একই দিন", "aliases": ["প্রস্রাব", "urine"] },
+        { "code": "Vitamin D", "name": "Vitamin D (25-OH)", "name_bn": "ভিটামিন ডি", "what_for": "শরীরে ভিটামিন ডি কম কি না — হাড় ও পেশির দুর্বলতায়", "sample": "blood", "fasting": false, "home": true, "report_in": "৪৮ ঘণ্টা", "aliases": ["vitamin d"] },
+        { "code": "Chest X-ray", "name": "Chest X-ray P/A view", "name_bn": "বুকের এক্স-রে", "what_for": "কাশি, নিউমোনিয়া বা যক্ষ্মার সন্দেহে বুকের ছবি", "sample": "imaging", "fasting": false, "home": false, "report_in": "একই দিন", "aliases": ["এক্সরে", "x-ray", "xray"] },
+        { "code": "ECG", "name": "ECG", "name_bn": "ইসিজি — হার্টের পরীক্ষা", "what_for": "বুকে ব্যথা বা ধড়ফড়ে হৃদ্‌স্পন্দনের রেকর্ড", "sample": "imaging", "fasting": false, "home": false, "report_in": "সাথে সাথে", "aliases": ["হার্ট", "ecg"] }
+    ]
+}

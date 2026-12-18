@@ -1,0 +1,1 @@
+import{c}from"./createLucideIcon.0P_sCDXF.js";const e=[["path",{d:"m15 18-6-6 6-6",key:"1wnfg3"}]],t=c("chevron-left",e);const o=[["path",{d:"m21 21-4.34-4.34",key:"14j7rj"}],["circle",{cx:"11",cy:"11",r:"8",key:"4ej97u"}]],n=c("search",o);export{t as C,n as S};

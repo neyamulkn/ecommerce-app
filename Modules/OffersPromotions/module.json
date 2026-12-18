@@ -1,0 +1,16 @@
+{
+    "slug": "offers-promotions",
+    "name": "Offers & Promotions",
+    "version": "1.0.0",
+    "provider": "Modules\\OffersPromotions\\Providers\\OffersPromotionsServiceProvider",
+    "minimum_app_version": "1.0.0",
+    "source_type": "local",
+    "price_type": "free",
+    "price": null,
+    "currency": null,
+    "purchase_url": null,
+    "download_url": null,
+    "dependencies": ["ecommerce"],
+    "icon": "BadgePercent",
+    "sort_order": 110
+}

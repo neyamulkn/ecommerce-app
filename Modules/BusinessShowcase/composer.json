@@ -1,0 +1,10 @@
+{
+    "name": "gofly/business-showcase",
+    "description": "Business Showcase module for GoFly.",
+    "type": "gofly-module",
+    "autoload": {
+        "psr-4": {
+            "Modules\\BusinessShowcase\\": ""
+        }
+    }
+}

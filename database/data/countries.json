@@ -1,0 +1,2492 @@
+[
+  {
+    "name": "Afghanistan",
+    "country_code": "AF",
+    "phone_code": "+93",
+    "currency_code": "AFN",
+    "timezone": "Asia/Kabul",
+    "latitude": 33,
+    "longitude": 65,
+    "flag": "/assets/images/flags/af.png"
+  },
+  {
+    "name": "Albania",
+    "country_code": "AL",
+    "phone_code": "+355",
+    "currency_code": "ALL",
+    "timezone": "Europe/Tirane",
+    "latitude": 41,
+    "longitude": 20,
+    "flag": "/assets/images/flags/al.png"
+  },
+  {
+    "name": "Algeria",
+    "country_code": "DZ",
+    "phone_code": "+213",
+    "currency_code": "DZD",
+    "timezone": "Africa/Algiers",
+    "latitude": 28,
+    "longitude": 3,
+    "flag": "/assets/images/flags/dz.png"
+  },
+  {
+    "name": "American Samoa",
+    "country_code": "AS",
+    "phone_code": "+1684",
+    "currency_code": "USD",
+    "timezone": "Pacific/Pago_Pago",
+    "latitude": -14.33333333,
+    "longitude": -170,
+    "flag": "/assets/images/flags/as.png"
+  },
+  {
+    "name": "Andorra",
+    "country_code": "AD",
+    "phone_code": "+376",
+    "currency_code": "EUR",
+    "timezone": "Europe/Andorra",
+    "latitude": 42.5063,
+    "longitude": 1.5218,
+    "flag": "/assets/images/flags/ad.png"
+  },
+  {
+    "name": "Angola",
+    "country_code": "AO",
+    "phone_code": "+244",
+    "currency_code": "AOA",
+    "timezone": "Africa/Luanda",
+    "latitude": -12.5,
+    "longitude": 18.5,
+    "flag": "/assets/images/flags/ao.png"
+  },
+  {
+    "name": "Anguilla",
+    "country_code": "AI",
+    "phone_code": "+1264",
+    "currency_code": "XCD",
+    "timezone": "America/Anguilla",
+    "latitude": 18.25,
+    "longitude": -63.16666666,
+    "flag": "/assets/images/flags/ai.png"
+  },
+  {
+    "name": "Antarctica",
+    "country_code": "AQ",
+    "phone_code": "+672",
+    "currency_code": null,
+    "timezone": "Antarctica/McMurdo",
+    "latitude": -82.8628,
+    "longitude": 135.0,
+    "flag": "/assets/images/flags/aq.png"
+  },
+  {
+    "name": "Antigua and Barbuda",
+    "country_code": "AG",
+    "phone_code": "+1268",
+    "currency_code": "XCD",
+    "timezone": "America/Antigua",
+    "latitude": 17.05,
+    "longitude": -61.8,
+    "flag": "/assets/images/flags/ag.png"
+  },
+  {
+    "name": "Argentina",
+    "country_code": "AR",
+    "phone_code": "+54",
+    "currency_code": "ARS",
+    "timezone": "America/Argentina/Buenos_Aires",
+    "latitude": -34,
+    "longitude": -64,
+    "flag": "/assets/images/flags/ar.png"
+  },
+  {
+    "name": "Armenia",
+    "country_code": "AM",
+    "phone_code": "+374",
+    "currency_code": "AMD",
+    "timezone": "Asia/Yerevan",
+    "latitude": 40,
+    "longitude": 45,
+    "flag": "/assets/images/flags/am.png"
+  },
+  {
+    "name": "Aruba",
+    "country_code": "AW",
+    "phone_code": "+297",
+    "currency_code": "AWG",
+    "timezone": "America/Aruba",
+    "latitude": 12.5,
+    "longitude": -69.96666666,
+    "flag": "/assets/images/flags/aw.png"
+  },
+  {
+    "name": "Australia",
+    "country_code": "AU",
+    "phone_code": "+61",
+    "currency_code": "AUD",
+    "timezone": "Australia/Lord_Howe",
+    "latitude": -27,
+    "longitude": 133,
+    "flag": "/assets/images/flags/au.png"
+  },
+  {
+    "name": "Austria",
+    "country_code": "AT",
+    "phone_code": "+43",
+    "currency_code": "EUR",
+    "timezone": "Europe/Vienna",
+    "latitude": 47.33333333,
+    "longitude": 13.33333333,
+    "flag": "/assets/images/flags/at.png"
+  },
+  {
+    "name": "Azerbaijan",
+    "country_code": "AZ",
+    "phone_code": "+994",
+    "currency_code": "AZN",
+    "timezone": "Asia/Baku",
+    "latitude": 40.5,
+    "longitude": 47.5,
+    "flag": "/assets/images/flags/az.png"
+  },
+  {
+    "name": "Bahamas",
+    "country_code": "BS",
+    "phone_code": null,
+    "currency_code": "BSD",
+    "timezone": "America/Nassau",
+    "latitude": null,
+    "longitude": null,
+    "flag": "/assets/images/flags/bs.png"
+  },
+  {
+    "name": "Bahrain",
+    "country_code": "BH",
+    "phone_code": "+973",
+    "currency_code": "BHD",
+    "timezone": "Asia/Bahrain",
+    "latitude": 26,
+    "longitude": 50.55,
+    "flag": "/assets/images/flags/bh.png"
+  },
+  {
+    "name": "Bangladesh",
+    "country_code": "BD",
+    "phone_code": "+880",
+    "currency_code": "BDT",
+    "timezone": "Asia/Dhaka",
+    "latitude": 24,
+    "longitude": 90,
+    "flag": "/assets/images/flags/bd.png"
+  },
+  {
+    "name": "Barbados",
+    "country_code": "BB",
+    "phone_code": "+1246",
+    "currency_code": "BBD",
+    "timezone": "America/Barbados",
+    "latitude": 13.16666666,
+    "longitude": -59.53333333,
+    "flag": "/assets/images/flags/bb.png"
+  },
+  {
+    "name": "Belarus",
+    "country_code": "BY",
+    "phone_code": "+375",
+    "currency_code": "BYN",
+    "timezone": "Europe/Minsk",
+    "latitude": 53,
+    "longitude": 28,
+    "flag": "/assets/images/flags/by.png"
+  },
+  {
+    "name": "Belgium",
+    "country_code": "BE",
+    "phone_code": "+32",
+    "currency_code": "EUR",
+    "timezone": "Europe/Brussels",
+    "latitude": 50.83333333,
+    "longitude": 4,
+    "flag": "/assets/images/flags/be.png"
+  },
+  {
+    "name": "Belize",
+    "country_code": "BZ",
+    "phone_code": "+501",
+    "currency_code": "BZD",
+    "timezone": "America/Belize",
+    "latitude": 17.25,
+    "longitude": -88.75,
+    "flag": "/assets/images/flags/bz.png"
+  },
+  {
+    "name": "Benin",
+    "country_code": "BJ",
+    "phone_code": "+229",
+    "currency_code": "XOF",
+    "timezone": "Africa/Porto-Novo",
+    "latitude": 9.5,
+    "longitude": 2.25,
+    "flag": "/assets/images/flags/bj.png"
+  },
+  {
+    "name": "Bermuda",
+    "country_code": "BM",
+    "phone_code": "+1441",
+    "currency_code": "BMD",
+    "timezone": "Atlantic/Bermuda",
+    "latitude": 32.33333333,
+    "longitude": -64.75,
+    "flag": "/assets/images/flags/bm.png"
+  },
+  {
+    "name": "Bhutan",
+    "country_code": "BT",
+    "phone_code": "+975",
+    "currency_code": "INR",
+    "timezone": "Asia/Thimphu",
+    "latitude": 27.5,
+    "longitude": 90.5,
+    "flag": "/assets/images/flags/bt.png"
+  },
+  {
+    "name": "Bolivia, Plurinational State of",
+    "country_code": "BO",
+    "phone_code": "+591",
+    "currency_code": "BOB",
+    "timezone": "America/La_Paz",
+    "latitude": -17,
+    "longitude": -65,
+    "flag": "/assets/images/flags/bo.png"
+  },
+  {
+    "name": "Bonaire, Sint Eustatius and Saba",
+    "country_code": "BQ",
+    "phone_code": "+599",
+    "currency_code": "USD",
+    "timezone": "America/Kralendijk",
+    "latitude": 12.1784,
+    "longitude": -68.2385,
+    "flag": "/assets/images/flags/bq.png"
+  },
+  {
+    "name": "Bosnia and Herzegovina",
+    "country_code": "BA",
+    "phone_code": "+387",
+    "currency_code": "BAM",
+    "timezone": "Europe/Sarajevo",
+    "latitude": 44,
+    "longitude": 18,
+    "flag": "/assets/images/flags/ba.png"
+  },
+  {
+    "name": "Botswana",
+    "country_code": "BW",
+    "phone_code": "+267",
+    "currency_code": "BWP",
+    "timezone": "Africa/Gaborone",
+    "latitude": -22,
+    "longitude": 24,
+    "flag": "/assets/images/flags/bw.png"
+  },
+  {
+    "name": "Bouvet Island",
+    "country_code": "BV",
+    "phone_code": "+47",
+    "currency_code": "NOK",
+    "timezone": null,
+    "latitude": -54.4208,
+    "longitude": 3.3464,
+    "flag": "/assets/images/flags/bv.png"
+  },
+  {
+    "name": "Brazil",
+    "country_code": "BR",
+    "phone_code": "+55",
+    "currency_code": "BRL",
+    "timezone": "America/Noronha",
+    "latitude": -10,
+    "longitude": -55,
+    "flag": "/assets/images/flags/br.png"
+  },
+  {
+    "name": "British Indian Ocean Territory",
+    "country_code": "IO",
+    "phone_code": "+246",
+    "currency_code": "USD",
+    "timezone": "Indian/Chagos",
+    "latitude": -6,
+    "longitude": 71.5,
+    "flag": "/assets/images/flags/io.png"
+  },
+  {
+    "name": "Brunei Darussalam",
+    "country_code": "BN",
+    "phone_code": "+673",
+    "currency_code": "BND",
+    "timezone": "Asia/Brunei",
+    "latitude": 4.5,
+    "longitude": 114.66666666,
+    "flag": "/assets/images/flags/bn.png"
+  },
+  {
+    "name": "Bulgaria",
+    "country_code": "BG",
+    "phone_code": "+359",
+    "currency_code": "BGN",
+    "timezone": "Europe/Sofia",
+    "latitude": 43,
+    "longitude": 25,
+    "flag": "/assets/images/flags/bg.png"
+  },
+  {
+    "name": "Burkina Faso",
+    "country_code": "BF",
+    "phone_code": "+226",
+    "currency_code": "XOF",
+    "timezone": "Africa/Ouagadougou",
+    "latitude": 13,
+    "longitude": -2,
+    "flag": "/assets/images/flags/bf.png"
+  },
+  {
+    "name": "Burundi",
+    "country_code": "BI",
+    "phone_code": "+257",
+    "currency_code": "BIF",
+    "timezone": "Africa/Bujumbura",
+    "latitude": -3.5,
+    "longitude": 30,
+    "flag": "/assets/images/flags/bi.png"
+  },
+  {
+    "name": "Cabo Verde",
+    "country_code": "CV",
+    "phone_code": "+238",
+    "currency_code": "CVE",
+    "timezone": "Atlantic/Cape_Verde",
+    "latitude": 16,
+    "longitude": -24,
+    "flag": "/assets/images/flags/cv.png"
+  },
+  {
+    "name": "Cambodia",
+    "country_code": "KH",
+    "phone_code": "+855",
+    "currency_code": "KHR",
+    "timezone": "Asia/Phnom_Penh",
+    "latitude": 13,
+    "longitude": 105,
+    "flag": "/assets/images/flags/kh.png"
+  },
+  {
+    "name": "Cameroon",
+    "country_code": "CM",
+    "phone_code": "+237",
+    "currency_code": "XAF",
+    "timezone": "Africa/Douala",
+    "latitude": 6,
+    "longitude": 12,
+    "flag": "/assets/images/flags/cm.png"
+  },
+  {
+    "name": "Canada",
+    "country_code": "CA",
+    "phone_code": "+1",
+    "currency_code": "CAD",
+    "timezone": "America/St_Johns",
+    "latitude": 60,
+    "longitude": -95,
+    "flag": "/assets/images/flags/ca.png"
+  },
+  {
+    "name": "Cayman Islands",
+    "country_code": "KY",
+    "phone_code": "+1345",
+    "currency_code": "KYD",
+    "timezone": "America/Cayman",
+    "latitude": 19.5,
+    "longitude": -80.5,
+    "flag": "/assets/images/flags/ky.png"
+  },
+  {
+    "name": "Central African Republic",
+    "country_code": "CF",
+    "phone_code": "+236",
+    "currency_code": "XAF",
+    "timezone": "Africa/Bangui",
+    "latitude": 7,
+    "longitude": 21,
+    "flag": "/assets/images/flags/cf.png"
+  },
+  {
+    "name": "Chad",
+    "country_code": "TD",
+    "phone_code": "+235",
+    "currency_code": "XAF",
+    "timezone": "Africa/Ndjamena",
+    "latitude": 15,
+    "longitude": 19,
+    "flag": "/assets/images/flags/td.png"
+  },
+  {
+    "name": "Chile",
+    "country_code": "CL",
+    "phone_code": "+56",
+    "currency_code": "CLP",
+    "timezone": "America/Santiago",
+    "latitude": -30,
+    "longitude": -71,
+    "flag": "/assets/images/flags/cl.png"
+  },
+  {
+    "name": "China",
+    "country_code": "CN",
+    "phone_code": "+86",
+    "currency_code": "CNY",
+    "timezone": "Asia/Shanghai",
+    "latitude": 35,
+    "longitude": 105,
+    "flag": "/assets/images/flags/cn.png"
+  },
+  {
+    "name": "Christmas Island",
+    "country_code": "CX",
+    "phone_code": "+61",
+    "currency_code": "AUD",
+    "timezone": "Indian/Christmas",
+    "latitude": -10.5,
+    "longitude": 105.66666666,
+    "flag": "/assets/images/flags/cx.png"
+  },
+  {
+    "name": "Cocos (Keeling) Islands",
+    "country_code": "CC",
+    "phone_code": "+61",
+    "currency_code": "AUD",
+    "timezone": "Indian/Cocos",
+    "latitude": -12.5,
+    "longitude": 96.83333333,
+    "flag": "/assets/images/flags/cc.png"
+  },
+  {
+    "name": "Colombia",
+    "country_code": "CO",
+    "phone_code": "+57",
+    "currency_code": "COP",
+    "timezone": "America/Bogota",
+    "latitude": 4,
+    "longitude": -72,
+    "flag": "/assets/images/flags/co.png"
+  },
+  {
+    "name": "Comoros",
+    "country_code": "KM",
+    "phone_code": "+269",
+    "currency_code": "KMF",
+    "timezone": "Indian/Comoro",
+    "latitude": -12.16666666,
+    "longitude": 44.25,
+    "flag": "/assets/images/flags/km.png"
+  },
+  {
+    "name": "Congo",
+    "country_code": "CG",
+    "phone_code": "+242",
+    "currency_code": "XAF",
+    "timezone": "Africa/Brazzaville",
+    "latitude": -1,
+    "longitude": 15,
+    "flag": "/assets/images/flags/cg.png"
+  },
+  {
+    "name": "Congo, The Democratic Republic of the",
+    "country_code": "CD",
+    "phone_code": "+243",
+    "currency_code": "CDF",
+    "timezone": "Africa/Kinshasa",
+    "latitude": 0,
+    "longitude": 25,
+    "flag": "/assets/images/flags/cd.png"
+  },
+  {
+    "name": "Cook Islands",
+    "country_code": "CK",
+    "phone_code": "+682",
+    "currency_code": "NZD",
+    "timezone": "Pacific/Rarotonga",
+    "latitude": -21.23333333,
+    "longitude": -159.76666666,
+    "flag": "/assets/images/flags/ck.png"
+  },
+  {
+    "name": "Costa Rica",
+    "country_code": "CR",
+    "phone_code": "+506",
+    "currency_code": "CRC",
+    "timezone": "America/Costa_Rica",
+    "latitude": 10,
+    "longitude": -84,
+    "flag": "/assets/images/flags/cr.png"
+  },
+  {
+    "name": "Croatia",
+    "country_code": "HR",
+    "phone_code": "+385",
+    "currency_code": "EUR",
+    "timezone": "Europe/Zagreb",
+    "latitude": 45.16666666,
+    "longitude": 15.5,
+    "flag": "/assets/images/flags/hr.png"
+  },
+  {
+    "name": "Cuba",
+    "country_code": "CU",
+    "phone_code": "+53",
+    "currency_code": "CUP",
+    "timezone": "America/Havana",
+    "latitude": 21.5,
+    "longitude": -80,
+    "flag": "/assets/images/flags/cu.png"
+  },
+  {
+    "name": "Curaçao",
+    "country_code": "CW",
+    "phone_code": "+599",
+    "currency_code": "XCG",
+    "timezone": "America/Curacao",
+    "latitude": 12.1696,
+    "longitude": -68.99,
+    "flag": "/assets/images/flags/cw.png"
+  },
+  {
+    "name": "Cyprus",
+    "country_code": "CY",
+    "phone_code": "+357",
+    "currency_code": "EUR",
+    "timezone": "Asia/Nicosia",
+    "latitude": 35,
+    "longitude": 33,
+    "flag": "/assets/images/flags/cy.png"
+  },
+  {
+    "name": "Czechia",
+    "country_code": "CZ",
+    "phone_code": "+420",
+    "currency_code": "CZK",
+    "timezone": "Europe/Prague",
+    "latitude": 49.75,
+    "longitude": 15.5,
+    "flag": "/assets/images/flags/cz.png"
+  },
+  {
+    "name": "Côte d'Ivoire",
+    "country_code": "CI",
+    "phone_code": "+225",
+    "currency_code": "XOF",
+    "timezone": "Africa/Abidjan",
+    "latitude": 8,
+    "longitude": -5,
+    "flag": "/assets/images/flags/ci.png"
+  },
+  {
+    "name": "Denmark",
+    "country_code": "DK",
+    "phone_code": "+45",
+    "currency_code": "DKK",
+    "timezone": "Europe/Copenhagen",
+    "latitude": 56,
+    "longitude": 10,
+    "flag": "/assets/images/flags/dk.png"
+  },
+  {
+    "name": "Djibouti",
+    "country_code": "DJ",
+    "phone_code": "+253",
+    "currency_code": "DJF",
+    "timezone": "Africa/Djibouti",
+    "latitude": 11.5,
+    "longitude": 43,
+    "flag": "/assets/images/flags/dj.png"
+  },
+  {
+    "name": "Dominica",
+    "country_code": "DM",
+    "phone_code": "+1767",
+    "currency_code": "XCD",
+    "timezone": "America/Dominica",
+    "latitude": 15.41666666,
+    "longitude": -61.33333333,
+    "flag": "/assets/images/flags/dm.png"
+  },
+  {
+    "name": "Dominican Republic",
+    "country_code": "DO",
+    "phone_code": "+1809",
+    "currency_code": "DOP",
+    "timezone": "America/Santo_Domingo",
+    "latitude": 19,
+    "longitude": -70.66666666,
+    "flag": "/assets/images/flags/do.png"
+  },
+  {
+    "name": "Ecuador",
+    "country_code": "EC",
+    "phone_code": "+593",
+    "currency_code": "USD",
+    "timezone": "America/Guayaquil",
+    "latitude": -2,
+    "longitude": -77.5,
+    "flag": "/assets/images/flags/ec.png"
+  },
+  {
+    "name": "Egypt",
+    "country_code": "EG",
+    "phone_code": "+20",
+    "currency_code": "EGP",
+    "timezone": "Africa/Cairo",
+    "latitude": 27,
+    "longitude": 30,
+    "flag": "/assets/images/flags/eg.png"
+  },
+  {
+    "name": "El Salvador",
+    "country_code": "SV",
+    "phone_code": "+503",
+    "currency_code": "USD",
+    "timezone": "America/El_Salvador",
+    "latitude": 13.83333333,
+    "longitude": -88.91666666,
+    "flag": "/assets/images/flags/sv.png"
+  },
+  {
+    "name": "Equatorial Guinea",
+    "country_code": "GQ",
+    "phone_code": "+240",
+    "currency_code": "XAF",
+    "timezone": "Africa/Malabo",
+    "latitude": 2,
+    "longitude": 10,
+    "flag": "/assets/images/flags/gq.png"
+  },
+  {
+    "name": "Eritrea",
+    "country_code": "ER",
+    "phone_code": "+291",
+    "currency_code": "ERN",
+    "timezone": "Africa/Asmara",
+    "latitude": 15,
+    "longitude": 39,
+    "flag": "/assets/images/flags/er.png"
+  },
+  {
+    "name": "Estonia",
+    "country_code": "EE",
+    "phone_code": "+372",
+    "currency_code": "EUR",
+    "timezone": "Europe/Tallinn",
+    "latitude": 59,
+    "longitude": 26,
+    "flag": "/assets/images/flags/ee.png"
+  },
+  {
+    "name": "Eswatini",
+    "country_code": "SZ",
+    "phone_code": "+268",
+    "currency_code": "SZL",
+    "timezone": "Africa/Mbabane",
+    "latitude": -26.5,
+    "longitude": 31.5,
+    "flag": "/assets/images/flags/sz.png"
+  },
+  {
+    "name": "Ethiopia",
+    "country_code": "ET",
+    "phone_code": "+251",
+    "currency_code": "ETB",
+    "timezone": "Africa/Addis_Ababa",
+    "latitude": 8,
+    "longitude": 38,
+    "flag": "/assets/images/flags/et.png"
+  },
+  {
+    "name": "Falkland Islands (Malvinas)",
+    "country_code": "FK",
+    "phone_code": "+500",
+    "currency_code": "FKP",
+    "timezone": "Atlantic/Stanley",
+    "latitude": -51.75,
+    "longitude": -59,
+    "flag": "/assets/images/flags/fk.png"
+  },
+  {
+    "name": "Faroe Islands",
+    "country_code": "FO",
+    "phone_code": "+298",
+    "currency_code": "DKK",
+    "timezone": "Atlantic/Faroe",
+    "latitude": 62,
+    "longitude": -7,
+    "flag": "/assets/images/flags/fo.png"
+  },
+  {
+    "name": "Fiji",
+    "country_code": "FJ",
+    "phone_code": "+679",
+    "currency_code": "FJD",
+    "timezone": "Pacific/Fiji",
+    "latitude": -18,
+    "longitude": 175,
+    "flag": "/assets/images/flags/fj.png"
+  },
+  {
+    "name": "Finland",
+    "country_code": "FI",
+    "phone_code": "+358",
+    "currency_code": "EUR",
+    "timezone": "Europe/Helsinki",
+    "latitude": 64,
+    "longitude": 26,
+    "flag": "/assets/images/flags/fi.png"
+  },
+  {
+    "name": "France",
+    "country_code": "FR",
+    "phone_code": "+33",
+    "currency_code": "EUR",
+    "timezone": "Europe/Paris",
+    "latitude": 46,
+    "longitude": 2,
+    "flag": "/assets/images/flags/fr.png"
+  },
+  {
+    "name": "French Guiana",
+    "country_code": "GF",
+    "phone_code": "+594",
+    "currency_code": "EUR",
+    "timezone": "America/Cayenne",
+    "latitude": 4,
+    "longitude": -53,
+    "flag": "/assets/images/flags/gf.png"
+  },
+  {
+    "name": "French Polynesia",
+    "country_code": "PF",
+    "phone_code": "+689",
+    "currency_code": "XPF",
+    "timezone": "Pacific/Tahiti",
+    "latitude": -15,
+    "longitude": -140,
+    "flag": "/assets/images/flags/pf.png"
+  },
+  {
+    "name": "French Southern Territories",
+    "country_code": "TF",
+    "phone_code": null,
+    "currency_code": "EUR",
+    "timezone": "Indian/Kerguelen",
+    "latitude": null,
+    "longitude": null,
+    "flag": "/assets/images/flags/tf.png"
+  },
+  {
+    "name": "Gabon",
+    "country_code": "GA",
+    "phone_code": "+241",
+    "currency_code": "XAF",
+    "timezone": "Africa/Libreville",
+    "latitude": -1,
+    "longitude": 11.75,
+    "flag": "/assets/images/flags/ga.png"
+  },
+  {
+    "name": "Gambia",
+    "country_code": "GM",
+    "phone_code": "+220",
+    "currency_code": "GMD",
+    "timezone": "Africa/Banjul",
+    "latitude": 13.46666666,
+    "longitude": -16.56666666,
+    "flag": "/assets/images/flags/gm.png"
+  },
+  {
+    "name": "Georgia",
+    "country_code": "GE",
+    "phone_code": "+995",
+    "currency_code": "GEL",
+    "timezone": "Asia/Tbilisi",
+    "latitude": 42,
+    "longitude": 43.5,
+    "flag": "/assets/images/flags/ge.png"
+  },
+  {
+    "name": "Germany",
+    "country_code": "DE",
+    "phone_code": "+49",
+    "currency_code": "EUR",
+    "timezone": "Europe/Berlin",
+    "latitude": 51,
+    "longitude": 9,
+    "flag": "/assets/images/flags/de.png"
+  },
+  {
+    "name": "Ghana",
+    "country_code": "GH",
+    "phone_code": "+233",
+    "currency_code": "GHS",
+    "timezone": "Africa/Accra",
+    "latitude": 8,
+    "longitude": -2,
+    "flag": "/assets/images/flags/gh.png"
+  },
+  {
+    "name": "Gibraltar",
+    "country_code": "GI",
+    "phone_code": "+350",
+    "currency_code": "GIP",
+    "timezone": "Europe/Gibraltar",
+    "latitude": 36.13333333,
+    "longitude": -5.35,
+    "flag": "/assets/images/flags/gi.png"
+  },
+  {
+    "name": "Greece",
+    "country_code": "GR",
+    "phone_code": "+30",
+    "currency_code": "EUR",
+    "timezone": "Europe/Athens",
+    "latitude": 39,
+    "longitude": 22,
+    "flag": "/assets/images/flags/gr.png"
+  },
+  {
+    "name": "Greenland",
+    "country_code": "GL",
+    "phone_code": "+299",
+    "currency_code": "DKK",
+    "timezone": "America/Nuuk",
+    "latitude": 72,
+    "longitude": -40,
+    "flag": "/assets/images/flags/gl.png"
+  },
+  {
+    "name": "Grenada",
+    "country_code": "GD",
+    "phone_code": "+1473",
+    "currency_code": "XCD",
+    "timezone": "America/Grenada",
+    "latitude": 12.11666666,
+    "longitude": -61.66666666,
+    "flag": "/assets/images/flags/gd.png"
+  },
+  {
+    "name": "Guadeloupe",
+    "country_code": "GP",
+    "phone_code": "+590",
+    "currency_code": "EUR",
+    "timezone": "America/Guadeloupe",
+    "latitude": 16.25,
+    "longitude": -61.583333,
+    "flag": "/assets/images/flags/gp.png"
+  },
+  {
+    "name": "Guam",
+    "country_code": "GU",
+    "phone_code": "+1671",
+    "currency_code": "USD",
+    "timezone": "Pacific/Guam",
+    "latitude": 13.46666666,
+    "longitude": 144.78333333,
+    "flag": "/assets/images/flags/gu.png"
+  },
+  {
+    "name": "Guatemala",
+    "country_code": "GT",
+    "phone_code": "+502",
+    "currency_code": "GTQ",
+    "timezone": "America/Guatemala",
+    "latitude": 15.5,
+    "longitude": -90.25,
+    "flag": "/assets/images/flags/gt.png"
+  },
+  {
+    "name": "Guernsey",
+    "country_code": "GG",
+    "phone_code": "+44",
+    "currency_code": "GBP",
+    "timezone": "Europe/Guernsey",
+    "latitude": 49.46666666,
+    "longitude": -2.58333333,
+    "flag": "/assets/images/flags/gg.png"
+  },
+  {
+    "name": "Guinea",
+    "country_code": "GN",
+    "phone_code": "+224",
+    "currency_code": "GNF",
+    "timezone": "Africa/Conakry",
+    "latitude": 11,
+    "longitude": -10,
+    "flag": "/assets/images/flags/gn.png"
+  },
+  {
+    "name": "Guinea-Bissau",
+    "country_code": "GW",
+    "phone_code": "+245",
+    "currency_code": "XOF",
+    "timezone": "Africa/Bissau",
+    "latitude": 12,
+    "longitude": -15,
+    "flag": "/assets/images/flags/gw.png"
+  },
+  {
+    "name": "Guyana",
+    "country_code": "GY",
+    "phone_code": "+592",
+    "currency_code": "GYD",
+    "timezone": "America/Guyana",
+    "latitude": 5,
+    "longitude": -59,
+    "flag": "/assets/images/flags/gy.png"
+  },
+  {
+    "name": "Haiti",
+    "country_code": "HT",
+    "phone_code": "+509",
+    "currency_code": "HTG",
+    "timezone": "America/Port-au-Prince",
+    "latitude": 19,
+    "longitude": -72.41666666,
+    "flag": "/assets/images/flags/ht.png"
+  },
+  {
+    "name": "Heard Island and McDonald Islands",
+    "country_code": "HM",
+    "phone_code": null,
+    "currency_code": "AUD",
+    "timezone": null,
+    "latitude": -53.1,
+    "longitude": 72.51666666,
+    "flag": "/assets/images/flags/hm.png"
+  },
+  {
+    "name": "Holy See (Vatican City State)",
+    "country_code": "VA",
+    "phone_code": "+39",
+    "currency_code": "EUR",
+    "timezone": "Europe/Vatican",
+    "latitude": 41.9029,
+    "longitude": 12.4534,
+    "flag": "/assets/images/flags/va.png"
+  },
+  {
+    "name": "Honduras",
+    "country_code": "HN",
+    "phone_code": "+504",
+    "currency_code": "HNL",
+    "timezone": "America/Tegucigalpa",
+    "latitude": 15,
+    "longitude": -86.5,
+    "flag": "/assets/images/flags/hn.png"
+  },
+  {
+    "name": "Hong Kong",
+    "country_code": "HK",
+    "phone_code": "+852",
+    "currency_code": "HKD",
+    "timezone": "Asia/Hong_Kong",
+    "latitude": 22.25,
+    "longitude": 114.16666666,
+    "flag": "/assets/images/flags/hk.png"
+  },
+  {
+    "name": "Hungary",
+    "country_code": "HU",
+    "phone_code": "+36",
+    "currency_code": "HUF",
+    "timezone": "Europe/Budapest",
+    "latitude": 47,
+    "longitude": 20,
+    "flag": "/assets/images/flags/hu.png"
+  },
+  {
+    "name": "Iceland",
+    "country_code": "IS",
+    "phone_code": "+354",
+    "currency_code": "ISK",
+    "timezone": "Atlantic/Reykjavik",
+    "latitude": 65,
+    "longitude": -18,
+    "flag": "/assets/images/flags/is.png"
+  },
+  {
+    "name": "India",
+    "country_code": "IN",
+    "phone_code": "+91",
+    "currency_code": "INR",
+    "timezone": "Asia/Kolkata",
+    "latitude": 20,
+    "longitude": 77,
+    "flag": "/assets/images/flags/in.png"
+  },
+  {
+    "name": "Indonesia",
+    "country_code": "ID",
+    "phone_code": "+62",
+    "currency_code": "IDR",
+    "timezone": "Asia/Jakarta",
+    "latitude": -5,
+    "longitude": 120,
+    "flag": "/assets/images/flags/id.png"
+  },
+  {
+    "name": "Iran, Islamic Republic of",
+    "country_code": "IR",
+    "phone_code": "+98",
+    "currency_code": "IRR",
+    "timezone": "Asia/Tehran",
+    "latitude": 32,
+    "longitude": 53,
+    "flag": "/assets/images/flags/ir.png"
+  },
+  {
+    "name": "Iraq",
+    "country_code": "IQ",
+    "phone_code": "+964",
+    "currency_code": "IQD",
+    "timezone": "Asia/Baghdad",
+    "latitude": 33,
+    "longitude": 44,
+    "flag": "/assets/images/flags/iq.png"
+  },
+  {
+    "name": "Ireland",
+    "country_code": "IE",
+    "phone_code": "+353",
+    "currency_code": "EUR",
+    "timezone": "Europe/Dublin",
+    "latitude": 53,
+    "longitude": -8,
+    "flag": "/assets/images/flags/ie.png"
+  },
+  {
+    "name": "Isle of Man",
+    "country_code": "IM",
+    "phone_code": "+44",
+    "currency_code": "GBP",
+    "timezone": "Europe/Isle_of_Man",
+    "latitude": 54.25,
+    "longitude": -4.5,
+    "flag": "/assets/images/flags/im.png"
+  },
+  {
+    "name": "Israel",
+    "country_code": "IL",
+    "phone_code": "+972",
+    "currency_code": "ILS",
+    "timezone": "Asia/Jerusalem",
+    "latitude": 31.5,
+    "longitude": 34.75,
+    "flag": "/assets/images/flags/il.png"
+  },
+  {
+    "name": "Italy",
+    "country_code": "IT",
+    "phone_code": "+39",
+    "currency_code": "EUR",
+    "timezone": "Europe/Rome",
+    "latitude": 42.83333333,
+    "longitude": 12.83333333,
+    "flag": "/assets/images/flags/it.png"
+  },
+  {
+    "name": "Jamaica",
+    "country_code": "JM",
+    "phone_code": "+1876",
+    "currency_code": "JMD",
+    "timezone": "America/Jamaica",
+    "latitude": 18.25,
+    "longitude": -77.5,
+    "flag": "/assets/images/flags/jm.png"
+  },
+  {
+    "name": "Japan",
+    "country_code": "JP",
+    "phone_code": "+81",
+    "currency_code": "JPY",
+    "timezone": "Asia/Tokyo",
+    "latitude": 36,
+    "longitude": 138,
+    "flag": "/assets/images/flags/jp.png"
+  },
+  {
+    "name": "Jersey",
+    "country_code": "JE",
+    "phone_code": "+44",
+    "currency_code": "GBP",
+    "timezone": "Europe/Jersey",
+    "latitude": 49.25,
+    "longitude": -2.16666666,
+    "flag": "/assets/images/flags/je.png"
+  },
+  {
+    "name": "Jordan",
+    "country_code": "JO",
+    "phone_code": "+962",
+    "currency_code": "JOD",
+    "timezone": "Asia/Amman",
+    "latitude": 31,
+    "longitude": 36,
+    "flag": "/assets/images/flags/jo.png"
+  },
+  {
+    "name": "Kazakhstan",
+    "country_code": "KZ",
+    "phone_code": "+76",
+    "currency_code": "KZT",
+    "timezone": "Asia/Almaty",
+    "latitude": 48,
+    "longitude": 68,
+    "flag": "/assets/images/flags/kz.png"
+  },
+  {
+    "name": "Kenya",
+    "country_code": "KE",
+    "phone_code": "+254",
+    "currency_code": "KES",
+    "timezone": "Africa/Nairobi",
+    "latitude": 1,
+    "longitude": 38,
+    "flag": "/assets/images/flags/ke.png"
+  },
+  {
+    "name": "Kiribati",
+    "country_code": "KI",
+    "phone_code": "+686",
+    "currency_code": "AUD",
+    "timezone": "Pacific/Tarawa",
+    "latitude": 1.41666666,
+    "longitude": 173,
+    "flag": "/assets/images/flags/ki.png"
+  },
+  {
+    "name": "Korea, Democratic People's Republic of",
+    "country_code": "KP",
+    "phone_code": "+850",
+    "currency_code": "KPW",
+    "timezone": "Asia/Pyongyang",
+    "latitude": 40,
+    "longitude": 127,
+    "flag": "/assets/images/flags/kp.png"
+  },
+  {
+    "name": "Korea, Republic of",
+    "country_code": "KR",
+    "phone_code": "+82",
+    "currency_code": "KRW",
+    "timezone": "Asia/Seoul",
+    "latitude": 37,
+    "longitude": 127.5,
+    "flag": "/assets/images/flags/kr.png"
+  },
+  {
+    "name": "Kuwait",
+    "country_code": "KW",
+    "phone_code": "+965",
+    "currency_code": "KWD",
+    "timezone": "Asia/Kuwait",
+    "latitude": 29.5,
+    "longitude": 45.75,
+    "flag": "/assets/images/flags/kw.png"
+  },
+  {
+    "name": "Kyrgyzstan",
+    "country_code": "KG",
+    "phone_code": "+996",
+    "currency_code": "KGS",
+    "timezone": "Asia/Bishkek",
+    "latitude": 41,
+    "longitude": 75,
+    "flag": "/assets/images/flags/kg.png"
+  },
+  {
+    "name": "Lao People's Democratic Republic",
+    "country_code": "LA",
+    "phone_code": "+856",
+    "currency_code": "LAK",
+    "timezone": "Asia/Vientiane",
+    "latitude": 18,
+    "longitude": 105,
+    "flag": "/assets/images/flags/la.png"
+  },
+  {
+    "name": "Latvia",
+    "country_code": "LV",
+    "phone_code": "+371",
+    "currency_code": "EUR",
+    "timezone": "Europe/Riga",
+    "latitude": 57,
+    "longitude": 25,
+    "flag": "/assets/images/flags/lv.png"
+  },
+  {
+    "name": "Lebanon",
+    "country_code": "LB",
+    "phone_code": "+961",
+    "currency_code": "LBP",
+    "timezone": "Asia/Beirut",
+    "latitude": 33.83333333,
+    "longitude": 35.83333333,
+    "flag": "/assets/images/flags/lb.png"
+  },
+  {
+    "name": "Lesotho",
+    "country_code": "LS",
+    "phone_code": "+266",
+    "currency_code": "ZAR",
+    "timezone": "Africa/Maseru",
+    "latitude": -29.5,
+    "longitude": 28.5,
+    "flag": "/assets/images/flags/ls.png"
+  },
+  {
+    "name": "Liberia",
+    "country_code": "LR",
+    "phone_code": "+231",
+    "currency_code": "LRD",
+    "timezone": "Africa/Monrovia",
+    "latitude": 6.5,
+    "longitude": -9.5,
+    "flag": "/assets/images/flags/lr.png"
+  },
+  {
+    "name": "Libya",
+    "country_code": "LY",
+    "phone_code": "+218",
+    "currency_code": "LYD",
+    "timezone": "Africa/Tripoli",
+    "latitude": 25,
+    "longitude": 17,
+    "flag": "/assets/images/flags/ly.png"
+  },
+  {
+    "name": "Liechtenstein",
+    "country_code": "LI",
+    "phone_code": "+423",
+    "currency_code": "CHF",
+    "timezone": "Europe/Vaduz",
+    "latitude": 47.26666666,
+    "longitude": 9.53333333,
+    "flag": "/assets/images/flags/li.png"
+  },
+  {
+    "name": "Lithuania",
+    "country_code": "LT",
+    "phone_code": "+370",
+    "currency_code": "EUR",
+    "timezone": "Europe/Vilnius",
+    "latitude": 56,
+    "longitude": 24,
+    "flag": "/assets/images/flags/lt.png"
+  },
+  {
+    "name": "Luxembourg",
+    "country_code": "LU",
+    "phone_code": "+352",
+    "currency_code": "EUR",
+    "timezone": "Europe/Luxembourg",
+    "latitude": 49.75,
+    "longitude": 6.16666666,
+    "flag": "/assets/images/flags/lu.png"
+  },
+  {
+    "name": "Macao",
+    "country_code": "MO",
+    "phone_code": "+853",
+    "currency_code": "MOP",
+    "timezone": "Asia/Macau",
+    "latitude": 22.16666666,
+    "longitude": 113.55,
+    "flag": "/assets/images/flags/mo.png"
+  },
+  {
+    "name": "Madagascar",
+    "country_code": "MG",
+    "phone_code": "+261",
+    "currency_code": "MGA",
+    "timezone": "Indian/Antananarivo",
+    "latitude": -20,
+    "longitude": 47,
+    "flag": "/assets/images/flags/mg.png"
+  },
+  {
+    "name": "Malawi",
+    "country_code": "MW",
+    "phone_code": "+265",
+    "currency_code": "MWK",
+    "timezone": "Africa/Blantyre",
+    "latitude": -13.5,
+    "longitude": 34,
+    "flag": "/assets/images/flags/mw.png"
+  },
+  {
+    "name": "Malaysia",
+    "country_code": "MY",
+    "phone_code": "+60",
+    "currency_code": "MYR",
+    "timezone": "Asia/Kuala_Lumpur",
+    "latitude": 2.5,
+    "longitude": 112.5,
+    "flag": "/assets/images/flags/my.png"
+  },
+  {
+    "name": "Maldives",
+    "country_code": "MV",
+    "phone_code": "+960",
+    "currency_code": "MVR",
+    "timezone": "Indian/Maldives",
+    "latitude": 3.25,
+    "longitude": 73,
+    "flag": "/assets/images/flags/mv.png"
+  },
+  {
+    "name": "Mali",
+    "country_code": "ML",
+    "phone_code": "+223",
+    "currency_code": "XOF",
+    "timezone": "Africa/Bamako",
+    "latitude": 17,
+    "longitude": -4,
+    "flag": "/assets/images/flags/ml.png"
+  },
+  {
+    "name": "Malta",
+    "country_code": "MT",
+    "phone_code": "+356",
+    "currency_code": "EUR",
+    "timezone": "Europe/Malta",
+    "latitude": 35.83333333,
+    "longitude": 14.58333333,
+    "flag": "/assets/images/flags/mt.png"
+  },
+  {
+    "name": "Marshall Islands",
+    "country_code": "MH",
+    "phone_code": "+692",
+    "currency_code": "USD",
+    "timezone": "Pacific/Majuro",
+    "latitude": 9,
+    "longitude": 168,
+    "flag": "/assets/images/flags/mh.png"
+  },
+  {
+    "name": "Martinique",
+    "country_code": "MQ",
+    "phone_code": "+596",
+    "currency_code": "EUR",
+    "timezone": "America/Martinique",
+    "latitude": 14.666667,
+    "longitude": -61,
+    "flag": "/assets/images/flags/mq.png"
+  },
+  {
+    "name": "Mauritania",
+    "country_code": "MR",
+    "phone_code": "+222",
+    "currency_code": "MRU",
+    "timezone": "Africa/Nouakchott",
+    "latitude": 20,
+    "longitude": -12,
+    "flag": "/assets/images/flags/mr.png"
+  },
+  {
+    "name": "Mauritius",
+    "country_code": "MU",
+    "phone_code": "+230",
+    "currency_code": "MUR",
+    "timezone": "Indian/Mauritius",
+    "latitude": -20.28333333,
+    "longitude": 57.55,
+    "flag": "/assets/images/flags/mu.png"
+  },
+  {
+    "name": "Mayotte",
+    "country_code": "YT",
+    "phone_code": "+262",
+    "currency_code": "EUR",
+    "timezone": "Indian/Mayotte",
+    "latitude": -12.83333333,
+    "longitude": 45.16666666,
+    "flag": "/assets/images/flags/yt.png"
+  },
+  {
+    "name": "Mexico",
+    "country_code": "MX",
+    "phone_code": "+52",
+    "currency_code": "MXN",
+    "timezone": "America/Mexico_City",
+    "latitude": 23,
+    "longitude": -102,
+    "flag": "/assets/images/flags/mx.png"
+  },
+  {
+    "name": "Micronesia, Federated States of",
+    "country_code": "FM",
+    "phone_code": "+691",
+    "currency_code": "USD",
+    "timezone": "Pacific/Chuuk",
+    "latitude": 6.91666666,
+    "longitude": 158.25,
+    "flag": "/assets/images/flags/fm.png"
+  },
+  {
+    "name": "Moldova, Republic of",
+    "country_code": "MD",
+    "phone_code": "+373",
+    "currency_code": "MDL",
+    "timezone": "Europe/Chisinau",
+    "latitude": 47,
+    "longitude": 29,
+    "flag": "/assets/images/flags/md.png"
+  },
+  {
+    "name": "Monaco",
+    "country_code": "MC",
+    "phone_code": "+377",
+    "currency_code": "EUR",
+    "timezone": "Europe/Monaco",
+    "latitude": 43.73333333,
+    "longitude": 7.4,
+    "flag": "/assets/images/flags/mc.png"
+  },
+  {
+    "name": "Mongolia",
+    "country_code": "MN",
+    "phone_code": "+976",
+    "currency_code": "MNT",
+    "timezone": "Asia/Ulaanbaatar",
+    "latitude": 46,
+    "longitude": 105,
+    "flag": "/assets/images/flags/mn.png"
+  },
+  {
+    "name": "Montenegro",
+    "country_code": "ME",
+    "phone_code": "+382",
+    "currency_code": "EUR",
+    "timezone": "Europe/Podgorica",
+    "latitude": 42.7087,
+    "longitude": 19.3744,
+    "flag": "/assets/images/flags/me.png"
+  },
+  {
+    "name": "Montserrat",
+    "country_code": "MS",
+    "phone_code": "+1664",
+    "currency_code": "XCD",
+    "timezone": "America/Montserrat",
+    "latitude": 16.75,
+    "longitude": -62.2,
+    "flag": "/assets/images/flags/ms.png"
+  },
+  {
+    "name": "Morocco",
+    "country_code": "MA",
+    "phone_code": "+212",
+    "currency_code": "MAD",
+    "timezone": "Africa/Casablanca",
+    "latitude": 32,
+    "longitude": -5,
+    "flag": "/assets/images/flags/ma.png"
+  },
+  {
+    "name": "Mozambique",
+    "country_code": "MZ",
+    "phone_code": "+258",
+    "currency_code": "MZN",
+    "timezone": "Africa/Maputo",
+    "latitude": -18.25,
+    "longitude": 35,
+    "flag": "/assets/images/flags/mz.png"
+  },
+  {
+    "name": "Myanmar",
+    "country_code": "MM",
+    "phone_code": "+95",
+    "currency_code": "MMK",
+    "timezone": "Asia/Yangon",
+    "latitude": 21.9162,
+    "longitude": 95.956,
+    "flag": "/assets/images/flags/mm.png"
+  },
+  {
+    "name": "Namibia",
+    "country_code": "NA",
+    "phone_code": "+264",
+    "currency_code": "ZAR",
+    "timezone": "Africa/Windhoek",
+    "latitude": -22,
+    "longitude": 17,
+    "flag": "/assets/images/flags/na.png"
+  },
+  {
+    "name": "Nauru",
+    "country_code": "NR",
+    "phone_code": "+674",
+    "currency_code": "AUD",
+    "timezone": "Pacific/Nauru",
+    "latitude": -0.53333333,
+    "longitude": 166.91666666,
+    "flag": "/assets/images/flags/nr.png"
+  },
+  {
+    "name": "Nepal",
+    "country_code": "NP",
+    "phone_code": "+977",
+    "currency_code": "NPR",
+    "timezone": "Asia/Kathmandu",
+    "latitude": 28,
+    "longitude": 84,
+    "flag": "/assets/images/flags/np.png"
+  },
+  {
+    "name": "Netherlands",
+    "country_code": "NL",
+    "phone_code": "+31",
+    "currency_code": "EUR",
+    "timezone": "Europe/Amsterdam",
+    "latitude": 52.5,
+    "longitude": 5.75,
+    "flag": "/assets/images/flags/nl.png"
+  },
+  {
+    "name": "New Caledonia",
+    "country_code": "NC",
+    "phone_code": "+687",
+    "currency_code": "XPF",
+    "timezone": "Pacific/Noumea",
+    "latitude": -21.5,
+    "longitude": 165.5,
+    "flag": "/assets/images/flags/nc.png"
+  },
+  {
+    "name": "New Zealand",
+    "country_code": "NZ",
+    "phone_code": "+64",
+    "currency_code": "NZD",
+    "timezone": "Pacific/Auckland",
+    "latitude": -41,
+    "longitude": 174,
+    "flag": "/assets/images/flags/nz.png"
+  },
+  {
+    "name": "Nicaragua",
+    "country_code": "NI",
+    "phone_code": "+505",
+    "currency_code": "NIO",
+    "timezone": "America/Managua",
+    "latitude": 13,
+    "longitude": -85,
+    "flag": "/assets/images/flags/ni.png"
+  },
+  {
+    "name": "Niger",
+    "country_code": "NE",
+    "phone_code": "+227",
+    "currency_code": "XOF",
+    "timezone": "Africa/Niamey",
+    "latitude": 16,
+    "longitude": 8,
+    "flag": "/assets/images/flags/ne.png"
+  },
+  {
+    "name": "Nigeria",
+    "country_code": "NG",
+    "phone_code": "+234",
+    "currency_code": "NGN",
+    "timezone": "Africa/Lagos",
+    "latitude": 10,
+    "longitude": 8,
+    "flag": "/assets/images/flags/ng.png"
+  },
+  {
+    "name": "Niue",
+    "country_code": "NU",
+    "phone_code": "+683",
+    "currency_code": "NZD",
+    "timezone": "Pacific/Niue",
+    "latitude": -19.03333333,
+    "longitude": -169.86666666,
+    "flag": "/assets/images/flags/nu.png"
+  },
+  {
+    "name": "Norfolk Island",
+    "country_code": "NF",
+    "phone_code": "+672",
+    "currency_code": "AUD",
+    "timezone": "Pacific/Norfolk",
+    "latitude": -29.03333333,
+    "longitude": 167.95,
+    "flag": "/assets/images/flags/nf.png"
+  },
+  {
+    "name": "North Macedonia",
+    "country_code": "MK",
+    "phone_code": "+389",
+    "currency_code": "MKD",
+    "timezone": "Europe/Skopje",
+    "latitude": 41.6086,
+    "longitude": 21.7453,
+    "flag": "/assets/images/flags/mk.png"
+  },
+  {
+    "name": "Northern Mariana Islands",
+    "country_code": "MP",
+    "phone_code": "+1670",
+    "currency_code": "USD",
+    "timezone": "Pacific/Saipan",
+    "latitude": 15.2,
+    "longitude": 145.75,
+    "flag": "/assets/images/flags/mp.png"
+  },
+  {
+    "name": "Norway",
+    "country_code": "NO",
+    "phone_code": "+47",
+    "currency_code": "NOK",
+    "timezone": "Europe/Oslo",
+    "latitude": 62,
+    "longitude": 10,
+    "flag": "/assets/images/flags/no.png"
+  },
+  {
+    "name": "Oman",
+    "country_code": "OM",
+    "phone_code": "+968",
+    "currency_code": "OMR",
+    "timezone": "Asia/Muscat",
+    "latitude": 21,
+    "longitude": 57,
+    "flag": "/assets/images/flags/om.png"
+  },
+  {
+    "name": "Pakistan",
+    "country_code": "PK",
+    "phone_code": "+92",
+    "currency_code": "PKR",
+    "timezone": "Asia/Karachi",
+    "latitude": 30,
+    "longitude": 70,
+    "flag": "/assets/images/flags/pk.png"
+  },
+  {
+    "name": "Palau",
+    "country_code": "PW",
+    "phone_code": "+680",
+    "currency_code": "USD",
+    "timezone": "Pacific/Palau",
+    "latitude": 7.5,
+    "longitude": 134.5,
+    "flag": "/assets/images/flags/pw.png"
+  },
+  {
+    "name": "Palestine, State of",
+    "country_code": "PS",
+    "phone_code": "+970",
+    "currency_code": "ILS",
+    "timezone": "Asia/Gaza",
+    "latitude": 31.9522,
+    "longitude": 35.2332,
+    "flag": "/assets/images/flags/ps.png"
+  },
+  {
+    "name": "Panama",
+    "country_code": "PA",
+    "phone_code": "+507",
+    "currency_code": "PAB",
+    "timezone": "America/Panama",
+    "latitude": 9,
+    "longitude": -80,
+    "flag": "/assets/images/flags/pa.png"
+  },
+  {
+    "name": "Papua New Guinea",
+    "country_code": "PG",
+    "phone_code": "+675",
+    "currency_code": "PGK",
+    "timezone": "Pacific/Port_Moresby",
+    "latitude": -6,
+    "longitude": 147,
+    "flag": "/assets/images/flags/pg.png"
+  },
+  {
+    "name": "Paraguay",
+    "country_code": "PY",
+    "phone_code": "+595",
+    "currency_code": "PYG",
+    "timezone": "America/Asuncion",
+    "latitude": -23,
+    "longitude": -58,
+    "flag": "/assets/images/flags/py.png"
+  },
+  {
+    "name": "Peru",
+    "country_code": "PE",
+    "phone_code": "+51",
+    "currency_code": "PEN",
+    "timezone": "America/Lima",
+    "latitude": -10,
+    "longitude": -76,
+    "flag": "/assets/images/flags/pe.png"
+  },
+  {
+    "name": "Philippines",
+    "country_code": "PH",
+    "phone_code": "+63",
+    "currency_code": "PHP",
+    "timezone": "Asia/Manila",
+    "latitude": 13,
+    "longitude": 122,
+    "flag": "/assets/images/flags/ph.png"
+  },
+  {
+    "name": "Pitcairn",
+    "country_code": "PN",
+    "phone_code": null,
+    "currency_code": "NZD",
+    "timezone": "Pacific/Pitcairn",
+    "latitude": null,
+    "longitude": null,
+    "flag": "/assets/images/flags/pn.png"
+  },
+  {
+    "name": "Poland",
+    "country_code": "PL",
+    "phone_code": "+48",
+    "currency_code": "PLN",
+    "timezone": "Europe/Warsaw",
+    "latitude": 52,
+    "longitude": 20,
+    "flag": "/assets/images/flags/pl.png"
+  },
+  {
+    "name": "Portugal",
+    "country_code": "PT",
+    "phone_code": "+351",
+    "currency_code": "EUR",
+    "timezone": "Europe/Lisbon",
+    "latitude": 39.5,
+    "longitude": -8,
+    "flag": "/assets/images/flags/pt.png"
+  },
+  {
+    "name": "Puerto Rico",
+    "country_code": "PR",
+    "phone_code": "+1787",
+    "currency_code": "USD",
+    "timezone": "America/Puerto_Rico",
+    "latitude": 18.25,
+    "longitude": -66.5,
+    "flag": "/assets/images/flags/pr.png"
+  },
+  {
+    "name": "Qatar",
+    "country_code": "QA",
+    "phone_code": "+974",
+    "currency_code": "QAR",
+    "timezone": "Asia/Qatar",
+    "latitude": 25.5,
+    "longitude": 51.25,
+    "flag": "/assets/images/flags/qa.png"
+  },
+  {
+    "name": "Romania",
+    "country_code": "RO",
+    "phone_code": "+40",
+    "currency_code": "RON",
+    "timezone": "Europe/Bucharest",
+    "latitude": 46,
+    "longitude": 25,
+    "flag": "/assets/images/flags/ro.png"
+  },
+  {
+    "name": "Russian Federation",
+    "country_code": "RU",
+    "phone_code": "+7",
+    "currency_code": "RUB",
+    "timezone": "Europe/Kaliningrad",
+    "latitude": 60,
+    "longitude": 100,
+    "flag": "/assets/images/flags/ru.png"
+  },
+  {
+    "name": "Rwanda",
+    "country_code": "RW",
+    "phone_code": "+250",
+    "currency_code": "RWF",
+    "timezone": "Africa/Kigali",
+    "latitude": -2,
+    "longitude": 30,
+    "flag": "/assets/images/flags/rw.png"
+  },
+  {
+    "name": "Réunion",
+    "country_code": "RE",
+    "phone_code": "+262",
+    "currency_code": "EUR",
+    "timezone": "Indian/Reunion",
+    "latitude": -21.15,
+    "longitude": 55.5,
+    "flag": "/assets/images/flags/re.png"
+  },
+  {
+    "name": "Saint Barthélemy",
+    "country_code": "BL",
+    "phone_code": "+590",
+    "currency_code": "EUR",
+    "timezone": "America/St_Barthelemy",
+    "latitude": 17.9,
+    "longitude": -62.8333,
+    "flag": "/assets/images/flags/bl.png"
+  },
+  {
+    "name": "Saint Helena, Ascension and Tristan da Cunha",
+    "country_code": "SH",
+    "phone_code": null,
+    "currency_code": "SHP",
+    "timezone": "Atlantic/St_Helena",
+    "latitude": null,
+    "longitude": null,
+    "flag": "/assets/images/flags/sh.png"
+  },
+  {
+    "name": "Saint Kitts and Nevis",
+    "country_code": "KN",
+    "phone_code": "+1869",
+    "currency_code": "XCD",
+    "timezone": "America/St_Kitts",
+    "latitude": 17.33333333,
+    "longitude": -62.75,
+    "flag": "/assets/images/flags/kn.png"
+  },
+  {
+    "name": "Saint Lucia",
+    "country_code": "LC",
+    "phone_code": "+1758",
+    "currency_code": "XCD",
+    "timezone": "America/St_Lucia",
+    "latitude": 13.88333333,
+    "longitude": -60.96666666,
+    "flag": "/assets/images/flags/lc.png"
+  },
+  {
+    "name": "Saint Martin (French part)",
+    "country_code": "MF",
+    "phone_code": "+590",
+    "currency_code": "EUR",
+    "timezone": "America/Marigot",
+    "latitude": 18.0708,
+    "longitude": -63.0501,
+    "flag": "/assets/images/flags/mf.png"
+  },
+  {
+    "name": "Saint Pierre and Miquelon",
+    "country_code": "PM",
+    "phone_code": "+508",
+    "currency_code": "EUR",
+    "timezone": "America/Miquelon",
+    "latitude": 46.83333333,
+    "longitude": -56.33333333,
+    "flag": "/assets/images/flags/pm.png"
+  },
+  {
+    "name": "Saint Vincent and the Grenadines",
+    "country_code": "VC",
+    "phone_code": "+1784",
+    "currency_code": "XCD",
+    "timezone": "America/St_Vincent",
+    "latitude": 13.25,
+    "longitude": -61.2,
+    "flag": "/assets/images/flags/vc.png"
+  },
+  {
+    "name": "Samoa",
+    "country_code": "WS",
+    "phone_code": "+685",
+    "currency_code": "WST",
+    "timezone": "Pacific/Apia",
+    "latitude": -13.58333333,
+    "longitude": -172.33333333,
+    "flag": "/assets/images/flags/ws.png"
+  },
+  {
+    "name": "San Marino",
+    "country_code": "SM",
+    "phone_code": "+378",
+    "currency_code": "EUR",
+    "timezone": "Europe/San_Marino",
+    "latitude": 43.76666666,
+    "longitude": 12.41666666,
+    "flag": "/assets/images/flags/sm.png"
+  },
+  {
+    "name": "Sao Tome and Principe",
+    "country_code": "ST",
+    "phone_code": "+239",
+    "currency_code": "STN",
+    "timezone": "Africa/Sao_Tome",
+    "latitude": 1,
+    "longitude": 7,
+    "flag": "/assets/images/flags/st.png"
+  },
+  {
+    "name": "Saudi Arabia",
+    "country_code": "SA",
+    "phone_code": "+966",
+    "currency_code": "SAR",
+    "timezone": "Asia/Riyadh",
+    "latitude": 25,
+    "longitude": 45,
+    "flag": "/assets/images/flags/sa.png"
+  },
+  {
+    "name": "Senegal",
+    "country_code": "SN",
+    "phone_code": "+221",
+    "currency_code": "XOF",
+    "timezone": "Africa/Dakar",
+    "latitude": 14,
+    "longitude": -14,
+    "flag": "/assets/images/flags/sn.png"
+  },
+  {
+    "name": "Serbia",
+    "country_code": "RS",
+    "phone_code": "+381",
+    "currency_code": "RSD",
+    "timezone": "Europe/Belgrade",
+    "latitude": 44.1305021,
+    "longitude": 16.4284181,
+    "flag": "/assets/images/flags/rs.png"
+  },
+  {
+    "name": "Seychelles",
+    "country_code": "SC",
+    "phone_code": "+248",
+    "currency_code": "SCR",
+    "timezone": "Indian/Mahe",
+    "latitude": -4.58333333,
+    "longitude": 55.66666666,
+    "flag": "/assets/images/flags/sc.png"
+  },
+  {
+    "name": "Sierra Leone",
+    "country_code": "SL",
+    "phone_code": "+232",
+    "currency_code": "SLE",
+    "timezone": "Africa/Freetown",
+    "latitude": 8.5,
+    "longitude": -11.5,
+    "flag": "/assets/images/flags/sl.png"
+  },
+  {
+    "name": "Singapore",
+    "country_code": "SG",
+    "phone_code": "+65",
+    "currency_code": "SGD",
+    "timezone": "Asia/Singapore",
+    "latitude": 1.36666666,
+    "longitude": 103.8,
+    "flag": "/assets/images/flags/sg.png"
+  },
+  {
+    "name": "Sint Maarten (Dutch part)",
+    "country_code": "SX",
+    "phone_code": "+1-721",
+    "currency_code": "XCG",
+    "timezone": "America/Lower_Princes",
+    "latitude": 18.0425,
+    "longitude": -63.0548,
+    "flag": "/assets/images/flags/sx.png"
+  },
+  {
+    "name": "Slovakia",
+    "country_code": "SK",
+    "phone_code": "+421",
+    "currency_code": "EUR",
+    "timezone": "Europe/Bratislava",
+    "latitude": 48.66666666,
+    "longitude": 19.5,
+    "flag": "/assets/images/flags/sk.png"
+  },
+  {
+    "name": "Slovenia",
+    "country_code": "SI",
+    "phone_code": "+386",
+    "currency_code": "EUR",
+    "timezone": "Europe/Ljubljana",
+    "latitude": 46.11666666,
+    "longitude": 14.81666666,
+    "flag": "/assets/images/flags/si.png"
+  },
+  {
+    "name": "Solomon Islands",
+    "country_code": "SB",
+    "phone_code": "+677",
+    "currency_code": "SBD",
+    "timezone": "Pacific/Guadalcanal",
+    "latitude": -8,
+    "longitude": 159,
+    "flag": "/assets/images/flags/sb.png"
+  },
+  {
+    "name": "Somalia",
+    "country_code": "SO",
+    "phone_code": "+252",
+    "currency_code": "SOS",
+    "timezone": "Africa/Mogadishu",
+    "latitude": 10,
+    "longitude": 49,
+    "flag": "/assets/images/flags/so.png"
+  },
+  {
+    "name": "South Africa",
+    "country_code": "ZA",
+    "phone_code": "+27",
+    "currency_code": "ZAR",
+    "timezone": "Africa/Johannesburg",
+    "latitude": -29,
+    "longitude": 24,
+    "flag": "/assets/images/flags/za.png"
+  },
+  {
+    "name": "South Georgia and the South Sandwich Islands",
+    "country_code": "GS",
+    "phone_code": "+500",
+    "currency_code": "GBP",
+    "timezone": "Atlantic/South_Georgia",
+    "latitude": -54.5,
+    "longitude": -37,
+    "flag": "/assets/images/flags/gs.png"
+  },
+  {
+    "name": "South Sudan",
+    "country_code": "SS",
+    "phone_code": "+211",
+    "currency_code": "SSP",
+    "timezone": "Africa/Juba",
+    "latitude": 7,
+    "longitude": 30,
+    "flag": "/assets/images/flags/ss.png"
+  },
+  {
+    "name": "Spain",
+    "country_code": "ES",
+    "phone_code": "+34",
+    "currency_code": "EUR",
+    "timezone": "Europe/Madrid",
+    "latitude": 40,
+    "longitude": -4,
+    "flag": "/assets/images/flags/es.png"
+  },
+  {
+    "name": "Sri Lanka",
+    "country_code": "LK",
+    "phone_code": "+94",
+    "currency_code": "LKR",
+    "timezone": "Asia/Colombo",
+    "latitude": 7,
+    "longitude": 81,
+    "flag": "/assets/images/flags/lk.png"
+  },
+  {
+    "name": "Sudan",
+    "country_code": "SD",
+    "phone_code": "+249",
+    "currency_code": "SDG",
+    "timezone": "Africa/Khartoum",
+    "latitude": 15,
+    "longitude": 30,
+    "flag": "/assets/images/flags/sd.png"
+  },
+  {
+    "name": "Suriname",
+    "country_code": "SR",
+    "phone_code": "+597",
+    "currency_code": "SRD",
+    "timezone": "America/Paramaribo",
+    "latitude": 4,
+    "longitude": -56,
+    "flag": "/assets/images/flags/sr.png"
+  },
+  {
+    "name": "Svalbard and Jan Mayen",
+    "country_code": "SJ",
+    "phone_code": "+4779",
+    "currency_code": "NOK",
+    "timezone": "Arctic/Longyearbyen",
+    "latitude": 78,
+    "longitude": 20,
+    "flag": "/assets/images/flags/sj.png"
+  },
+  {
+    "name": "Sweden",
+    "country_code": "SE",
+    "phone_code": "+46",
+    "currency_code": "SEK",
+    "timezone": "Europe/Stockholm",
+    "latitude": 62,
+    "longitude": 15,
+    "flag": "/assets/images/flags/se.png"
+  },
+  {
+    "name": "Switzerland",
+    "country_code": "CH",
+    "phone_code": "+41",
+    "currency_code": "CHF",
+    "timezone": "Europe/Zurich",
+    "latitude": 47,
+    "longitude": 8,
+    "flag": "/assets/images/flags/ch.png"
+  },
+  {
+    "name": "Syrian Arab Republic",
+    "country_code": "SY",
+    "phone_code": "+963",
+    "currency_code": "SYP",
+    "timezone": "Asia/Damascus",
+    "latitude": 35,
+    "longitude": 38,
+    "flag": "/assets/images/flags/sy.png"
+  },
+  {
+    "name": "Taiwan, Province of China",
+    "country_code": "TW",
+    "phone_code": "+886",
+    "currency_code": "TWD",
+    "timezone": "Asia/Taipei",
+    "latitude": 23.5,
+    "longitude": 121,
+    "flag": "/assets/images/flags/tw.png"
+  },
+  {
+    "name": "Tajikistan",
+    "country_code": "TJ",
+    "phone_code": "+992",
+    "currency_code": "TJS",
+    "timezone": "Asia/Dushanbe",
+    "latitude": 39,
+    "longitude": 71,
+    "flag": "/assets/images/flags/tj.png"
+  },
+  {
+    "name": "Tanzania, United Republic of",
+    "country_code": "TZ",
+    "phone_code": "+255",
+    "currency_code": "TZS",
+    "timezone": "Africa/Dar_es_Salaam",
+    "latitude": -6,
+    "longitude": 35,
+    "flag": "/assets/images/flags/tz.png"
+  },
+  {
+    "name": "Thailand",
+    "country_code": "TH",
+    "phone_code": "+66",
+    "currency_code": "THB",
+    "timezone": "Asia/Bangkok",
+    "latitude": 15,
+    "longitude": 100,
+    "flag": "/assets/images/flags/th.png"
+  },
+  {
+    "name": "Timor-Leste",
+    "country_code": "TL",
+    "phone_code": "+670",
+    "currency_code": "USD",
+    "timezone": "Asia/Dili",
+    "latitude": -8.83333333,
+    "longitude": 125.91666666,
+    "flag": "/assets/images/flags/tl.png"
+  },
+  {
+    "name": "Togo",
+    "country_code": "TG",
+    "phone_code": "+228",
+    "currency_code": "XOF",
+    "timezone": "Africa/Lome",
+    "latitude": 8,
+    "longitude": 1.16666666,
+    "flag": "/assets/images/flags/tg.png"
+  },
+  {
+    "name": "Tokelau",
+    "country_code": "TK",
+    "phone_code": "+690",
+    "currency_code": "NZD",
+    "timezone": "Pacific/Fakaofo",
+    "latitude": -9,
+    "longitude": -172,
+    "flag": "/assets/images/flags/tk.png"
+  },
+  {
+    "name": "Tonga",
+    "country_code": "TO",
+    "phone_code": "+676",
+    "currency_code": "TOP",
+    "timezone": "Pacific/Tongatapu",
+    "latitude": -20,
+    "longitude": -175,
+    "flag": "/assets/images/flags/to.png"
+  },
+  {
+    "name": "Trinidad and Tobago",
+    "country_code": "TT",
+    "phone_code": "+1868",
+    "currency_code": "TTD",
+    "timezone": "America/Port_of_Spain",
+    "latitude": 11,
+    "longitude": -61,
+    "flag": "/assets/images/flags/tt.png"
+  },
+  {
+    "name": "Tunisia",
+    "country_code": "TN",
+    "phone_code": "+216",
+    "currency_code": "TND",
+    "timezone": "Africa/Tunis",
+    "latitude": 34,
+    "longitude": 9,
+    "flag": "/assets/images/flags/tn.png"
+  },
+  {
+    "name": "Turkmenistan",
+    "country_code": "TM",
+    "phone_code": "+993",
+    "currency_code": "TMT",
+    "timezone": "Asia/Ashgabat",
+    "latitude": 40,
+    "longitude": 60,
+    "flag": "/assets/images/flags/tm.png"
+  },
+  {
+    "name": "Turks and Caicos Islands",
+    "country_code": "TC",
+    "phone_code": "+1-649",
+    "currency_code": "USD",
+    "timezone": "America/Grand_Turk",
+    "latitude": 21.694,
+    "longitude": -71.7979,
+    "flag": "/assets/images/flags/tc.png"
+  },
+  {
+    "name": "Tuvalu",
+    "country_code": "TV",
+    "phone_code": "+688",
+    "currency_code": "AUD",
+    "timezone": "Pacific/Funafuti",
+    "latitude": -8,
+    "longitude": 178,
+    "flag": "/assets/images/flags/tv.png"
+  },
+  {
+    "name": "Türkiye",
+    "country_code": "TR",
+    "phone_code": "+90",
+    "currency_code": "TRY",
+    "timezone": "Europe/Istanbul",
+    "latitude": 39,
+    "longitude": 35,
+    "flag": "/assets/images/flags/tr.png"
+  },
+  {
+    "name": "Uganda",
+    "country_code": "UG",
+    "phone_code": "+256",
+    "currency_code": "UGX",
+    "timezone": "Africa/Kampala",
+    "latitude": 1,
+    "longitude": 32,
+    "flag": "/assets/images/flags/ug.png"
+  },
+  {
+    "name": "Ukraine",
+    "country_code": "UA",
+    "phone_code": "+380",
+    "currency_code": "UAH",
+    "timezone": "Europe/Simferopol",
+    "latitude": 49,
+    "longitude": 32,
+    "flag": "/assets/images/flags/ua.png"
+  },
+  {
+    "name": "United Arab Emirates",
+    "country_code": "AE",
+    "phone_code": "+971",
+    "currency_code": "AED",
+    "timezone": "Asia/Dubai",
+    "latitude": 24,
+    "longitude": 54,
+    "flag": "/assets/images/flags/ae.png"
+  },
+  {
+    "name": "United Kingdom",
+    "country_code": "GB",
+    "phone_code": "+44",
+    "currency_code": "GBP",
+    "timezone": "Europe/London",
+    "latitude": 54,
+    "longitude": -2,
+    "flag": "/assets/images/flags/gb.png"
+  },
+  {
+    "name": "United States",
+    "country_code": "US",
+    "phone_code": "+1",
+    "currency_code": "USD",
+    "timezone": "America/New_York",
+    "latitude": 38,
+    "longitude": -97,
+    "flag": "/assets/images/flags/us.png"
+  },
+  {
+    "name": "United States Minor Outlying Islands",
+    "country_code": "UM",
+    "phone_code": "+1",
+    "currency_code": "USD",
+    "timezone": "Pacific/Midway",
+    "latitude": 19.2823,
+    "longitude": 166.647,
+    "flag": "/assets/images/flags/um.png"
+  },
+  {
+    "name": "Uruguay",
+    "country_code": "UY",
+    "phone_code": "+598",
+    "currency_code": "UYU",
+    "timezone": "America/Montevideo",
+    "latitude": -33,
+    "longitude": -56,
+    "flag": "/assets/images/flags/uy.png"
+  },
+  {
+    "name": "Uzbekistan",
+    "country_code": "UZ",
+    "phone_code": "+998",
+    "currency_code": "UZS",
+    "timezone": "Asia/Samarkand",
+    "latitude": 41,
+    "longitude": 64,
+    "flag": "/assets/images/flags/uz.png"
+  },
+  {
+    "name": "Vanuatu",
+    "country_code": "VU",
+    "phone_code": "+678",
+    "currency_code": "VUV",
+    "timezone": "Pacific/Efate",
+    "latitude": -16,
+    "longitude": 167,
+    "flag": "/assets/images/flags/vu.png"
+  },
+  {
+    "name": "Venezuela, Bolivarian Republic of",
+    "country_code": "VE",
+    "phone_code": "+58",
+    "currency_code": "VES",
+    "timezone": "America/Caracas",
+    "latitude": 8,
+    "longitude": -66,
+    "flag": "/assets/images/flags/ve.png"
+  },
+  {
+    "name": "Viet Nam",
+    "country_code": "VN",
+    "phone_code": "+84",
+    "currency_code": "VND",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "latitude": 16.16666666,
+    "longitude": 107.83333333,
+    "flag": "/assets/images/flags/vn.png"
+  },
+  {
+    "name": "Virgin Islands, British",
+    "country_code": "VG",
+    "phone_code": "+1-284",
+    "currency_code": "USD",
+    "timezone": "America/Tortola",
+    "latitude": 18.4207,
+    "longitude": -64.64,
+    "flag": "/assets/images/flags/vg.png"
+  },
+  {
+    "name": "Virgin Islands, U.S.",
+    "country_code": "VI",
+    "phone_code": "+1-340",
+    "currency_code": "USD",
+    "timezone": "America/St_Thomas",
+    "latitude": 18.3358,
+    "longitude": -64.8963,
+    "flag": "/assets/images/flags/vi.png"
+  },
+  {
+    "name": "Wallis and Futuna",
+    "country_code": "WF",
+    "phone_code": "+681",
+    "currency_code": "XPF",
+    "timezone": "Pacific/Wallis",
+    "latitude": -13.3,
+    "longitude": -176.2,
+    "flag": "/assets/images/flags/wf.png"
+  },
+  {
+    "name": "Western Sahara",
+    "country_code": "EH",
+    "phone_code": "+212",
+    "currency_code": "MAD",
+    "timezone": "Africa/El_Aaiun",
+    "latitude": 24.5,
+    "longitude": -13,
+    "flag": "/assets/images/flags/eh.png"
+  },
+  {
+    "name": "Yemen",
+    "country_code": "YE",
+    "phone_code": "+967",
+    "currency_code": "YER",
+    "timezone": "Asia/Aden",
+    "latitude": 15,
+    "longitude": 48,
+    "flag": "/assets/images/flags/ye.png"
+  },
+  {
+    "name": "Zambia",
+    "country_code": "ZM",
+    "phone_code": "+260",
+    "currency_code": "ZMW",
+    "timezone": "Africa/Lusaka",
+    "latitude": -15,
+    "longitude": 30,
+    "flag": "/assets/images/flags/zm.png"
+  },
+  {
+    "name": "Zimbabwe",
+    "country_code": "ZW",
+    "phone_code": "+263",
+    "currency_code": "USD",
+    "timezone": "Africa/Harare",
+    "latitude": -20,
+    "longitude": 30,
+    "flag": "/assets/images/flags/zw.png"
+  },
+  {
+    "name": "Åland Islands",
+    "country_code": "AX",
+    "phone_code": "+358",
+    "currency_code": "EUR",
+    "timezone": "Europe/Mariehamn",
+    "latitude": 60.1785,
+    "longitude": 19.9156,
+    "flag": "/assets/images/flags/ax.png"
+  }
+]

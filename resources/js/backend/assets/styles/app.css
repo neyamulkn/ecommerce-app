@@ -1,0 +1,892 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Poppins:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@config "../../../../../tailwind.config.cjs";
+
+@custom-variant dark (&.dark *);
+
+/* Keep loading placeholders independent of keyframes supplied by runtime packages. */
+@keyframes backend-loading-pulse {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.animate-pulse {
+    animation: backend-loading-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer base {
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    select:not(:disabled),
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled) {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled,
+    input[type="checkbox"]:disabled,
+    input[type="radio"]:disabled,
+    [aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+
+    :where(select:not([multiple]):not([size]):not([class~="appearance-none"]):not([data-native-select="unstyled"])) {
+        @apply rounded-lg border border-border bg-background px-3 py-2 text-sm transition-colors;
+    }
+
+    :where(select:not([multiple]):not([size]):not([data-native-select="unstyled"])) {
+        @apply disabled:opacity-60;
+        @apply [&:not([aria-invalid="true"]):enabled:hover]:border-slate-300 dark:[&:not([aria-invalid="true"]):enabled:hover]:border-slate-600;
+        @apply focus-visible:border-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 aria-invalid:border-red-500;
+    }
+}
+
+/* Reserve arrow space even when a select has its own padding utilities. */
+:where(select:not([multiple]):not([size]):not([class~="appearance-none"]):not([data-native-select="unstyled"])) {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1rem;
+    padding-inline-end: 2.25rem;
+    padding-top: 5px;
+}
+
+[dir="rtl"] :where(select:not([multiple]):not([size]):not([class~="appearance-none"]):not([data-native-select="unstyled"])) {
+    background-position: left 0.75rem center;
+}
+
+@media (forced-colors: active) {
+    :where(select:not([multiple]):not([size]):not([class~="appearance-none"]):not([data-native-select="unstyled"])) {
+        -webkit-appearance: auto;
+        appearance: auto;
+        background-image: none;
+    }
+}
+
+.wrapper {
+    background: #fff;
+    border-radius: 8px;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    -ms-border-radius: 8px;
+    -o-border-radius: 8px;
+    padding: 8px;
+}
+
+/* Hide scrollbar but keep scroll */
+.scrollbar-hide {
+    overflow-y: auto;
+    -ms-overflow-style: none; /* IE & Edge */
+    scrollbar-width: none; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+
+.scrollbar-hover {
+    overflow-y: auto;
+    scrollbar-color: transparent transparent; /* Firefox */
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; /* iOS momentum */
+}
+
+/* Chrome, Edge, Safari */
+.scrollbar-hover::-webkit-scrollbar {
+    width: 5px; /* The width is always occupied */
+}
+
+.scrollbar-hover::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar-hover::-webkit-scrollbar-thumb {
+    /* Use a transparent border to create a "mini" look without changing width */
+    background-color: transparent;
+    border-radius: 20px;
+    border: 2px solid transparent; /* Acts as padding */
+    background-clip: content-box;
+}
+
+/* 2. Show on Hover */
+.scrollbar-hover:hover {
+    scrollbar-width: 5px;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent; /* Firefox */
+}
+
+.scrollbar-hover:hover::-webkit-scrollbar-thumb {
+    scrollbar-width: 5px;
+    background-color: rgba(0, 0, 0, 0.2); /* Appears without pushing content */
+}
+
+@theme inline {
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --radius-2xl: calc(var(--radius) + 8px);
+    --radius-3xl: calc(var(--radius) + 12px);
+    --radius-4xl: calc(var(--radius) + 16px);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-settings-bg: var(--settings-bg);
+    --color-settings-surface: var(--settings-surface);
+    --color-settings-surface-muted: var(--settings-surface-muted);
+    --color-settings-ink: var(--settings-ink);
+    --color-settings-subtle: var(--settings-subtle);
+    --color-settings-brand: var(--settings-brand);
+    --color-settings-brand-soft: var(--settings-brand-soft);
+    --color-settings-brand-deep: var(--settings-brand-deep);
+    --color-settings-teal: var(--settings-teal);
+    --color-settings-focus: var(--settings-focus);
+    --color-settings-success: var(--settings-success);
+}
+
+:root {
+    --radius: 0.625rem;
+    /* Hind Siliguri only supplies what the Latin fonts lack (৳ and Bangla text), so those match the rest. */
+    --admin-font-sans: Inter, "Hind Siliguri", "Segoe UI", sans-serif;
+    --admin-font-heading: Poppins, "Hind Siliguri", Inter, "Segoe UI", sans-serif;
+
+    /* Page (warm neutral, so white cards stand out) */
+    --background: #f6f6f4;
+    --foreground: oklch(0.18 0.02 255);
+
+    /* Cards */
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.18 0.02 255);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.18 0.02 255);
+
+    /* PRIMARY (Blue #0e7cf0) */
+    --primary: oklch(0.62 0.21 255);
+    --primary-foreground: oklch(1 0 0);
+
+    /* SECONDARY */
+    --secondary: oklch(0.95 0.03 255);
+    --secondary-foreground: oklch(0.35 0.12 255);
+
+    /* MUTED */
+    --muted: #f0f0f0;
+    --muted-foreground: oklch(0.55 0.05 255);
+
+    /* ACCENT (Orange #f97316) */
+    --accent: oklch(0.95 0.05 40);
+    --accent-foreground: oklch(0.55 0.18 40);
+
+    /* DESTRUCTIVE */
+    --destructive: oklch(0.6 0.22 25);
+
+    /* BORDER / INPUT */
+    --border: #e8e8e8;
+    --input: oklch(0.9 0.02 255);
+    --ring: oklch(0.62 0.21 255);
+
+    /* CHARTS */
+    --chart-1: oklch(0.62 0.21 255);
+    --chart-2: oklch(0.55 0.14 180);
+    --chart-3: oklch(0.7 0.2 40);
+    --chart-4: oklch(0.7 0.2 280);
+    --chart-5: oklch(0.75 0.18 80);
+
+    /* SIDEBAR (dark floating panel; the current page takes the admin's primary colour) */
+    --sidebar: #101010;
+    --sidebar-foreground: #ffffff;
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: rgb(255 255 255 / 7%);
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgb(255 255 255 / 8%);
+    --sidebar-ring: var(--primary);
+
+    /* SETTINGS ROLES */
+    --settings-bg: oklch(0.97 0.006 95);
+    --settings-surface: oklch(0.992 0.002 95);
+    --settings-surface-muted: oklch(0.964 0.004 95);
+    --settings-ink: oklch(0.236 0.015 257);
+    --settings-subtle: oklch(0.553 0.02 257);
+    --settings-brand: oklch(0.615 0.122 235);
+    --settings-brand-soft: oklch(0.86 0.045 225);
+    --settings-brand-deep: oklch(0.488 0.112 244);
+    --settings-teal: oklch(0.686 0.109 197);
+    --settings-focus: oklch(0.748 0.078 231);
+    --settings-success: oklch(0.675 0.154 149);
+}
+
+.dark {
+    /* Page */
+    --background: oklch(0.15 0.02 255);
+    --foreground: oklch(0.92 0.02 255);
+
+    /* Cards */
+    --card: oklch(0.22 0.02 255);
+    --card-foreground: oklch(0.92 0.02 255);
+    --popover: oklch(0.22 0.02 255);
+    --popover-foreground: oklch(0.92 0.02 255);
+
+    /* PRIMARY (Brighter blue) */
+    --primary: oklch(0.7 0.2 255);
+    --primary-foreground: oklch(1 0 0);
+
+    /* SECONDARY */
+    --secondary: oklch(0.25 0.02 255);
+    --secondary-foreground: oklch(0.8 0.08 255);
+
+    /* MUTED */
+    --muted: oklch(0.22 0.02 255);
+    --muted-foreground: oklch(0.65 0.05 255);
+
+    /* ACCENT */
+    --accent: oklch(0.25 0.04 40);
+    --accent-foreground: oklch(0.75 0.18 40);
+
+    /* DESTRUCTIVE */
+    --destructive: oklch(0.7 0.2 25);
+
+    /* BORDER / INPUT */
+    --border: oklch(1 0 0 / 8%);
+    --input: oklch(1 0 0 / 10%);
+    --ring: oklch(0.7 0.2 255);
+
+    /* CHARTS */
+    --chart-1: oklch(0.7 0.2 255);
+    --chart-2: oklch(0.7 0.15 180);
+    --chart-3: oklch(0.75 0.2 40);
+    --chart-4: oklch(0.75 0.2 280);
+    --chart-5: oklch(0.8 0.18 80);
+
+    /* SIDEBAR (same dark panel as light mode, a step lighter than the dark page) */
+    --sidebar: oklch(0.2 0.02 255);
+    --sidebar-foreground: #ffffff;
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: rgb(255 255 255 / 7%);
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgb(255 255 255 / 8%);
+    --sidebar-ring: var(--primary);
+
+    /* SETTINGS ROLES */
+    --settings-bg: oklch(0.205 0.01 255);
+    --settings-surface: oklch(0.24 0.012 255);
+    --settings-surface-muted: oklch(0.292 0.012 255);
+    --settings-ink: oklch(0.94 0.01 255);
+    --settings-subtle: oklch(0.76 0.01 255);
+    --settings-brand: oklch(0.705 0.108 231);
+    --settings-brand-soft: oklch(0.43 0.045 232);
+    --settings-brand-deep: oklch(0.565 0.108 240);
+    --settings-teal: oklch(0.73 0.098 196);
+    --settings-focus: oklch(0.748 0.078 231);
+    --settings-success: oklch(0.766 0.158 146);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground font-body;
+        font-family: var(--admin-font-sans);
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--admin-font-heading);
+    }
+}
+
+@layer utilities {
+    .font-admin-heading {
+        font-family: var(--admin-font-heading);
+    }
+}
+
+@layer utilities {
+    .thumb-custom::-webkit-slider-thumb {
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        background: #fff;
+        border: 2px solid #2166f0;
+        border-radius: 9999px;
+        cursor: pointer;
+        /* z-index: 999; */
+    }
+
+    .thumb-custom::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        background: #fff;
+        border: 2px solid #2166f0;
+        border-radius: 9999px;
+        cursor: pointer;
+        /* z-index: 999; */
+    }
+}
+
+@utility row-info {
+    @apply leading-5 truncate font-normal text-sm;
+    color: #535862;
+
+    &.dark {
+        color: #989898;
+    }
+}
+
+.drg:first-child {
+    @apply rounded-md;
+}
+/* .dark-text {
+    @apply dark:text-cDarkText;
+} */
+
+.common-table-row-info {
+    @apply common-table-row-info-without-color row-info;
+}
+.common-table-row-info-lg {
+    @apply row-info px-2 md:px-4 py-6;
+}
+@utility common-table-row-padding {
+    @apply px-2 md:px-4 py-3;
+}
+
+@utility common-table-row-info-without-color {
+    @apply row-info common-table-row-padding;
+}
+
+.common-table-row-info-without-color:not(:first-child) {
+    @apply lg:min-w-25 truncate;
+}
+
+.common-table-row {
+    @apply common-table-row-without-hover hover:bg-cHintBlue dark:hover:bg-transparent;
+}
+@utility common-table-row-without-hover {
+    @apply cursor-pointer border-cGray200 dark:border-cDarkCharcoal;
+}
+/* .common-table-row:last-child {
+    @apply border-none
+} */
+
+@utility common-border-color {
+    @apply border-border dark:border-cDarkCharcoal;
+}
+
+@utility common-divider-color {
+    @apply divide-cGray200 dark:divide-cDarkCharcoal;
+}
+.common-hover-color {
+    @apply hover:bg-cHintBlue dark:hover:bg-[#373737];
+}
+
+.table-header {
+    @apply px-4 py-3 leading-4 font-fw550 text-fs12 text-cBlack300 whitespace-nowrap;
+}
+
+/* One card look everywhere: 16px corners, hairline border, barely-there shadow. */
+.card {
+    @apply dark:bg-cDarkView bg-white rounded-br16 border common-border-color shadow-[0_1px_2px_rgb(16_16_16/0.04)];
+}
+
+.common-border {
+    @apply dark:border-cDarkCharcoal border border-cBorderGrayLight;
+}
+
+.require-filed-border {
+    @apply border border-red-400 rounded-br8;
+}
+
+.common-input-height {
+    @apply max-h-10 min-h-9 py-2.5 md:h-10;
+}
+
+/* input */
+.input-label {
+    @apply mb-1.5 text-sm font-fw450 whitespace-nowrap;
+}
+
+.input-label-color {
+    @apply dark:text-cDarkText text-cGray600;
+}
+
+.common-button {
+    @apply text-sm font-fw600 capitalize;
+}
+
+/* Typography */
+
+/* title */
+.page-title {
+    @apply leading-8 capitalize font-fw600 md:text-fs22 text-base whitespace-nowrap;
+}
+
+.section-title {
+    @apply leading-5.25 font-fw650 text-fs16 text-cBlack400 whitespace-nowrap;
+}
+
+.sub-title {
+    @apply leading-6 font-fw600 text-fs16 whitespace-nowrap;
+}
+
+/* body */
+
+.body-text2-medium {
+    @apply leading-5 font-fw500 text-sm whitespace-nowrap;
+}
+
+/* display */
+.display-text-1 {
+    @apply leading-11 font-fw700 text-fs32 whitespace-nowrap;
+}
+
+/* custom text */
+
+.custom-text-1 {
+    @apply leading-5 font-fw450 text-fs15 whitespace-nowrap;
+}
+
+.text-xl-semibold {
+    @apply text-fs20 font-fw600 leading-7;
+}
+.text-xs-medium {
+    @apply text-fs12 font-fw500 leading-5;
+}
+
+.text-xs-regular {
+    @apply text-fs12 font-fw400 leading-5;
+}
+
+.text-xs-semibold {
+    @apply text-fs12 font-fw600 leading-5;
+}
+
+.text-lg-medium {
+    @apply text-fs18 font-fw500 leading-7;
+}
+
+.text-lg-bold {
+    @apply text-fs18 font-fw700 leading-7;
+}
+
+.text-sm-regular {
+    @apply text-sm font-fw400;
+}
+
+.text-sm-semibold {
+    @apply text-sm font-fw600;
+}
+
+.text-sm-medium {
+    @apply text-sm font-fw500;
+}
+
+.text-md-medium {
+    @apply text-base font-fw500;
+}
+
+.text-md-semibold {
+    @apply text-base font-fw600;
+}
+
+.text-md-regular {
+    @apply text-base font-fw400;
+}
+
+.text-lg-semibold {
+    @apply text-fs18 font-fw600 leading-7;
+}
+
+.onBoardingPaddingX {
+    @apply px-5;
+}
+
+input{
+    line-height: inherit;
+}
+
+/* .custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  /* background-color: #bababa;
+  border-radius: 10px;
+  border: 2px solid #f1f1f1;
+}*/
+
+/* .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #bababa;
+}  */
+
+/* .common-padding {
+  @apply px-4 py-8 md:py-10 md:px-[120px];
+} */
+
+.common-padding {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.common-padding-sticky {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+}
+
+.sticky-header {
+    @apply flex items-center justify-between sticky py-4 top-0 z-40 bg-cPrimary10 dark:bg-[#111] gap-x-3;
+}
+@media (min-width: 768px) {
+    .common-padding-sticky,
+    .common-padding {
+        padding-left: 2.5rem; /* px-[40px] */
+        padding-right: 2.5rem; /* px-[40px] */
+    }
+}
+
+@media (min-width: 1000px) and (max-width: 1399px) {
+    .common-padding-sticky,
+    .common-padding {
+        padding-left: 2.5rem; /* px-[40px] */
+        padding-right: 2.5rem; /* px-[40px] */
+    }
+}
+
+@media (min-width: 1400px) and (max-width: 1599px) {
+    .common-padding-sticky,
+    .common-padding {
+        padding-left: 50px; /* px-[64px] */
+        padding-right: 50px; /* px-[64px] */
+    }
+}
+
+@media (min-width: 1600px) and (max-width: 1920px) {
+    .common-padding-sticky,
+    .common-padding {
+        padding-left: 130px; /* px-[64px] */
+        padding-right: 130px; /* px-[64px] */
+    }
+}
+
+@media (min-width: 1921px) {
+    .common-padding-sticky,
+    .common-padding {
+        padding-left: 8.5rem; /* px-[136px] */
+        padding-right: 8.5rem; /* px-[136px] */
+    }
+}
+
+.common-input-text {
+    @apply common-input-text-without-color text-cGray900 dark:text-cDarkText;
+    color: #181d27;
+}
+
+.additional-input-laval::placeholder {
+    @apply common-input-text-without-color text-cGray900 dark:text-cDarkText;
+    color: #4b5563; /* Value color */
+}
+
+@utility common-input-text-without-color {
+    @apply leading-6 font-fw400 text-fs15;
+}
+.common-input-text::placeholder {
+    color: #a4a7ae; /* Placeholder color */
+}
+
+.common-input-border {
+    @apply dark:border-cDarkCharcoal rounded-br8 border border-cGray200 focus:border-cPrimary600 focus:outline-none;
+}
+
+/* Ensure responsive variants are handled correctly */
+@media (min-width: 768px) {
+    .md\:body-text5-regular {
+        @apply leading-5 font-fw400 text-fs16 text-cBlack400 whitespace-nowrap;
+    }
+}
+
+.dropDownBg {
+    @apply dark:bg-[#282828] bg-white;
+}
+
+.custom-checkbox {
+    position: relative;
+}
+
+.custom-checkbox::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30%;
+    height: 30%;
+    background-color: white;
+    transform: translate(-50%, -50%);
+    border-radius: 2px;
+    display: none;
+}
+
+.custom-checkbox:checked::before {
+    display: block;
+}
+
+
+/* Change the background color of the selected date */
+.air-datepicker-cell.-selected- {
+    background-color: #4a90e2 !important; /* Change to your desired color */
+    color: #fff !important; /* Change text color if needed */
+}
+
+/* Change the background color of the hovered date */
+.air-datepicker-cell:hover {
+    background-color: #d3e2f1 !important; /* Change to your desired color */
+    color: #000 !important; /* Change text color if needed */
+}
+
+/* css add by mahmud  */
+.middle-view-container {
+    @apply max-w-272.5 w-full mx-auto py-8 xl:px-0 lg:px-8 md:px-6 sm:px-4 px-2;
+}
+.middle-view-container-sticky {
+    @apply max-w-272.5 w-full mx-auto pb-8 pt-4 xl:px-0 lg:px-8 md:px-6 sm:px-4 px-2;
+}
+/* hide scroll bar for app category filters tab  */
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Add this to your component's style using a scoped class */
+/* Add this as inline style or in your CSS file */
+.custom-scroller {
+    scrollbar-width: 8px;
+    scrollbar-color: #e9eaeb #ffff;
+}
+
+.custom-scroller::-webkit-scrollbar {
+    width: 8px; /* Your specified width */
+}
+
+.custom-scroller::-webkit-scrollbar-track {
+    background: #e9eaeb; /* Your specified background color */
+    border-radius: 8px;
+}
+
+.custom-scroller::-webkit-scrollbar-thumb {
+    background-color: #e9eaeb; /* Primary color for thumb */
+    border-radius: 8px;
+}
+
+/* Dark mode scrollbar */
+.dark .custom-scroller {
+    scrollbar-color: #2d3748 transparent;
+}
+
+.dark .custom-scroller::-webkit-scrollbar-track {
+    background: #2d3748;
+}
+
+/* Hide scrollbar but still allow scrolling */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none; /* IE & Edge */
+    scrollbar-width: none; /* Firefox */
+}
+
+/* dashboard page animation  */
+@keyframes floatAround1 {
+    0% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(30px, -20px);
+    }
+    50% {
+        transform: translate(60px, 30px);
+    }
+    75% {
+        transform: translate(-30px, 40px);
+    }
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes floatAround2 {
+    0% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(-20px, 30px);
+    }
+    50% {
+        transform: translate(-40px, -20px);
+    }
+    75% {
+        transform: translate(20px, -30px);
+    }
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+.quill {
+    .ql-toolbar {
+        border-bottom: 1px solid #e9eaeb !important;
+    }
+}
+
+.text-editor-shell .ql-toolbar.ql-snow {
+    border-color: #dbe3ef !important;
+    border-radius: 10px 10px 0 0 !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    padding: 10px 12px;
+}
+
+.text-editor-shell .ql-toolbar.ql-snow .ql-formats {
+    margin-right: 8px;
+}
+
+.text-editor-shell .ql-toolbar.ql-snow button {
+    border-radius: 7px;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.text-editor-shell .ql-toolbar.ql-snow button:hover,
+.text-editor-shell .ql-toolbar.ql-snow button:focus,
+.text-editor-shell .ql-toolbar.ql-snow button.ql-active,
+.text-editor-shell .ql-toolbar.ql-snow .ql-picker-label:hover,
+.text-editor-shell .ql-toolbar.ql-snow .ql-picker-label.ql-active {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.text-editor-shell .ql-toolbar.ql-snow .ql-picker {
+    color: #475569;
+}
+
+.text-editor-shell .ql-container.ql-snow {
+    border-color: #dbe3ef !important;
+    border-radius: 0 0 10px 10px !important;
+    background: #ffffff;
+    font-family: inherit;
+}
+
+.text-editor-shell .ql-editor {
+    color: #111827;
+    min-height: 220px;
+    padding: 18px 20px;
+    line-height: 1.65;
+}
+
+.text-editor-shell .ql-editor.ql-blank::before {
+    color: #94a3b8;
+    font-style: normal;
+    left: 20px;
+    right: 20px;
+}
+
+.text-editor-shell:focus-within .ql-toolbar.ql-snow,
+.text-editor-shell:focus-within .ql-container.ql-snow {
+    border-color: #7dd3fc !important;
+}
+
+.text-editor-shell:focus-within .ql-container.ql-snow {
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.12);
+}
+
+.dark .text-editor-shell .ql-toolbar.ql-snow,
+.dark .text-editor-shell .ql-container.ql-snow {
+    border-color: #2f3339 !important;
+}
+
+.dark .text-editor-shell .ql-toolbar.ql-snow {
+    background: #111827;
+}
+
+.dark .text-editor-shell .ql-container.ql-snow {
+    background: #0f172a;
+}
+
+.dark .text-editor-shell .ql-editor {
+    color: #f9fafb;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.shimmer {
+    background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+.dark .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}

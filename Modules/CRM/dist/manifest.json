@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "format": "es",
+  "kind": "module",
+  "key": "crm",
+  "version": "1.0.0",
+  "surfaces": [
+    "backend"
+  ],
+  "assets": {
+    "js": "1.0.0/module.Ddp82j88.js",
+    "css": null
+  }
+}

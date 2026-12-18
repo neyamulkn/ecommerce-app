@@ -1,0 +1,442 @@
+shared.online_now: “এখনই অনলাইনে” / “এখন অনলাইনে”
+shared.order_reserve: “অর্ডার / রিজার্ভ” / “অর্ডার / রিজার্ভ করুন”
+shared.find_medicine: “ওষুধ খুঁজুন” / “ওষুধ খুঁজুন…”
+shared.patients: “রোগী” / “আজ রোগী”
+shared.home: “হোম” / “বাসায়”
+shared.bookings: “আজ বুকিং” / “বুকিং”
+shared.pharmacy_name: “ফার্মেসির নাম” / “ফার্মেসির নাম *”
+shared.expiry: “মেয়াদ শেষ” / “মেয়াদ”
+shared.medicines: “ওষুধ (ক্যাটালগ)” / “ওষুধ”
+shared.open: “খোলা” / “খুলুন”
+pharmacy.in: “এসেছেন” / “ভেতরে আছেন”
+pharmacy.clock_out: “ছুটি নিচ্ছি” / “চলে গেছেন”
+pharmacy.late: “দেরিতে” / “দেরি”
+pharmacy.leave: “ছুটি দিন” / “ছুটি”
+pharmacy.late: “দেরিতে” / “দেরি”
+pharmacy.leave: “ছুটি দিন” / “ছুটি”
+pharmacy.pay_everyone: “সবাইকে বেতন দেবেন?” / “সবাইকে বেতন দিন”
+pharmacy.basic: “মূল” / “মূল বেতন”
+pharmacy.allowance: “ভাতা” / “ভাতা ৳ (খাবার/যাতায়াত)”
+pharmacy.basic: “মূল” / “মূল বেতন”
+pharmacy.late: “দেরিতে” / “দেরি কর্তন”
+pharmacy.advance: “অগ্রিম” / “অগ্রিম কাটা”
+pharmacy.details: “বিস্তারিত দেখুন” / “বিস্তারিত”
+pharmacy.open: “দেখুন” / “দেখুন →”
+pharmacy.open: “দেখুন” / “দেখুন →”
+pharmacy.show_less: “কম দেখান” / “কম দেখুন”
+pharmacy.save: “সেভ করুন” / “সেভ”
+pharmacy.days: “দিন” / “কত দিন”
+pharmacy.amount: “টাকা ৳” / “কত টাকা”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.loss: “লোকসান” / “লোকসান ”
+pharmacy.profit: “লাভ” / “লাভ ”
+pharmacy.stock: “স্টক” / “স্টকে”
+pharmacy.save: “সেভ করুন” / “রাখুন”
+pharmacy.over_limit: “সীমা পার হয়েছে” / “সীমা পার”
+pharmacy.all: “সব” / “সব ধরন”
+pharmacy.advance: “অগ্রিম” / “অগ্রিম আছে”
+pharmacy.amount: “টাকা ৳” / “জমার পরিমাণ”
+pharmacy.used: “ব্যবহৃত” / “ব্যবহার হয়েছে”
+pharmacy.delete_group: “গ্রুপ মুছবেন?” / “গ্রুপ মুছুন”
+pharmacy.good_evening: “শুভ বিকেল” / “শুভ সন্ধ্যা”
+pharmacy.nothing_waiting: “কোনো অর্ডার কার্ড অপেক্ষায় নেই” / “বুঝে নেওয়ার কিছু নেই”
+pharmacy.to_do: “বাকি” / “করতে হবে”
+pharmacy.done: “আজ শেষ” / “শেষ”
+pharmacy.collected: “টাকা পেয়েছি” / “জমা”
+pharmacy.collected: “টাকা পেয়েছি” / “জমা”
+pharmacy.out: “গেছেন” / “শেষ”
+pharmacy.off: “ছাড়” / “বন্ধ”
+pharmacy.invoices: “ইনভয়েস” / “বিল”
+pharmacy.open: “দেখুন” / “খোলা”
+pharmacy.out: “গেছেন” / “শেষ”
+pharmacy.expiry_90d: “মেয়াদ ≤৯০দিন” / “মেয়াদ ≤৯০ দিন”
+pharmacy.save: “সেভ করুন” / “সেভ”
+pharmacy.opening_cash: “শুরুর ক্যাশ” / “শুরুর ক্যাশ (ড্রয়ারে এখন যত টাকা)”
+pharmacy.counted_cash: “গুনে পাওয়া টাকা” / “গুনে পাওয়া ক্যাশ”
+pharmacy.sold_on_due: “বাকিতে বিক্রি” / “বাকিতে বিক্রি (টাকা আসেনি)”
+pharmacy.cash_in_out: “ক্যাশ ঢুকেছে / বের” / “ক্যাশ ঢোকানো / তোলা”
+pharmacy.in: “এসেছেন” / “ঢোকানো”
+pharmacy.out: “গেছেন” / “তোলা”
+pharmacy.save: “সেভ করুন” / “সেভ”
+pharmacy.cash_in: “ড্রয়ারে টাকা ঢোকানো” / “ঢোকানো”
+pharmacy.cash_out: “ড্রয়ার থেকে টাকা তোলা” / “তোলা”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.save: “সেভ করুন” / “সেভ”
+pharmacy.add_expense: “খরচ যোগ” / “খরচ যোগ করুন”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.cash_sales: “ক্যাশে বিক্রি” / “+ ক্যাশে বিক্রি”
+pharmacy.due_collected_cash: “বাকি আদায় (ক্যাশে)” / “+ বাকি আদায় (ক্যাশে)”
+pharmacy.cash_in: “ড্রয়ারে টাকা ঢোকানো” / “+ ঢোকানো টাকা”
+pharmacy.cash_expenses: “ক্যাশ থেকে খরচ” / “− ক্যাশ থেকে খরচ”
+pharmacy.invoices: “ইনভয়েস” / “টি বিল”
+pharmacy.by: “দিয়েছেন” / “বন্ধ”
+pharmacy.matched: “হিসাব মিলেছে ✓” / “মিলেছে”
+pharmacy.counted: “গুনে / স্টেটমেন্টে” / “গুনে পাওয়া”
+pharmacy.matched: “হিসাব মিলেছে ✓” / “মিলেছে”
+pharmacy.open: “দেখুন” / “খোলা ছিল”
+pharmacy.cash_sales: “ক্যাশে বিক্রি” / “নগদ বিক্রি”
+pharmacy.cash_in_out: “ক্যাশ ঢুকেছে / বের” / “ঢোকানো / তোলা”
+pharmacy.expected: “হিসাবে” / “থাকার কথা”
+pharmacy.counted: “গুনে / স্টেটমেন্টে” / “গুনে পাওয়া”
+pharmacy.show_less: “কম দেখান” / “কম দেখুন”
+pharmacy.what_happened: “কী হলো?” / “কী হয়েছিল”
+pharmacy.exp: “খরচ” / “মেয়াদ”
+pharmacy.off: “ছাড়” / “বন্ধ আছে”
+pharmacy.off: “ছাড়” / “বন্ধ”
+pharmacy.card_machine: “কার্ড মেশিন” / “কার্ড মেশিন আছে”
+pharmacy.details: “বিস্তারিত দেখুন” / “ডিটেইলস”
+pharmacy.books_do_not_balance: “হিসাবে গরমিল — হিসাবরক্ষকের খাতা দেখুন” / “হিসাবে গরমিল”
+pharmacy.how_it_came_about: “কীভাবে হলো” / “এই ভ্যালু কীভাবে হলো”
+pharmacy.details: “বিস্তারিত দেখুন” / “বিস্তারিত”
+pharmacy.show_less: “কম দেখান” / “কম দেখুন”
+pharmacy.bought: “কেনা” / “মাল কেনা”
+pharmacy.save: “সেভ করুন” / “মিলিয়ে সেভ করুন”
+pharmacy.in: “এসেছেন” / “এলো”
+pharmacy.out: “গেছেন” / “গেলো”
+pharmacy.nothing_in_this_period: “এই সময়ে কোনো কেনা-বেচা নেই” / “এই সময়ে কোনো লেনদেন নেই”
+pharmacy.accountant_books: “হিসাবরক্ষকের খাতা (ট্রায়াল ব্যালেন্স, খাতা)” / “হিসাবরক্ষকের খাতা”
+pharmacy.opening: “শুরুতে ছিল” / “শুরুতে”
+pharmacy.closing: “দিনশেষ” / “শেষে”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.money: “টাকা” / “টাকা কোথায় কত”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.supplier: “সাপ্লায়ার” / “সাপ্লায়ার / কোম্পানি”
+pharmacy.lender: “লোনদাতা” / “কার কাছ থেকে”
+pharmacy.we_owe_suppliers: “সাপ্লায়ারের পাওনা (আমরা দেব)” / “সাপ্লায়ারকে দেবো”
+pharmacy.shop_equipment: “দোকানের জিনিস” / “দোকানের জিনিস কেনা”
+pharmacy.day_close: “দিনশেষের হিসাব” / “দিনশেষ”
+pharmacy.add_expense: “খরচ যোগ” / “খরচ যোগ করুন”
+pharmacy.reject: “না” / “বাতিল”
+pharmacy.show_less: “কম দেখান” / “কম দেখুন”
+pharmacy.confirm: “কনফার্ম” / “কনফার্ম করে”
+pharmacy.save: “সেভ করুন” / “বদলান”
+pharmacy.save: “সেভ করুন” / “বদলান”
+pharmacy.why: “কেন?” / “কেন বদলাচ্ছেন?”
+pharmacy.save: “সেভ করুন” / “লিখুন”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.days: “দিন” / “দিন ধরে”
+pharmacy.due_today: “আজকের বাকি” / “আজ দিতে হবে”
+pharmacy.pay: “দিন” / “টাকা দিন”
+pharmacy.details: “বিস্তারিত দেখুন” / “বিস্তারিত”
+pharmacy.due_collected: “বাকি আদায়” / “বাকি থেকে জমা”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.pay: “দিন” / “টাকা দিন”
+pharmacy.due: “বাকি” / “দেনা”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.paid_from: “পেমেন্ট অ্যাকাউন্ট” / “কোথা থেকে দিলেন?”
+pharmacy.to: “কাকে” / “কোথায়”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.from: “কোথা থেকে” / “কোন অ্যাকাউন্ট থেকে”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.paid_from: “পেমেন্ট অ্যাকাউন্ট” / “কোথা থেকে দেবেন”
+pharmacy.save: “সেভ করুন” / “রাখুন”
+pharmacy.save: “সেভ করুন” / “রাখুন”
+pharmacy.period: “সময়” / “সময়কাল”
+pharmacy.delete: “হ্যাঁ, মুছুন” / “মুছুন”
+pharmacy.delete: “হ্যাঁ, মুছুন” / “মুছুন”
+pharmacy.rows: “টি” / “সারি”
+pharmacy.cost: “কেনা দাম” / “কেনা”
+pharmacy.mrp: “বিক্রির দাম” / “বিক্রি”
+pharmacy.expiry: “মেয়াদ শেষ” / “মেয়াদ”
+pharmacy.back: “ফিরে যান” / “আগের ধাপ”
+pharmacy.confirm: “কনফার্ম” / “নিশ্চিত করুন”
+pharmacy.back: “ফিরে যান” / “আগের ধাপ”
+pharmacy.call: “ফোন” / “কল”
+pharmacy.remove: “মুছুন” / “ছবি মুছুন”
+pharmacy.remove: “মুছুন” / “সরান”
+pharmacy.restore: “আবার লিস্টে আনুন” / “ফিরিয়ে আনুন”
+pharmacy.remove: “মুছুন” / “সরান”
+pharmacy.done: “আজ শেষ” / “বাছাই বন্ধ”
+pharmacy.done: “আজ শেষ” / “বাছাই বন্ধ”
+pharmacy.category: “খাত” / “ধরন”
+pharmacy.out_of_stock: “শেষ” / “স্টক নেই”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.mrp: “বিক্রির দাম” / “দাম”
+pharmacy.out_of_stock: “শেষ” / “স্টক নেই”
+pharmacy.pending: “কাজ বাকি” / “যাচাই বাকি”
+pharmacy.pending: “কাজ বাকি” / “যাচাই বাকি”
+pharmacy.out_of_stock: “শেষ” / “স্টক নেই”
+pharmacy.nothing_found: “কিছু পাওয়া যায়নি — বানান দেখুন বা "সব বাদ" চাপুন।” / “কিছু পাওয়া যায়নি”
+pharmacy.clear: “চ্যাট মুছুন” / “বাদ দিন”
+pharmacy.category: “খাত” / “ধরন”
+pharmacy.restore: “আবার লিস্টে আনুন” / “ফিরিয়ে আনুন”
+pharmacy.category: “খাত” / “ধরন”
+pharmacy.nothing_in_this_period: “এই সময়ে কোনো কেনা-বেচা নেই” / “এই সময়ে কিছু নেই”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.show: “দেখুন” / “কী দেখাবে”
+pharmacy.in: “এসেছেন” / “এসেছে”
+pharmacy.out: “গেছেন” / “গেছে”
+pharmacy.price: “দাম” / “দাম বদল”
+pharmacy.out: “গেছেন” / “স্টক নেই”
+pharmacy.sell: “বিক্রি” / “বিক্রি করুন”
+pharmacy.return: “ফেরত” / “ফেরত নিন”
+pharmacy.payable: “দেবো (সাপ্লায়ার)” / “বাকি”
+pharmacy.due_today: “আজকের বাকি” / “আজ খোঁজ নেওয়ার দিন”
+pharmacy.new: “আগের বার বিক্রি ছিল না” / “নতুন”
+pharmacy.new: “আগের বার বিক্রি ছিল না” / “নতুন”
+pharmacy.done: “আজ শেষ” / “শেষ”
+pharmacy.staff: “জন” / “কর্মী:”
+pharmacy.done: “আজ শেষ” / “হয়ে গেছে”
+pharmacy.set_staff: “কর্মী ঠিক করুন” / “① কর্মী ঠিক করুন ”
+pharmacy.transfer: “ট্রান্সফার করুন” / “ট্রান্সফার”
+pharmacy.add: “লিখুন” / “যোগ করুন”
+pharmacy.cancel: “বাতিল” / “থাক”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.reading: “পড়া হচ্ছে…” / “পড়া হচ্ছে”
+pharmacy.ok: “ঠিক” / “খুঁজুন”
+pharmacy.mobile: “মোবাইল” / “মোবাইল নম্বর”
+pharmacy.default_discount: “সবসময় ছাড় %” / “ডিফল্ট ছাড় %”
+pharmacy.no_phone: “ফোন নেই” / “ফোন ছাড়া”
+pharmacy.out: “গেছেন” / “স্টকে নেই”
+pharmacy.items: “আইটেম” / “টি ওষুধ”
+pharmacy.monthly_costs: “মাসের খরচ (ধরে)” / “মাসের খরচ”
+pharmacy.save: “সেভ করুন” / “সেভ”
+pharmacy.daily: “প্রতিদিন” / “দৈনিক বিক্রি”
+pharmacy.delete: “হ্যাঁ, মুছুন” / “মুছুন”
+pharmacy.tap_to_open: “চাপলে এই দিনের হিসাব” / “চাপলে এই মাসের হিসাব”
+pharmacy.out_of_stock: “শেষ” / “স্টকে নেই”
+pharmacy.exp: “খরচ” / “মেয়াদ”
+pharmacy.find_nearby: “আশেপাশে খুঁজুন” / “কাছে খুঁজুন”
+pharmacy.quantity: “কত পিস” / “পরিমাণ”
+pharmacy.exp: “খরচ” / “মেয়াদ”
+pharmacy.remove: “মুছুন” / “বাদ দিন”
+pharmacy.remove: “মুছুন” / “বাদ দিন”
+pharmacy.mrp: “বিক্রির দাম” / “গায়ের দাম”
+pharmacy.off: “ছাড়” / “% ছাড়”
+pharmacy.off: “ছাড়” / “৳ ছাড়”
+pharmacy.price: “দাম” / “দাম বদল”
+pharmacy.discount: “ছাড়” / “ছাড় %”
+pharmacy.price: “দাম” / “দাম বদল”
+pharmacy.delete: “হ্যাঁ, মুছুন” / “মুছুন”
+pharmacy.low: “কম স্টক” / “কম আছে”
+pharmacy.quantity: “কত পিস” / “পরিমাণ”
+pharmacy.rx: “প্রেসক্রিপশন” / “প্রেসক্রিপশনে”
+pharmacy.remove: “মুছুন” / “বাদ দিন”
+pharmacy.find_nearby: “আশেপাশে খুঁজুন” / “কাছে খুঁজুন →”
+pharmacy.fefo: “আগে মেয়াদ · ” / “ব্যাচ”
+pharmacy.exp: “খরচ” / “মেয়াদ”
+pharmacy.fefo: “আগে মেয়াদ · ” / “ব্যাচ”
+pharmacy.exp: “খরচ” / “মেয়াদ”
+pharmacy.mrp: “বিক্রির দাম” / “গায়ের দাম”
+pharmacy.exp: “খরচ” / “মেয়াদ”
+pharmacy.in_stock: “স্টকে আছে” / “আছে”
+pharmacy.out_of_stock: “শেষ” / “স্টকে নেই”
+pharmacy.low_stock: “কম স্টক” / “স্টক কম”
+pharmacy.low: “কম স্টক” / “কম”
+pharmacy.exact: “ঠিক” / “ঠিক টাকা”
+pharmacy.amount: “টাকা ৳” / “টাকা”
+pharmacy.remove: “মুছুন” / “সরান”
+pharmacy.paid: “দেওয়া হয়েছে” / “পেয়েছি”
+pharmacy.paid: “দেওয়া হয়েছে” / “পেয়েছি”
+pharmacy.later: “পরে” / “নেট এলে”
+pharmacy.undo: “ফেরত আনুন” / “ফেরান”
+pharmacy.out_of_stock: “শেষ” / “স্টকে নেই”
+pharmacy.days: “দিন” / “কত দিনের, লিখুন”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.price: “দাম” / “দাম বদল”
+pharmacy.quantity: “কত পিস” / “পরিমাণ”
+pharmacy.remove: “মুছুন” / “বাদ দিন”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.out_of_stock: “শেষ” / “স্টকে নেই”
+pharmacy.out_of_stock: “শেষ” / “স্টকে নেই”
+pharmacy.find: “খুঁজুন” / “কাছে”
+pharmacy.category: “খাত” / “ক্যাটাগরি”
+pharmacy.done: “আজ শেষ” / “ঠিক আছে”
+pharmacy.undo: “ফেরত আনুন” / “ফিরিয়ে নিন”
+pharmacy.remove: “মুছুন” / “সরান”
+pharmacy.credit: “ক্রেডিট” / “বদলের জমা”
+pharmacy.discount: “ছাড়” / “% ছাড়”
+pharmacy.pay: “দিন” / “টাকা নিন”
+pharmacy.register: “রেজিস্টার” / “ক্যাশ ড্রয়ার”
+pharmacy.clear: “চ্যাট মুছুন” / “মুছুন”
+pharmacy.sell_anyway: “তবু বিক্রি” / “তবু বিক্রি করুন”
+pharmacy.request: “চাওয়া রাখুন” / “শর্ট লিস্টে রাখুন”
+pharmacy.items: “আইটেম” / “টা ওষুধ”
+pharmacy.pay: “দিন” / “টাকা নিন”
+pharmacy.open_register: “ক্যাশ ড্রয়ার খুলুন” / “ড্রয়ার খুলুন”
+pharmacy.note_optional: “নোট (ঐচ্ছিক)” / “নোট (না দিলেও চলবে)”
+pharmacy.note_optional: “নোট (ঐচ্ছিক)” / “নোট (না দিলেও চলবে)”
+pharmacy.delete: “হ্যাঁ, মুছুন” / “মুছুন”
+pharmacy.gross_profit: “মোট লাভ” / “ওষুধ বিক্রির লাভ”
+pharmacy.where_profit_comes_from: “কোথা থেকে লাভ” / “কোথা থেকে লাভ?”
+pharmacy.by: “দিয়েছেন” / “ভাগ”
+pharmacy.category: “খাত” / “ক্যাটাগরি”
+pharmacy.payment: “টাকা নিন” / “পেমেন্ট”
+pharmacy.payment_charges: “bKash / Nagad / কার্ড চার্জ” / “পেমেন্ট চার্জ (%)”
+pharmacy.history: “ইতিহাস” / “আগের কেনা”
+pharmacy.payment_method: “পেমেন্টের মাধ্যম” / “কীভাবে দিলেন”
+pharmacy.requests: “চাওয়া ওষুধ” / “চাহিদা পাঠানো”
+pharmacy.open: “দেখুন” / “চালু”
+pharmacy.open: “দেখুন” / “চালু”
+pharmacy.quotations: “কোটেশন / খসড়া” / “কোটেশনের লিস্ট”
+pharmacy.when: “কবেকার” / “কবে”
+pharmacy.re_quote: “আবার তৈরি” / “আবার কোটেশন”
+pharmacy.out_of_stock: “শেষ” / “স্টকে নেই”
+pharmacy.remove: “মুছুন” / “বাদ দিন”
+pharmacy.discount: “ছাড়” / “ছাড় %”
+pharmacy.mrp: “বিক্রির দাম” / “গায়ের দাম”
+pharmacy.entries: “লেনদেন” / “এন্ট্রি”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.invoice: “বিল নং” / “বিল”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.prescriber: “ডাক্তারের নাম” / “ডাক্তার”
+pharmacy.entries: “লেনদেন” / “এন্ট্রি”
+pharmacy.invoice: “বিল নং” / “বিল”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.prescriber: “ডাক্তারের নাম” / “ডাক্তার”
+pharmacy.medicines: “ওষুধ” / “ওষুধের লিস্ট”
+pharmacy.opening: “শুরুতে ছিল” / “শুরুতে”
+pharmacy.received: “নিলাম” / “এসেছে”
+pharmacy.closing: “দিনশেষ” / “দিনশেষে”
+pharmacy.in_stock: “স্টকে আছে” / “এখন স্টক”
+pharmacy.received: “নিলাম” / “এসেছে”
+pharmacy.entries: “লেনদেন” / “এন্ট্রি”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.opening: “শুরুতে ছিল” / “শুরুতে”
+pharmacy.received: “নিলাম” / “এসেছে”
+pharmacy.closing: “দিনশেষ” / “দিনশেষে”
+pharmacy.nothing_in_this_period: “এই সময়ে কোনো কেনা-বেচা নেই” / “এই সময়ে কিছু নেই”
+pharmacy.prescriber: “ডাক্তারের নাম” / “ডাক্তার”
+pharmacy.controlled_drug_register: “নিয়ন্ত্রিত ওষুধের খাতা:” / “নিয়ন্ত্রিত ওষুধের খাতা”
+pharmacy.unit: “ইউনিট” / “একক”
+pharmacy.expiry_destruction: “মেয়াদ শেষ ও ধ্বংস” / “মেয়াদ শেষ ও ধ্বংসের খাতা”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.exp: “খরচ” / “মেয়াদ”
+pharmacy.details: “বিস্তারিত দেখুন” / “ডিটেইলস”
+pharmacy.exp: “খরচ” / “মেয়াদ”
+pharmacy.no_entries: “এই সময়ে এই অ্যাকাউন্টে কিছু নেই” / “কোনো এন্ট্রি নেই”
+pharmacy.entries: “লেনদেন” / “এন্ট্রি”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.exp: “খরচ” / “মেয়াদ”
+pharmacy.details: “বিস্তারিত দেখুন” / “ডিটেইলস”
+pharmacy.expiry: “মেয়াদ শেষ” / “মেয়াদ”
+pharmacy.excel: “এক্সেল” / “এক্সেল ডাউনলোড”
+pharmacy.medicines: “ওষুধ” / “রকম ওষুধ”
+pharmacy.expiry: “মেয়াদ শেষ” / “মেয়াদ”
+pharmacy.by: “দিয়েছেন” / “দেখুন”
+pharmacy.clear: “চ্যাট মুছুন” / “বাদ দিন”
+pharmacy.nothing_found: “কিছু পাওয়া যায়নি — বানান দেখুন বা "সব বাদ" চাপুন।” / “কিছু মেলেনি”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.expiry: “মেয়াদ শেষ” / “মেয়াদ”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.stock: “স্টক” / “স্টকে”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.stock: “স্টক” / “স্টকে”
+pharmacy.category: “খাত” / “ক্যাটাগরি”
+pharmacy.medicines: “ওষুধ” / “কত রকম ওষুধ”
+pharmacy.returns: “ফেরত / বদল” / “ফেরতের লিস্ট”
+pharmacy.done: “আজ শেষ” / “হয়েছে”
+pharmacy.change: “বদল” / “বদলান”
+pharmacy.return_without_a_receipt: “রসিদ ছাড়া ফেরত — বিল খুঁজে পাচ্ছেন না” / “রসিদ ছাড়া ফেরত”
+pharmacy.change: “বদল” / “বদলান”
+pharmacy.exp: “খরচ” / “মেয়াদ”
+pharmacy.note_optional: “নোট (ঐচ্ছিক)” / “নোট (না দিলেও চলবে) — যেমন: ফোন নম্বর”
+pharmacy.note_optional: “নোট (ঐচ্ছিক)” / “নোট (না দিলেও চলবে)”
+pharmacy.returns: “ফেরত / বদল” / “ফেরতের খাতা”
+pharmacy.refund: “ফেরত দিতে হবে” / “টাকা”
+pharmacy.all: “সব” / “সব ধরন”
+pharmacy.quarantined: “বিক্রি বন্ধ রাখা হলো” / “বিক্রি বন্ধ”
+pharmacy.when: “কবেকার” / “কবে”
+pharmacy.nothing_matches: “এই বাছাইয়ে কিছু নেই — ওপরে ফিল্টার বদলান।” / “এই বাছাইয়ে কিছু নেই — ওপরে ফিল্টার বদলান বা "সব বাদ" চাপুন।”
+pharmacy.reprint: “কপি” / “আবার প্রিন্ট”
+pharmacy.everyone: “সবাই” / “সবার বিল”
+pharmacy.invoices: “ইনভয়েস” / “বিল”
+pharmacy.sales: “বিক্রি” / “মোট বিক্রি”
+pharmacy.returns: “ফেরত / বদল” / “ফেরত”
+pharmacy.range: “সময়” / “কবে থেকে কবে”
+pharmacy.staff: “জন” / “কর্মী”
+pharmacy.invoice: “বিল নং” / “বিল”
+pharmacy.when: “কবেকার” / “কবে”
+pharmacy.staff: “জন” / “কর্মী”
+pharmacy.paid: “দেওয়া হয়েছে” / “দিয়েছে”
+pharmacy.paid: “দেওয়া হয়েছে” / “দিয়েছে”
+pharmacy.reprint: “কপি” / “আবার প্রিন্ট”
+pharmacy.change: “বদল” / “বদলান”
+pharmacy.pick: “নিজে বাছুন” / “বাছুন”
+pharmacy.reason_required: “কারণ (অবশ্যই লিখুন)” / “কারণ (লিখতেই হবে)”
+pharmacy.paid: “দেওয়া হয়েছে” / “পেয়েছি”
+pharmacy.paid: “দেওয়া হয়েছে” / “পেয়েছি”
+pharmacy.paid: “দেওয়া হয়েছে” / “পেয়েছি”
+pharmacy.manager_override: “ম্যানেজারের অনুমোদন” / “ম্যানেজার অনুমোদন”
+pharmacy.returns: “ফেরত / বদল” / “ফেরত”
+pharmacy.void: “বাতিল” / “বিল বাতিল”
+pharmacy.customer_due: “কাস্টমারের মোট বাকি” / “কাস্টমারের বাকি”
+pharmacy.reason_required: “কারণ (অবশ্যই লিখুন)” / “কারণ (লিখতেই হবে)”
+pharmacy.reprint: “কপি” / “আবার প্রিন্ট”
+pharmacy.bills: “বিল” / “কতটা বিল”
+pharmacy.medicines: “ওষুধ” / “কত রকম ওষুধ”
+pharmacy.sold: “বিক্রি” / “বিক্রি হয়েছে”
+pharmacy.excel: “এক্সেল” / “এক্সেল ডাউনলোড”
+pharmacy.by: “দিয়েছেন” / “দেখুন”
+pharmacy.clear: “চ্যাট মুছুন” / “বাদ দিন”
+pharmacy.net_sales: “নিট বিক্রি” / “বিক্রি (নিট)”
+pharmacy.since_start: “খাতা শুরু থেকে” / “শুরু থেকে”
+pharmacy.gross_profit: “মোট লাভ” / “ওষুধের লাভ”
+pharmacy.whole_shop: “পুরো দোকানের হিসাব।” / “পুরো দোকান”
+pharmacy.returns: “ফেরত / বদল” / “ফেরত”
+pharmacy.last_30_days_facts_not_accusations: “গত ৩০ দিন · শুধু তথ্য, অভিযোগ নয়” / “গত ৩০ দিন · শুধু তথ্য, অভিযোগ নয় — চাপলে কোন বিল, কবে, কত”
+pharmacy.no_sales_in_this_period: “এই সময়ে বিক্রি নেই” / “এই সময়ে কোনো বিক্রি নেই”
+pharmacy.search: “খুঁজুন” / “ওষুধ, কোম্পানি বা সাপ্লায়ার খুঁজুন”
+pharmacy.slab_reached: “স্ল্যাব পূরণ হয়েছে — SR-কে মনে করিয়ে দিন” / “স্ল্যাব পূরণ হয়েছে 🎉 — SR-কে মনে করিয়ে দিন”
+pharmacy.share: “পাঠান” / “কোম্পানি / সাপ্লায়ারকে পাঠান”
+pharmacy.sold: “বিক্রি” / “কত বিক্রি”
+pharmacy.new: “আগের বার বিক্রি ছিল না” / “নতুন”
+pharmacy.day_close: “দিনশেষের হিসাব” / “দিনশেষ”
+pharmacy.do_not_ask: “নিজে আসবে না” / “জিজ্ঞেস করবে না”
+pharmacy.rounding: “রাউন্ডিং” / “টাকা রাউন্ড”
+pharmacy.vat: “+ ভ্যাট” / “ভ্যাট”
+pharmacy.vat: “+ ভ্যাট” / “ভ্যাটের হার (%)”
+pharmacy.fefo: “আগে মেয়াদ · ” / “আগে-মেয়াদ-আগে-বিক্রি”
+pharmacy.days: “দিন” / “দিন আগে”
+pharmacy.reset_demo_data: “ডেমো ডেটা রিসেট করবেন?” / “ডেমো ডেটা রিসেট”
+pharmacy.add_staff: “স্টাফ যোগ করুন” / “স্টাফ যোগ”
+pharmacy.active: “চলমান” / “চালু”
+pharmacy.staff: “জন” / “স্টাফ”
+pharmacy.pos: “বিক্রির পাতা” / “বিক্রি”
+pharmacy.this_month: “এই মাস” / “এই মাসে”
+pharmacy.add_staff: “স্টাফ যোগ করুন” / “স্টাফ যোগ”
+pharmacy.no_sales_in_this_period: “এই সময়ে বিক্রি নেই” / “এই সময়ে কোনো বিক্রি নেই”
+pharmacy.override: “অনুমতি” / “দাম বদল”
+pharmacy.late: “দেরিতে” / “দেরি”
+pharmacy.discounts: “ছাড়” / “ছাড় দিয়েছেন”
+pharmacy.void: “বাতিল” / “বিল বাতিল”
+pharmacy.returns: “ফেরত / বদল” / “ফেরত”
+pharmacy.matched: “হিসাব মিলেছে ✓” / “মিলেছে”
+pharmacy.access: “অনুমতি আছে” / “অনুমতি”
+pharmacy.change: “বদল” / “বদলান”
+pharmacy.save: “সেভ করুন” / “সেভ”
+pharmacy.cancel: “বাতিল” / “থাক”
+pharmacy.items_bill: “বিল প্রতি আইটেম” / “বিলে আইটেম”
+pharmacy.last_7_days: “গত ৭ দিন” / “গত ৭ দিনের বিক্রি”
+pharmacy.nothing_in_this_period: “এই সময়ে কোনো কেনা-বেচা নেই” / “এই সময়ে কিছু নেই”
+pharmacy.discounts: “ছাড়” / “ছাড় দিয়েছেন”
+pharmacy.returns: “ফেরত / বদল” / “ফেরত”
+pharmacy.matched: “হিসাব মিলেছে ✓” / “মিলেছে”
+pharmacy.top_medicines: “বেশি বিক্রির ওষুধ” / “বেশি বিক্রি করা ওষুধ”
+pharmacy.bills: “বিল” / “বিলগুলো”
+pharmacy.shifts: “শিফট” / “কাজের দিন”
+pharmacy.from: “কোথা থেকে” / “থেকে”
+pharmacy.to: “কাকে” / “পর্যন্ত”
+pharmacy.details: “বিস্তারিত দেখুন” / “বিস্তারিত”
+pharmacy.medicine: “ওষুধের পাতা” / “ওষুধ”
+pharmacy.nothing_found: “কিছু পাওয়া যায়নি — বানান দেখুন বা "সব বাদ" চাপুন।” / “কিছু পাওয়া যায়নি”
+pharmacy.all: “সব” / “সব স্টক”
+pharmacy.out: “গেছেন” / “স্টক শেষ”
+pharmacy.sales_speed: “বিক্রির গতি →” / “বিক্রির গতি”
+pharmacy.dead_stock: “অচল মাল” / “বিক্রি হচ্ছে না”
+pharmacy.open: “দেখুন” / “দেখুন →”
+pharmacy.overview: “সারসংক্ষেপ” / “সারাংশ”
+pharmacy.ledger: “খাতা” / “হিসাব খাতা”
+pharmacy.statement: “বিস্তারিত হিসাব” / “মাসের হিসাব মেলানো”
+pharmacy.all_medicines: “সব ওষুধের গতি” / “সব ওষুধের হিসাব”
+pharmacy.warehouse: “গুদাম” / “গুদামে”
+pharmacy.buy: “কেনা” / “কিনুন”
+shared.coming_soon: “শীঘ্রই আসছে” / “শীঘ্রই”
+shared.now: “এখন” / “এখনই”
+shared.reminders: “রিমাইন্ডার” / “মনে রাখার মতো”
+shared.back: “পিছনে” / “ফিরে যান”
+shared.search: “খুঁজুন” / “খুঁজুন…”
+shared.none: “নেই” / “সব বন্ধ”
+shared.all: “সব” / “সব চালু”

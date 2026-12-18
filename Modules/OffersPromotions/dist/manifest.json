@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "format": "es",
+  "kind": "module",
+  "key": "offers-promotions",
+  "version": "1.0.0",
+  "surfaces": [
+    "frontend",
+    "seller",
+    "backend",
+    "builder"
+  ],
+  "assets": {
+    "js": "1.0.0/module.Ch5AcnDV.js",
+    "css": null
+  },
+  "frontendAssets": {
+    "js": "1.0.0/module.frontend.B_zcLV2P.js",
+    "css": null
+  }
+}

@@ -1,0 +1,26 @@
+{
+    "name": "care-ui-prototype",
+    "private": true,
+    "version": "0.1.0",
+    "type": "module",
+    "description": "Static-data UI prototype for the Pharmacy & Care portals. Self-contained: delete this folder when the real portals are built.",
+    "scripts": {
+        "dev": "vite --host",
+        "build": "vite build",
+        "preview": "vite preview --host"
+    },
+    "dependencies": {
+        "@floating-ui/react": "^0.27.20",
+        "leaflet": "^1.9.4",
+        "lucide-react": "^0.562.0",
+        "react": "^19.2.3",
+        "react-dom": "^19.2.3",
+        "react-router-dom": "^7.11.0"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.1.18",
+        "@vitejs/plugin-react": "^5.1.2",
+        "tailwindcss": "^4.1.18",
+        "vite": "^7.0.7"
+    }
+}

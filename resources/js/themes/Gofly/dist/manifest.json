@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "format": "es",
+  "kind": "theme",
+  "key": "Gofly",
+  "version": "1.0.0",
+  "surfaces": [
+    "frontend",
+    "builder"
+  ],
+  "assets": {
+    "js": "1.0.0/theme.BZXRWVOF.js",
+    "css": "1.0.0/assets/theme.6L9q6hvD.css"
+  },
+  "modules": {}
+}

@@ -1,0 +1,10 @@
+{
+    "name": "gofly/crm",
+    "description": "CRM module for GoFly.",
+    "type": "gofly-module",
+    "autoload": {
+        "psr-4": {
+            "Modules\\CRM\\": ""
+        }
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "name": "gofly/task-management",
+    "description": "Task Management module for GoFly.",
+    "type": "gofly-module",
+    "autoload": {
+        "psr-4": {
+            "Modules\\TaskManagement\\": ""
+        }
+    }
+}

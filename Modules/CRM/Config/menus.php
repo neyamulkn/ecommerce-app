@@ -1,0 +1,126 @@
+<?php
+
+return [
+    'slug' => 'crm',
+    'name' => 'CRM & Leads',
+    'icon' => 'Handshake',
+    'route' => null,
+    'page' => null,
+    'module_for' => 'admin',
+    'sidebar_group' => 'BUSINESS MANAGEMENT',
+    'sort_order' => 11,
+    'children' => [
+        [
+            'slug' => 'crm-dashboard',
+            'name' => 'Dashboard',
+            'icon' => 'LayoutDashboard',
+            'route' => '/crm',
+            'page' => 'CRMDashboard',
+            'sort_order' => 1,
+        ],
+
+        // [
+        //     'slug' => 'crm-customers',
+        //     'name' => 'Customer Contacts',
+        //     'icon' => 'ContactRound',
+        //     'route' => '/crm/customers',
+        //     'page' => 'CRMCustomers',
+        //     'sort_order' => 2,
+        //     'permissions' => [
+        //         ['crm-customers-create', 'Create Customer', 'create'],
+        //         ['crm-customers-edit', 'Edit Customer', 'edit'],
+        //         ['crm-customers-delete', 'Delete Customer', 'delete'],
+        //     ],
+        // ],
+        [
+            'slug' => 'crm-leads',
+            'name' => 'Leads',
+            'icon' => 'UserRoundPlus',
+            'route' => '/crm/leads',
+            'page' => 'CRMLeads',
+            'sort_order' => 2,
+            'view_permission_name' => 'View Assigned/Created Leads',
+            'permissions' => [
+                ['crm-leads-view-all', 'View All Leads', 'view'],
+                ['crm-pipeline', 'View Lead Pipeline', 'view'],
+                ['crm-leads-create', 'Create Lead', 'create'],
+                ['crm-leads-edit', 'Edit and Manage Lead', 'edit'],
+                ['crm-leads-delete', 'Delete Lead', 'delete'],
+                ['crm-leads-import', 'Import Leads', 'import'],
+                ['crm-leads-export', 'Export Leads', 'export'],
+                ['crm-leads-convert', 'Convert Lead', 'status'],
+            ],
+        ],
+        [
+            'slug' => 'crm-follow-ups',
+            'name' => 'Follow-ups',
+            'icon' => 'CalendarClock',
+            'route' => '/crm/follow-ups',
+            'page' => 'CRMFollowUps',
+            'sort_order' => 3,
+            'permissions' => [
+                ['crm-follow-ups-create', 'Create Follow-up', 'create'],
+                ['crm-follow-ups-edit', 'Edit Follow-up', 'edit'],
+                ['crm-follow-ups-delete', 'Delete Follow-up', 'delete'],
+            ],
+        ],
+        [
+            'slug' => 'crm-calendar',
+            'name' => 'Calendar',
+            'icon' => 'CalendarDays',
+            'route' => '/crm/calendar',
+            'page' => 'CRMCalendar',
+            'sort_order' => 4,
+        ],
+        [
+            'slug' => 'crm-notes',
+            'name' => 'Notes',
+            'icon' => 'StickyNote',
+            'route' => '/crm/notes',
+            'page' => 'CRMNotes',
+            'sort_order' => 5,
+            'permissions' => [
+                ['crm-notes-create', 'Create Note', 'create'],
+                ['crm-notes-edit', 'Edit Note', 'edit'],
+                ['crm-notes-delete', 'Delete Note', 'delete'],
+            ],
+        ],
+        [
+            'slug' => 'crm-documents',
+            'name' => 'Documents',
+            'icon' => 'Files',
+            'route' => '/crm/documents',
+            'page' => 'CRMDocuments',
+            'sort_order' => 6,
+            'permissions' => [
+                ['crm-documents-create', 'Create Document', 'create'],
+                ['crm-documents-edit', 'Edit Document', 'edit'],
+                ['crm-documents-delete', 'Delete Document', 'delete'],
+            ],
+        ],
+
+        [
+            'slug' => 'crm-reports',
+            'name' => 'Reports',
+            'icon' => 'ChartNoAxesCombined',
+            'route' => '/crm/reports',
+            'page' => 'CRMReports',
+            'sort_order' => 7,
+            'permissions' => [
+                ['crm-reports-export', 'Export Reports', 'export'],
+            ],
+        ],
+
+        [
+            'slug' => 'crm-settings',
+            'name' => 'Settings',
+            'icon' => 'Settings',
+            'route' => '/crm/settings',
+            'page' => 'CRMSettings',
+            'sort_order' => 8,
+            'permissions' => [
+                ['crm-settings-edit', 'Edit Settings', 'edit'],
+            ],
+        ],
+    ],
+];

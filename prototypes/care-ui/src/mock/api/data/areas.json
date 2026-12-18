@@ -1,0 +1,17 @@
+{
+    "success": true,
+    "message": "Data retrieved successfully.",
+    "data": [
+        { "id": 1, "name": "Mirpur 10", "name_bn": "মিরপুর ১০", "district": "Dhaka", "lat": 23.8069, "lng": 90.3687 },
+        { "id": 2, "name": "Mirpur 1", "name_bn": "মিরপুর ১", "district": "Dhaka", "lat": 23.7957, "lng": 90.3537 },
+        { "id": 3, "name": "Mirpur 2", "name_bn": "মিরপুর ২", "district": "Dhaka", "lat": 23.8053, "lng": 90.3591 },
+        { "id": 4, "name": "Mirpur 11", "name_bn": "মিরপুর ১১", "district": "Dhaka", "lat": 23.8195, "lng": 90.3654 },
+        { "id": 5, "name": "Pallabi", "name_bn": "পল্লবী", "district": "Dhaka", "lat": 23.8263, "lng": 90.3648 },
+        { "id": 6, "name": "Kazipara", "name_bn": "কাজীপাড়া", "district": "Dhaka", "lat": 23.7985, "lng": 90.3735 },
+        { "id": 7, "name": "Kallyanpur", "name_bn": "কল্যাণপুর", "district": "Dhaka", "lat": 23.7818, "lng": 90.3612 },
+        { "id": 8, "name": "Dhaka", "name_bn": "ঢাকা", "district": "Dhaka", "lat": 23.8103, "lng": 90.4125 },
+        { "id": 9, "name": "Mithapukur, Rangpur", "name_bn": "মিঠাপুকুর, রংপুর", "district": "Rangpur", "lat": 25.5552, "lng": 89.2789 },
+        { "id": 10, "name": "Rangpur", "name_bn": "রংপুর", "district": "Rangpur", "lat": 25.7439, "lng": 89.2752 },
+        { "id": 11, "name": "Chattogram", "name_bn": "চট্টগ্রাম", "district": "Chattogram", "lat": 22.3569, "lng": 91.7832 }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "format": "es",
+  "kind": "module",
+  "key": "multi-vendor",
+  "version": "1.0.0",
+  "surfaces": [
+    "frontend",
+    "seller",
+    "backend"
+  ],
+  "assets": {
+    "js": "1.0.0/module.CaVplMdn.js",
+    "css": null
+  },
+  "frontendAssets": {
+    "js": "1.0.0/module.frontend.lhoS1eg4.js",
+    "css": null
+  }
+}

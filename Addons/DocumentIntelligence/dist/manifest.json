@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "addon",
+  "key": "document-intelligence",
+  "version": "1.0.0",
+  "scope": "global",
+  "module": null,
+  "surfaces": [
+    "backend"
+  ],
+  "assets": {
+    "js": "1.0.0/addon.ac99a6bc9e44.js",
+    "css": null
+  }
+}

@@ -1,0 +1,28 @@
+<?php
+
+namespace Modules\Ecommerce\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class EcommerceCartItem extends Model
+{
+    protected $guarded = ['id'];
+
+    protected $casts = ['configuration' => 'array'];
+
+    public function cart(): BelongsTo
+    {
+        return $this->belongsTo(EcommerceCart::class, 'cart_id');
+    }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(EcommerceProduct::class, 'product_id')->withTrashed();
+    }
+
+    public function variant(): BelongsTo
+    {
+        return $this->belongsTo(EcommerceProductVariant::class, 'variant_id');
+    }
+}

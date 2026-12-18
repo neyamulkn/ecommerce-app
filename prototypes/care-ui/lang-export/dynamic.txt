@@ -1,0 +1,447 @@
+src\landing\Landing.jsx: ${d.experience} yrs
+src\landing\Landing.jsx: last gave ${Math.max(1, Math.round(days / 30))} months ago
+src\landing\parts.jsx: ${what} — this page comes with the final app
+src\landing\role\Partner.jsx: ${R.firstPct}% on a new shop · then ${R.monthlyPct}% every month for ${R.monthlyMonths} months · a bonus for the month’s target
+src\landing\role\Partner.jsx: ${x.shops} shops in a month → ${taka(x.bonus)} bonus
+src\landing\role\Partner.jsx: Month ${m}
+src\landing\role\Pharmacy.jsx: The Pro plan is ${taka(pro)}/month — about ${Math.max(1, Math.round(total / pro))}× that in savings
+src\Login.jsx: OTP sent to ${fmtPhone(phone)} (demo: ${DEMO_OTP})
+src\Login.jsx: This account is suspended — ask the owner
+src\Login.jsx: Change number — ${fmtPhone(phone)}
+src\Login.jsx: Resend in ${timer}s
+src\Login.jsx: No staff account for ${fmtPhone(phone)}. If you are staff, ask the owner to add you in Staff — or open a new pharmacy.
+src\Onboarding.jsx: Step ${step + 1} of ${steps.length}
+src\Onboarding.jsx: ${file.name}: ${add.length} medicines added with stock. ${later} rows need fixing — use the same file in Import after setup.
+src\Onboarding.jsx: ${file.name}: ${add.length} medicines added with stock
+src\Onboarding.jsx: ${picks.length} picked
+src\Onboarding.jsx: First ${shown.length} of ${rows.length} — type to search
+src\Onboarding.jsx: ${rows.length} medicines
+src\Onboarding.jsx: Remove ${i.name}
+src\Onboarding.jsx: Qty (${i.unit})
+src\Onboarding.jsx: Cost/${i.unit}
+src\Onboarding.jsx: ${f.name} added — SMS invite goes out after setup
+src\Onboarding.jsx: Remove ${s.name}
+src\Onboarding.jsx: ${picks.length} (${withStock} with stock)
+src\portals\admin\Dashboard.jsx: ${pendingAll} left · ${doneToday} done today
+src\portals\admin\Dashboard.jsx: ${adm_aiUsage.length} tenants
+src\portals\admin\Dashboard.jsx: ${Math.round(v / 1000)}k
+src\portals\admin\Dashboard.jsx: ${u.scans} scans
+src\portals\admin\Dashboard.jsx: ${gr_interest.length}
+src\portals\admin\Dashboard.jsx: ${j.pending} pending
+src\portals\admin\Dashboard.jsx: ${j.failed} failed
+src\portals\doctor\routes.jsx: Demo account: ${cur.name}
+src\portals\partner\Dashboard.jsx: Hello ${p.name}
+src\portals\pharmacy\Attendance.jsx: Today: ${S.en} shift
+src\portals\pharmacy\Attendance.jsx: Shift started, not marked — ${rows.length}
+src\portals\pharmacy\Attendance.jsx: ${ids.length} arrived
+src\portals\pharmacy\Attendance.jsx: ${u.name} will be absent today; one day's pay is deducted.
+src\portals\pharmacy\Attendance.jsx: Shift started ${nowMin - S.start} min ago
+src\portals\pharmacy\Attendance.jsx: Present
+src\portals\pharmacy\Attendance.jsx: ${unpaid.length} staff, total ${taka(totalDue)}, each by their own method. Added to expenses as Salary.
+src\portals\pharmacy\Attendance.jsx: Pay ${taka(totalDue)}
+src\portals\pharmacy\Attendance.jsx: absent ${c.sum.absent}d
+src\portals\pharmacy\Attendance.jsx: late ${c.sum.late}
+src\portals\pharmacy\Attendance.jsx: Absent ${c.sum.absent} d
+src\portals\pharmacy\Attendance.jsx: Late ${c.sum.late}
+src\portals\pharmacy\Attendance.jsx: Absent ${slip.absentDays} · Late ${slip.lateDays || 0}
+src\portals\pharmacy\auto\AutoCards.jsx: See proof (${a.rows.length})
+src\portals\pharmacy\auto\AutoCards.jsx: ${list.length - max} more
+src\portals\pharmacy\auto\AutoCards.jsx: Demand rises in ${monthBn(S.month)}
+src\portals\pharmacy\auto\AutoCards.jsx: ${S.daysToStart} days left — order early in one tap
+src\portals\pharmacy\auto\ComingLessList.jsx: ${list.length} regulars coming less — about ${taka(lost)} a month before
+src\portals\pharmacy\auto\ComingLessList.jsx: Was ~${r.before}/month, now ~${r.now}
+src\portals\pharmacy\auto\ComingLessList.jsx: Came every ~${r.gap} days · last ${r.daysSince} days ago
+src\portals\pharmacy\auto\ComingLessList.jsx: Usually: ${r.meds.join(', ')}
+src\portals\pharmacy\auto\ComingLessList.jsx: Has a due of ${taka(c.due)} — ask how they are first.
+src\portals\pharmacy\auto\ComingLessList.jsx: ${marked.length} set aside
+src\portals\pharmacy\auto\FestivalCard.jsx: ${f.daysTo} days
+src\portals\pharmacy\auto\FestivalCard.jsx: reminds ${f.notifyDays || 14} days before
+src\portals\pharmacy\auto\FestivalCard.jsx: Order early (${ticked.length})
+src\portals\pharmacy\auto\FestivalCard.jsx: See all festivals (${list.length})
+src\portals\pharmacy\auto\FestivalCard.jsx: Edit ${f0.name}
+src\portals\pharmacy\auto\LeakProof.jsx: What happened (${rows.length})
+src\portals\pharmacy\auto\SpeedTab.jsx: ${run.length} fast sellers running out
+src\portals\pharmacy\auto\SpeedTab.jsx: ${season.todo.length} rise in ${monthBn(season.month)}
+src\portals\pharmacy\auto\SpeedTab.jsx: ${fest.name} in ${fest.daysTo} days
+src\portals\pharmacy\auto\SpeedTab.jsx: ~${Math.round(d)} days left
+src\portals\pharmacy\auto\SpeedTab.jsx: Demand rises in ${monthBn(season.month)}
+src\portals\pharmacy\auto\SpeedTab.jsx: ${season.daysToStart} days left
+src\portals\pharmacy\auto\SpeedTab.jsx: Order early (${ticked.length})
+src\portals\pharmacy\auto\SpeedTab.jsx: Early order for ${monthBn(season.month)} placed (${season.items.length})
+src\portals\pharmacy\auto\SpeedTab.jsx: ~${Math.round(r.daily)}/day (~${taka(Math.round(r.valuePerDay))})
+src\portals\pharmacy\BookSheets.jsx: before
+src\portals\pharmacy\BookSheets.jsx: ~${lasts} days
+src\portals\pharmacy\BookSheets.jsx: Full ledger (${ledger.rows.length} lines)
+src\portals\pharmacy\BookSheets.jsx: 
+src\portals\pharmacy\BookSheets.jsx: Slab ${tk(target.amount)}
+src\portals\pharmacy\BookSheets.jsx: ${tk(tp.left)} left
+src\portals\pharmacy\BookSheets.jsx: Mind expiry
+src\portals\pharmacy\BookSheets.jsx: All medicines sold
+src\portals\pharmacy\BuySellChart.jsx: Bought ${taka(Math.round(diff))} more than sold — stock grew.
+src\portals\pharmacy\BuySellChart.jsx: Sold ${taka(Math.round(-diff))} more than bought — stock shrank.
+src\portals\pharmacy\BuySellChart.jsx: Bought and sold chart
+src\portals\pharmacy\Customers.jsx: ${customers.filter((x) => x.due > 0).length} customers
+src\portals\pharmacy\Customers.jsx: ${dueList.filter((c) => !bulk.skip[c.id]).length} selected
+src\portals\pharmacy\Customers.jsx: ${l.balance} points available
+src\portals\pharmacy\Customers.jsx: Redeem from ${l.cfg.minRedeem} points.
+src\portals\pharmacy\Customers.jsx: ${r.code} stops working; points return to the customer.
+src\portals\pharmacy\Customers.jsx: ${wf_loyalty.points || 1} pt per ৳${wf_loyalty.perTaka || 100}
+src\portals\pharmacy\Customers.jsx: Tiers: Gold 500+, Silver 250+
+src\portals\pharmacy\Customers.jsx: ${l.balance} pt
+src\portals\pharmacy\Dashboard.jsx: Trial ends in ${stk_plan.trialDaysLeft}d — pick a plan
+src\portals\pharmacy\Dashboard.jsx: Close the earlier day
+src\portals\pharmacy\Dashboard.jsx: ${newOrders} new orders waiting
+src\portals\pharmacy\Dashboard.jsx: ${rxNew} new
+src\portals\pharmacy\Dashboard.jsx: ${k.main.expiring} batches within 90 days
+src\portals\pharmacy\Dashboard.jsx: ${dueCount} customers owe ${taka(k.totalDue)}
+src\portals\pharmacy\Dashboard.jsx: ${openReq} open requests
+src\portals\pharmacy\Dashboard.jsx: ${lowCount} medicines · ${orderSups} suppliers
+src\portals\pharmacy\Dashboard.jsx: ${lowCount} low or out
+src\portals\pharmacy\Dashboard.jsx: ${coming} orders on the way
+src\portals\pharmacy\Dashboard.jsx: Total payable ${taka(supplierDue)}
+src\portals\pharmacy\Dashboard.jsx: ${dealsMine} order cards wait for you
+src\portals\pharmacy\Dashboard.jsx: ${supMsgs} new
+src\portals\pharmacy\Dashboard.jsx: ${packetsDue} due
+src\portals\pharmacy\Dashboard.jsx: ${handoverWaiting.from} handed over
+src\portals\pharmacy\Dashboard.jsx: ${doneN} of ${tasks.length} done
+src\portals\pharmacy\Dashboard.jsx: ${tasks.filter((x) => !x.done).length - 4} more
+src\portals\pharmacy\Dashboard.jsx: ${doneTasks.length} finished
+src\portals\pharmacy\Dashboard.jsx: ${invoices} invoices
+src\portals\pharmacy\Dashboard.jsx: Total due ${taka(k.totalDue)}
+src\portals\pharmacy\Dashboard.jsx: Gross ${taka(Math.round(cur.profit))} − expense ${taka(cur.expense)}
+src\portals\pharmacy\Dashboard.jsx: Daily ${fmtTime(n.ownerTime || '22:00')}
+src\portals\pharmacy\Dashboard.jsx: Today — all ${k.all.length} outlets. Cards above are this outlet only.
+src\portals\pharmacy\Dashboard.jsx: ${text.length} chars · ${parts} SMS (${unicode ? 'Unicode' : 'GSM'})
+src\portals\pharmacy\Dashboard.jsx: ${held} held bills — open
+src\portals\pharmacy\Dashboard.jsx: ${mine.length} invoices
+src\portals\pharmacy\Dashboard.jsx: ${daysUntil(b.expiry)}d
+src\portals\pharmacy\Dashboard.jsx: Pending · Rx ${rx}
+src\portals\pharmacy\DayClose.jsx: ${n} notes
+src\portals\pharmacy\DayClose.jsx: Closed at ${fmtTime(register.closedAt)}
+src\portals\pharmacy\DayClose.jsx: Open since ${fmtTime(register.openedAt)}
+src\portals\pharmacy\DayClose.jsx: Day of ${fmtDate(register.openedAt)} is not closed
+src\portals\pharmacy\DayClose.jsx: ${shift.length} invoices
+src\portals\pharmacy\DayClose.jsx: ${noRef[m]} ${m} without TrxID
+src\portals\pharmacy\DayClose.jsx: Includes doctor visit fees ${taka(doctorFees)} — not your income; pay the doctor per the agreement.
+src\portals\pharmacy\DayClose.jsx: ${role} can’t close the register (Staff → Permissions)
+src\portals\pharmacy\DayClose.jsx: ${unsynced} offline items not synced yet. Open POS and go online.
+src\portals\pharmacy\DayClose.jsx: ${r.method} (expected / statement)
+src\portals\pharmacy\DayClose.jsx: ${m} (expected / statement)
+src\portals\pharmacy\ExpiryLossCard.jsx: refused ${taka(Math.round(S.lostBy.rejected))}
+src\portals\pharmacy\ExpiryLossCard.jsx: paid less ${taka(Math.round(S.lostBy.partial))}
+src\portals\pharmacy\ExpiryLossCard.jsx: destroyed ${taka(Math.round(S.lostBy.destroyed))}
+src\portals\pharmacy\ExpiryLossCard.jsx: thrown away ${taka(Math.round(S.lostBy.thrown))}
+src\portals\pharmacy\ExpiryLossCard.jsx: ${taka(Math.round(nearValue))} more near expiry on the shelf — return or sell first
+src\portals\pharmacy\ExpiryLossCard.jsx: ${taka(Math.round(s.sent))} waiting
+src\portals\pharmacy\ExpiryLossCard.jsx: ${pct(s.pct)} paid back
+src\portals\pharmacy\ExpiryLossCard.jsx:  · refused ${s.rejected}×
+src\portals\pharmacy\ExpiryLossCard.jsx: ${x.times}× · ${taka(Math.round(x.value))}
+src\portals\pharmacy\ExpiryLossCard.jsx: ${rows.length} · ${taka(Math.round(sum))}
+src\portals\pharmacy\ExpiryLossCard.jsx: Batch ${x.batch}
+src\portals\pharmacy\finance\MoneyAccounts.jsx: Edit ${a.name}
+src\portals\pharmacy\finance\MoneyAccounts.jsx: ${a.name} on / off
+src\portals\pharmacy\finance\MoneyAccounts.jsx: Edit account
+src\portals\pharmacy\finance\MoneyAccounts.jsx: Delete account?
+src\portals\pharmacy\finance\MoneyBook.jsx: Since the books started on ${pos.start}
+src\portals\pharmacy\finance\MoneyBook.jsx: Your share on the first day
+src\portals\pharmacy\finance\MoneyBook.jsx: ${hidden} more
+src\portals\pharmacy\finance\MoneyBook.jsx: Close this month?
+src\portals\pharmacy\finance\MoneyBook.jsx: Closed
+src\portals\pharmacy\finance\MoneyBook.jsx: Days before the books started are not on this page.
+src\portals\pharmacy\finance\MoneyBook.jsx: ${rep.checklist.filter((c) => c.ok).length} done
+src\portals\pharmacy\finance\MoneyBook.jsx: The month at a glance
+src\portals\pharmacy\finance\MoneyBook.jsx: 
+src\portals\pharmacy\finance\MoneyBook.jsx: 
+src\portals\pharmacy\finance\MoneyBook.jsx: 
+src\portals\pharmacy\finance\MoneyBook.jsx: Unexplained loss ${tk(rep.gormilTotal)}.
+src\portals\pharmacy\finance\MoneyBook.jsx: ${tk(-diff)} less
+src\portals\pharmacy\finance\MoneyBook.jsx: ${tk(diff)} more
+src\portals\pharmacy\finance\MoneyBook.jsx: ${d.rows.length} entries
+src\portals\pharmacy\finance\MoneyBook.jsx: ${tk(m.amount)} into ${m.label}
+src\portals\pharmacy\finance\MoneyBook.jsx: ${tk(-m.amount)} from ${m.label}
+src\portals\pharmacy\finance\MoneyBook.jsx: Save loan
+src\portals\pharmacy\finance\MoneyBook.jsx: Save instalment
+src\portals\pharmacy\finance\MoneyBook.jsx: Save
+src\portals\pharmacy\Finance.jsx: ${owedBy.length} customers
+src\portals\pharmacy\Finance.jsx: ${owedTo.length} suppliers
+src\portals\pharmacy\Finance.jsx: Confirm all (${due.length})
+src\portals\pharmacy\Finance.jsx: Day ${d.day} monthly
+src\portals\pharmacy\Finance.jsx: Approve ticked (${ok.length})
+src\portals\pharmacy\Finance.jsx: Money will be counted back.
+src\portals\pharmacy\Finance.jsx: ${byCat.length - 3} more
+src\portals\pharmacy\Finance.jsx: Recurring (${fin_recurring.filter((t) => t.active).length} on)
+src\portals\pharmacy\Finance.jsx: day ${t.day}
+src\portals\pharmacy\Finance.jsx: Toggle ${t.head}
+src\portals\pharmacy\Finance.jsx: SMS sent — ${c.name}
+src\portals\pharmacy\Finance.jsx: since ${fmtDate(d.since)}
+src\portals\pharmacy\Finance.jsx: ${overdue.length} invoices overdue.
+src\portals\pharmacy\Finance.jsx: ${Math.round(amt / 1000)}k
+src\portals\pharmacy\Finance.jsx: ${-p.inDays} days late
+src\portals\pharmacy\Finance.jsx: due in ${p.inDays} d
+src\portals\pharmacy\Finance.jsx: Above the limit, the owner must approve.
+src\portals\pharmacy\FirstDay.jsx: Purchase memo or count the shelf
+src\portals\pharmacy\FirstDay.jsx: Set to ${stk_settings?.invoice?.printer || '80mm'}
+src\portals\pharmacy\FirstDay.jsx: ${doneN} of ${steps.length} done
+src\portals\pharmacy\FirstDay.jsx: Add ${pick.length}
+src\portals\pharmacy\FirstDay.jsx: Your real shop is ready
+src\portals\pharmacy\FirstDay.jsx: Start ${ses_practice.name}?
+src\portals\pharmacy\F_Reports.jsx: cheaper
+src\portals\pharmacy\ImportData.jsx: Missing columns: ${missing.join(', ')} — fill them below or add them to the file.
+src\portals\pharmacy\ImportData.jsx: Skip the ${bad.length} rows with problems
+src\portals\pharmacy\ImportData.jsx: Cost per piece above the selling price — check the unit or price
+src\portals\pharmacy\ImportData.jsx: “${r.unitRaw}” — which unit?
+src\portals\pharmacy\ImportData.jsx: Cost / ${r.unit || 'unit'}
+src\portals\pharmacy\ImportData.jsx: MRP / ${r.unit || 'unit'}
+src\portals\pharmacy\ImportData.jsx: Fix or skip ${bad.length} rows
+src\portals\pharmacy\ImportData.jsx: Next — ${good.length} rows
+src\portals\pharmacy\ImportData.jsx:  ${fresh} new medicines join your list (rack "NEW").
+src\portals\pharmacy\ImportData.jsx: ${result.count} batches added
+src\portals\pharmacy\ImportData.jsx:  · ${result.fresh} new medicines
+src\portals\pharmacy\Labels.jsx: Print (${labels.length})
+src\portals\pharmacy\Labels.jsx: ${labels.length} labels sent to printer
+src\portals\pharmacy\Labels.jsx: Preview — ${labels.length} labels
+src\portals\pharmacy\Learning.jsx: ${done} of ${HELP.length} learned
+src\portals\pharmacy\Learning.jsx: ${certs.length} certificates earned
+src\portals\pharmacy\Medicines.jsx: Remove ${x.brand}?
+src\portals\pharmacy\Medicines.jsx: Restore ${go}?
+src\portals\pharmacy\Medicines.jsx: Remove ${go} from the list?
+src\portals\pharmacy\Medicines.jsx: All
+src\portals\pharmacy\Medicines.jsx: Pending review
+src\portals\pharmacy\Medicines.jsx: Select shown (${list.length})
+src\portals\pharmacy\Medicines.jsx: ${selected.length} selected
+src\portals\pharmacy\Medicines.jsx: ${meds.length} medicines updated
+src\portals\pharmacy\Medicines.jsx: Apply to ${meds.length}
+src\portals\pharmacy\MedLedgerPage.jsx: ${r.bills} bills
+src\portals\pharmacy\MedLedgerPage.jsx: Bill ${r.ref || ''}
+src\portals\pharmacy\MedLedgerPage.jsx: 
+src\portals\pharmacy\MedLedgerPage.jsx: Total — ${rows.length} lines
+src\portals\pharmacy\menu.js: New online order ${o.id}
+src\portals\pharmacy\menu.js: Supplier due reminder — ${taka(r.amount)}
+src\portals\pharmacy\menu.js: ${sp.name} is on the app now
+src\portals\pharmacy\menu.js: Same due ${taka(sp.due || 0)} and history — order directly now
+src\portals\pharmacy\menu.js: ${p.name} accepted
+src\portals\pharmacy\menu.js: Credit ${taka(t.creditLimit)} · ${t.termsDays} days — order directly now
+src\portals\pharmacy\menu.js: ${p.name} declined
+src\portals\pharmacy\menu.js: Reason: ${r.reason}
+src\portals\pharmacy\menu.js: Similar: ${alt}
+src\portals\pharmacy\menu.js: Packet request — ${p.forName || p.name}
+src\portals\pharmacy\menu.js: Monthly packet — ${who}
+src\portals\pharmacy\menu.js: Packet due — ${who}
+src\portals\pharmacy\menu.js: ${-c.left} days late
+src\portals\pharmacy\menu.js: Shift not accepted — ${h.to}
+src\portals\pharmacy\menu.js: ${h.from} handed over ${taka(h.counted)} — count and accept
+src\portals\pharmacy\menu.js: ${less.length} regulars coming less
+src\portals\pharmacy\menu.js: Give them a call
+src\portals\pharmacy\menu.js: ${late ? "Today's" : "Yesterday's"} sales ${taka(Math.round(tb.total.net))}
+src\portals\pharmacy\menu.js: ${t.company} slab reached
+src\portals\pharmacy\menu.js: ${t.company} slab ${Math.round(p.pct)}%
+src\portals\pharmacy\menu.js: ${t.company} slab: ${p.daysLeft} days left
+src\portals\pharmacy\menu.js: Closing time ${closeTimeOf(st)} passed. If not counted it closes by itself and the owner is told.
+src\portals\pharmacy\menu.js: Rx arrived — ${patient(c.patientId)}
+src\portals\pharmacy\menu.js: Care follow-up — ${patient(c.patientId)}
+src\portals\pharmacy\menu.js: Rx access granted — ${r.code}
+src\portals\pharmacy\menu.js: Check stock — ${med?.brand || a.medicineId}
+src\portals\pharmacy\menu.js: Offline bill ${a.invoiceId} sold ${a.short} more than stock — count the shelf
+src\portals\pharmacy\menu.js: ${fastOut.length} fast sellers running out
+src\portals\pharmacy\menu.js: Demand rises in ${monthBn(season.month)}
+src\portals\pharmacy\menu.js: ${low.length} medicines low on stock
+src\portals\pharmacy\menu.js: ${out.length} medicines out of stock
+src\portals\pharmacy\menu.js: ${list.length} batches expire within ${stage} days — ${taka(Math.round(value))}
+src\portals\pharmacy\menu.js: Expired today — ${goneToday.length} batches taken off sale
+src\portals\pharmacy\menu.js: ${taka(Math.round(v))} of bad stock waiting 30+ days
+src\portals\pharmacy\menu.js: Supplier dispatched ${po.id}
+src\portals\pharmacy\menu.js: ${r.offers.length} supplier offers — ${r.id}
+src\portals\pharmacy\menu.js: ${m.brand} — Admin decided
+src\portals\pharmacy\menu.js: ${-d} days overdue
+src\portals\pharmacy\menu.js: in ${d} days
+src\portals\pharmacy\menu.js: Follow-up due — ${patient(f.patientId)}
+src\portals\pharmacy\menu.js: ${when} · may need refill
+src\portals\pharmacy\menu.js: ${overdue.length} customers due over 30 days
+src\portals\pharmacy\OutletGate.jsx: Outlet paused by plan
+src\portals\pharmacy\OutletSettings.jsx: Your plan allows ${limit} outlet(s).
+src\portals\pharmacy\OutletSettings.jsx: Transfers up to ${taka(rules.autoApproveBelow)} are approved on creation.
+src\portals\pharmacy\P1_RxGate.jsx: OTP sent (demo ${DEMO_OTP})
+src\portals\pharmacy\P1_RxGate.jsx: Max ${CONTROLLED_MAX_BASE} tablets per sale.
+src\portals\pharmacy\Planner.jsx: Needed ${tk(d.be)}, sold ${tk(d.mtd.net)}.
+src\portals\pharmacy\Planner.jsx: Sell ${tk(d.left)} more — ${tk(d.perDayNeeded)} per remaining day.
+src\portals\pharmacy\Planner.jsx: Monthly costs: last month ${tk(d.last.expenses.total)}
+src\portals\pharmacy\Planner.jsx: Margin after charges and losses
+src\portals\pharmacy\Planner.jsx: ${Math.ceil(payback)} months
+src\portals\pharmacy\Planner.jsx: Daily sales for target
+src\portals\pharmacy\Planner.jsx: At ${tk(n(v.daily))}/day you keep about ${tk(profit)} a month.
+src\portals\pharmacy\Planner.jsx: At ${tk(n(v.daily))}/day costs are not covered.
+src\portals\pharmacy\Planner.jsx: Stock turns ~${turns.toFixed(1)}× a month.
+src\portals\pharmacy\Planner.jsx: Loaded "${p.name}"
+src\portals\pharmacy\PnlTrend.jsx: Loss last month
+src\portals\pharmacy\PnlTrend.jsx: Best month
+src\portals\pharmacy\PnlTrend.jsx: Lowest month
+src\portals\pharmacy\PnlTrend.jsx: 
+src\portals\pharmacy\pos\AddDialog.jsx: Only ${fitQty} ${unit} in stock
+src\portals\pharmacy\pos\AdHocSheet.jsx: MRP / ${unit}
+src\portals\pharmacy\pos\Approvals.jsx: New price / ${line.unit} (≤ MRP)
+src\portals\pharmacy\pos\Approvals.jsx: cap ${limit}%, Manager PIN at Pay
+src\portals\pharmacy\pos\CartLine.jsx: ${med.brand} — edit line
+src\portals\pharmacy\pos\CartLine.jsx: instead of ${sub.brand}
+src\portals\pharmacy\pos\CartLine.jsx: Line discount ${discChip} — change
+src\portals\pharmacy\pos\CartLine.jsx: Remove ${med.brand}
+src\portals\pharmacy\pos\CartLine.jsx: ${line.short} ${line.unit} short
+src\portals\pharmacy\pos\CartLine.jsx: Always adds as ${line.unit}
+src\portals\pharmacy\pos\CartLine.jsx: Yes, always ${line.unit}
+src\portals\pharmacy\pos\CartLine.jsx: Always add as ${line.unit}
+src\portals\pharmacy\pos\CartLine.jsx: ${med.brand} will always be added as ${line.unit}.
+src\portals\pharmacy\pos\CartLine.jsx: Substitute for ${sub.brand}
+src\portals\pharmacy\pos\MedCard.jsx: ${subCount} alternatives — tap for the list
+src\portals\pharmacy\pos\MedCard.jsx: ${subCount} options
+src\portals\pharmacy\pos\TableParts.jsx: ${med.brand} — edit line
+src\portals\pharmacy\pos\TableParts.jsx: Always adds as ${l.unit}
+src\portals\pharmacy\pos\TableParts.jsx: Always add as ${l.unit}
+src\portals\pharmacy\pos\TableParts.jsx: ${med.brand} — more
+src\portals\pharmacy\pos\TableParts.jsx: Remove ${med.brand}
+src\portals\pharmacy\pos\TableParts.jsx: ${med.brand} — sell unit
+src\portals\pharmacy\pos\TableParts.jsx: ${med.brand} one less
+src\portals\pharmacy\pos\TableParts.jsx: ${med.brand} quantity
+src\portals\pharmacy\pos\TableParts.jsx: ${med.brand} one more
+src\portals\pharmacy\Pos.jsx: Free Rx scans used up for now.
+src\portals\pharmacy\Pos.jsx: All synced — ${sync.sales} sales, ${sync.sms} SMS
+src\portals\pharmacy\Pos.jsx: ${g.name} group — ${d}% off applied
+src\portals\pharmacy\Pos.jsx: ${subs.length} alternatives
+src\portals\pharmacy\Pos.jsx: No internet — ${what} when online
+src\portals\pharmacy\Pos.jsx: ${med.brand}: ${r.short} ${unit} short
+src\portals\pharmacy\Pos.jsx: ${med.brand} is reserved for ${res.rows.map((x) => x.who).join(', ')}
+src\portals\pharmacy\Pos.jsx: Controlled — max ${CONTROLLED_MAX_BASE} per sale
+src\portals\pharmacy\Pos.jsx: Controlled — max ${CONTROLLED_MAX_BASE}
+src\portals\pharmacy\Pos.jsx: ${d.med.brand}: ${r.short} ${unit} short
+src\portals\pharmacy\Pos.jsx: ${sub.brand} instead of ${orig.brand} — tell the customer
+src\portals\pharmacy\Pos.jsx: Controlled — max ${CONTROLLED_MAX_BASE}
+src\portals\pharmacy\Pos.jsx: Not enough stock for 1 ${unit}
+src\portals\pharmacy\Pos.jsx: ${name} removed
+src\portals\pharmacy\Pos.jsx: ${l.med.brand} now adds as ${l.unit}
+src\portals\pharmacy\Pos.jsx: AI scan ${d.scanId} — lines added
+src\portals\pharmacy\Pos.jsx: Held bill ${d.heldId} resumed
+src\portals\pharmacy\Pos.jsx: Exchange — return ${d.returnId}: ${taka(d.credit)} credit off the bill. Add the replacement.
+src\portals\pharmacy\Pos.jsx: Monthly packet ${d.packetId}
+src\portals\pharmacy\Pos.jsx: Sale from quotation ${d.quoteId} — recheck price & stock
+src\portals\pharmacy\Pos.jsx: ${id} saved on this device — syncs when online
+src\portals\pharmacy\Pos.jsx: ${id} saved — ${taka(priced.payable)}
+src\portals\pharmacy\Pos.jsx: Delete held bill #${h.token || h.id.slice(-3)}?
+src\portals\pharmacy\Pos.jsx: ${h.lines.length} items · ${taka(h.total)} — cannot be undone.
+src\portals\pharmacy\Pos.jsx: ${cart.length} items, customer and discount will be cleared.
+src\portals\pharmacy\Pos.jsx: ${lp.lines.length - missing.length} items from ${lp.sale.id}
+src\portals\pharmacy\Pos.jsx: AI scan ${id} — ${lines.length} lines added
+src\portals\pharmacy\Pos.jsx: Prescription-only items — prescription?
+src\portals\pharmacy\Pos.jsx: ${x.label} removed
+src\portals\pharmacy\Pos.jsx: Customer's own ${autoDisc}% — applied automatically
+src\portals\pharmacy\Pos.jsx: Customer's discount was ${autoDisc}% — changed at the counter
+src\portals\pharmacy\Pos.jsx: Use ${customer.name}'s advance ${taka(customer.advance)}
+src\portals\pharmacy\Pos.jsx: Offline — due limit up to ${taka(OFFLINE_DUE_LIMIT)}
+src\portals\pharmacy\Pos.jsx: Close earlier day
+src\portals\pharmacy\Pos.jsx: Drawer with ${drawerHolder} — shift handover
+src\portals\pharmacy\Pos.jsx: ${handoverWaiting.to} to accept
+src\portals\pharmacy\Pos.jsx: Drawer: ${drawerHolder}
+src\portals\pharmacy\Pos.jsx: ${queued} to sync
+src\portals\pharmacy\Pos.jsx: free ${careAllow.leftBn}/${careAllow.nBn}
+src\portals\pharmacy\Pos.jsx: Right questions, red flags, safe OTC and online doctor. ${taka(500)}/month
+src\portals\pharmacy\Pos.jsx: Adds ${parsed.qty} — Enter
+src\portals\pharmacy\Pos.jsx: ${priced.lines.length} items
+src\portals\pharmacy\Pos.jsx: After exchange credit ${taka(credit)}
+src\portals\pharmacy\Pos.jsx: AI scan: ${rxAllow.leftBn}/${rxAllow.nBn} free left
+src\portals\pharmacy\Pos.jsx: ${lines.length - missing.length} added
+src\portals\pharmacy\Pos.jsx: ${queued} items will sync
+src\portals\pharmacy\ProfitLoss.jsx: ${rd.length} recurring expenses not confirmed yet.
+src\portals\pharmacy\ProfitLoss.jsx: ${tk(cur.expenses.pending)} expenses waiting for approval.
+src\portals\pharmacy\ProfitLoss.jsx: Days before the books started come from old sales records.
+src\portals\pharmacy\ProfitLoss.jsx: Service fees + hand-written income.
+src\portals\pharmacy\Registers.jsx: ${rows.length} entries downloaded
+src\portals\pharmacy\Registers.jsx: ${voided} voided entries left out (in the audit log).
+src\portals\pharmacy\Registers.jsx: Daily ledger (${u})
+src\portals\pharmacy\Reports.jsx: 
+src\portals\pharmacy\Reports.jsx: ${DEAD_DAYS}+ days unsold
+src\portals\pharmacy\Reports.jsx: ${data.dead.length} medicines
+src\portals\pharmacy\Reports.jsx: expired + ${data.soon} days
+src\portals\pharmacy\Reports.jsx: 
+src\portals\pharmacy\Reports.jsx: 
+src\portals\pharmacy\Reports.jsx: Only ${cat}
+src\portals\pharmacy\Reports.jsx: Nothing expiring soon
+src\portals\pharmacy\Reports.jsx: expired ${fmtDate(r.expiry)}
+src\portals\pharmacy\Reports.jsx: ${r.days} days · ${fmtDate(r.expiry)}
+src\portals\pharmacy\Reports.jsx: ${r.last} days ago
+src\portals\pharmacy\Reports.jsx: Total — ${all.length} rows
+src\portals\pharmacy\Returns.jsx: Give ${taka(done.back ?? done.amount)} cash back
+src\portals\pharmacy\Returns.jsx: Deducted from customer due
+src\portals\pharmacy\Returns.jsx: Sold today at ${taka(nrPrice.per * nrUnit.base)}/${nrUnit.unit}
+src\portals\pharmacy\Returns.jsx: Current MRP ${taka(nrPrice.per * nrUnit.base)}/${nrUnit.unit}
+src\portals\pharmacy\Returns.jsx: ${taka(money.dueCut)} of this bill was unpaid — that is cut first; only ${taka(money.back)} goes back.
+src\portals\pharmacy\Returns.jsx: off due
+src\portals\pharmacy\Sales.jsx: Collect due
+src\portals\pharmacy\Sales.jsx: Only ${staffRow.name}'s bills
+src\portals\pharmacy\Sales.jsx: after ${taka(returned)} returns
+src\portals\pharmacy\Sales.jsx: Doctor fees ${taka(docFees)} kept apart
+src\portals\pharmacy\Sales.jsx: Collect due — ${taka(dueOf(sale))}
+src\portals\pharmacy\Sales.jsx: The bill's due moves to the new customer.
+src\portals\pharmacy\Sales.jsx: Earlier day's bill — how is ${taka(sale.paid)} returned?
+src\portals\pharmacy\Sales.jsx: ${role} cannot void · demo PIN 1234
+src\portals\pharmacy\SalesBook.jsx: before
+src\portals\pharmacy\SalesBook.jsx: avg bill
+src\portals\pharmacy\SalesBook.jsx: 
+src\portals\pharmacy\SalesBook.jsx: Only: ${pinLabel}
+src\portals\pharmacy\SalesBook.jsx: 
+src\portals\pharmacy\SalesBook.jsx: 
+src\portals\pharmacy\SalesBook.jsx: 
+src\portals\pharmacy\SalesBook.jsx: Compared with ${rangeLabel(prev)}
+src\portals\pharmacy\SalesBook.jsx: ${lessCount} regulars coming less
+src\portals\pharmacy\SalesBook.jsx: ${pinLabel} medicines
+src\portals\pharmacy\SalesBook.jsx: By ${BY.find((b) => b.value === by).en}
+src\portals\pharmacy\SalesBook.jsx: Pick other days or clear the filter.
+src\portals\pharmacy\SalesBook.jsx: ${t.company} purchase slab ${taka(t.amount)}
+src\portals\pharmacy\SalesBook.jsx: Reward: ${t.reward}
+src\portals\pharmacy\SalesBook.jsx: Bought ${tk(p.bought)} (${Math.round(p.pct)}%) · sold ${tk(p.sold)}
+src\portals\pharmacy\SalesBook.jsx: ${tk(p.left)} more to buy · ${p.daysLeft} days
+src\portals\pharmacy\SalesBook.jsx: Buying the rest now = ~${p.lastsIfFilled} days of stock — mind expiry.
+src\portals\pharmacy\SalesBook.jsx: Buying the rest = ~${p.lastsIfFilled} days of stock — fine.
+src\portals\pharmacy\SalesBook.jsx: ${pinLabel} sales
+src\portals\pharmacy\SalesBook.jsx: Sales
+src\portals\pharmacy\SalesBook.jsx: ${Math.round(r.bills)} bills
+src\portals\pharmacy\SalesBook.jsx: ${r.kinds} medicines
+src\portals\pharmacy\SalesBook.jsx: Sort by ${children}
+src\portals\pharmacy\SalesBook.jsx: ${watchOf(r.label)} to check
+src\portals\pharmacy\SalesBook.jsx: Sales and bills for ${periodText}.
+src\portals\pharmacy\SalesBook.jsx: Sold, sales, profit, bought: ${periodText}. Stock: today, at cost.
+src\portals\pharmacy\SalesBook.jsx: Loss ${tk(-profit(r))}
+src\portals\pharmacy\Settings.jsx: ⚠ ${licenseDays} days left — renew
+src\portals\pharmacy\Settings.jsx: ${licenseDays} days left — reminder 60 days before
+src\portals\pharmacy\Settings.jsx: Test print sent to ${st.invoice.printer}
+src\portals\pharmacy\Settings.jsx: Test summary sent to 01811-000111
+src\portals\pharmacy\Settings.jsx: Pro trial — ${stk_plan.trialDaysLeft} days left.
+src\portals\pharmacy\Settings.jsx: Sync done — 0 pending
+src\portals\pharmacy\Staff.jsx: ${seats.used}/${seats.limit} seats
+src\portals\pharmacy\Staff.jsx: 
+src\portals\pharmacy\Staff.jsx: Started like ${roleName(c.base, lang)}
+src\portals\pharmacy\Staff.jsx: No free seat
+src\portals\pharmacy\Staff.jsx: Suspend ${u.name}?
+src\portals\pharmacy\Staff.jsx: Invite re-sent to ${u.phone}
+src\portals\pharmacy\StaffProfile.jsx: #${D.rank} of ${D.peers} in sales
+src\portals\pharmacy\StaffProfile.jsx: Should be ${taka(Math.round(onPace))} by today — a little behind
+src\portals\pharmacy\StaffProfile.jsx: Average of ${D.peers} people who sold in this period
+src\portals\pharmacy\StaffProfile.jsx: See proof (${f.rows.length})
+src\portals\pharmacy\StaffProfile.jsx: ${((h + 11) % 12) + 1} ${h < 12 ? 'am' : 'pm'}
+src\portals\pharmacy\StaffProfile.jsx: ${pct(rates.discountPct)} of sales
+src\portals\pharmacy\StaffProfile.jsx: ${cur.closings} times
+src\portals\pharmacy\StaffProfile.jsx: ${cur.noRx} without Rx
+src\portals\pharmacy\StaffProfile.jsx: Busiest around ${hourLabel(busy.h)}
+src\portals\pharmacy\StaffProfile.jsx: ${x.n} bills
+src\portals\pharmacy\StaffProfile.jsx: All ${cur.list.length} →
+src\portals\pharmacy\StaffProfile.jsx: Late (${att.lateMin} min)
+src\portals\pharmacy\StaffProfile.jsx: ${rows.length} events
+src\portals\pharmacy\StaffProfile.jsx: Show more (${list.length - shown} left)
+src\portals\pharmacy\StaffProfile.jsx: Permissions of this role — same for everyone in it.
+src\portals\pharmacy\Stock.jsx: ${moveable} can come from another outlet before buying
+src\portals\pharmacy\Stock.jsx: Low at ${r.short.map((p) => p.o.name).join(', ')} — transfer from ${r.spare[0].o.name}
+src\portals\pharmacy\WarehousePlan.jsx: ~${Math.round(d)} d
+src\ui\AppShell.jsx: Needs ${ADDONS.find((a) => a.key === item.addon)?.name || item.addon} add-on
+src\ui\AppShell.jsx: Available on ${item.tierName || PLAN_NAME[item.tier]}
+src\ui\AppShell.jsx: No results for "${q}"
+src\ui\AppShell.jsx: See ${later.length} reminders →
+src\ui\RolesManager.jsx: + ${on.length - 3} more
+src\ui\RolesManager.jsx: Money-risk on: ${risky.map((i) => i.bn).join(', ')} — these are logged.
+src\ui\RolesManager.jsx: Delete “${start.bn}”?
+src\ui\RolesManager.jsx: Can’t delete — ${people} people have it

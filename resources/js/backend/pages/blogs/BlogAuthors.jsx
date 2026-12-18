@@ -1,0 +1,13 @@
+import { BookOpen, Eye, Mail, UserRound } from "lucide-react";
+import { useEffect, useState } from "react";
+
+import { blogService, unwrap } from "@backend/services/blogService";
+import { toastNotify } from "@backend/utils/toast";
+
+import { BlogHeader, EmptyState } from "./BlogUi";
+
+export default function BlogAuthors() {
+    const [authors, setAuthors] = useState([]); const [loading, setLoading] = useState(true);
+    useEffect(() => { blogService.authors().then(response => setAuthors(unwrap(response).items || [])).catch(error => toastNotify.error(error.response?.data?.message || "Unable to load authors.")).finally(() => setLoading(false)); }, []);
+    return <div><BlogHeader eyebrow="Editorial team" title="Blog authors" subtitle="Author identities come from admin users, keeping access, ownership, and accountability in one place." />{loading ? <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{[1,2,3].map(i => <div key={i} className="h-56 animate-pulse rounded-2xl bg-slate-100" />)}</div> : authors.length ? <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{authors.map(author => <article key={author.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex items-center gap-4"><div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-indigo-50 font-bold text-indigo-700">{author.photo_url ? <img src={author.photo_url} alt="" className="h-full w-full object-cover" /> : author.name.split(" ").map(part => part[0]).slice(0,2).join("")}</div><div className="min-w-0"><h2 className="truncate font-bold text-slate-900">{author.name}</h2><p className="flex items-center gap-1 truncate text-xs text-slate-500"><Mail size={12} />{author.email}</p></div></div><div className="mt-5 grid grid-cols-3 gap-2"><div className="rounded-xl bg-slate-50 p-3"><BookOpen size={16} className="text-indigo-600" /><p className="mt-2 text-lg font-bold">{author.blog_posts_count}</p><p className="text-[11px] text-slate-500">Stories</p></div><div className="rounded-xl bg-slate-50 p-3"><Eye size={16} className="text-violet-600" /><p className="mt-2 text-lg font-bold">{(author.total_views || 0).toLocaleString()}</p><p className="text-[11px] text-slate-500">Views</p></div><div className="rounded-xl bg-slate-50 p-3"><UserRound size={16} className="text-emerald-600" /><p className="mt-2 text-lg font-bold">{author.published_posts_count}</p><p className="text-[11px] text-slate-500">Live</p></div></div></article>)}</div> : <EmptyState title="No authors yet" message="Authors appear here after an admin user owns their first blog post." />}</div>;
+}

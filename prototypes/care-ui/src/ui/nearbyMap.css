@@ -1,0 +1,142 @@
+/* Nearby-pharmacy map (Leaflet). Pins use fixed colours so the dark theme never re-maps them. */
+
+.nk-map {
+    isolation: isolate; /* keep Leaflet's z-indexes (400–1000) inside the map box */
+}
+.nk-map .leaflet-container {
+    font: inherit;
+    background: #e8eef3;
+}
+.nk-map .leaflet-bar a {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    font-size: 20px;
+}
+
+/* Dark mode: darken the map tiles only — pins, labels and our cards stay as they are. */
+html.dark .nk-map .leaflet-container {
+    background: #0b1220;
+}
+html.dark .nk-map .nk-tiles {
+    filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.55);
+}
+html.dark .nk-map .leaflet-control-attribution {
+    background: rgba(18, 27, 45, 0.85);
+    color: #97a3b6;
+}
+html.dark .nk-map .leaflet-control-attribution a {
+    color: #5eead4;
+}
+html.dark .nk-map .leaflet-bar a {
+    background: #18233a;
+    color: #e6ebf2;
+    border-bottom-color: #27344d;
+}
+
+/* Pins: the divIcon wrapper is 0×0 at the point; the pill sits above it with a tip. */
+.nk-pin-wrap {
+    background: none;
+    border: 0;
+}
+.nk-pin {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    transform: translate(-50%, -8px);
+    transform-origin: 50% calc(100% + 8px);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: var(--pin-bg);
+    color: var(--pin-fg);
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+}
+.nk-pin::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    width: 10px;
+    height: 10px;
+    background: var(--pin-bg);
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: translateX(-50%) rotate(45deg);
+    z-index: -1;
+}
+.nk-pin.is-dot {
+    padding: 0;
+    width: 28px;
+    justify-content: center;
+}
+.nk-pin .nk-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: currentColor;
+}
+.nk-pin.is-hover {
+    transform: translate(-50%, -8px) scale(1.12);
+}
+.nk-pin.is-selected {
+    transform: translate(-50%, -8px) scale(1.25);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.55), 0 4px 10px rgba(15, 23, 42, 0.45);
+}
+.leaflet-marker-icon:focus-visible .nk-pin,
+.nk-pin-wrap:focus-visible .nk-pin {
+    outline: 3px solid #0ea5e9;
+    outline-offset: 2px;
+}
+
+/* "আপনি এখানে" / our shop */
+.nk-me {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+}
+.nk-me .nk-me-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: #2563eb;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.25);
+}
+.nk-me.is-shop .nk-me-dot {
+    border-radius: 6px;
+    background: #0f766e;
+    box-shadow: 0 0 0 6px rgba(15, 118, 110, 0.25);
+}
+.nk-me .nk-me-label {
+    margin-top: 6px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nk-pin {
+        transition: none;
+    }
+}

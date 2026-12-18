@@ -1,0 +1,18 @@
+{
+    "slug": "document-intelligence",
+    "name": "Document Intelligence (OCR)",
+    "version": "1.0.0",
+    "type": "module_feature",
+    "scope": "global",
+    "module": null,
+    "provider": "Addons\\DocumentIntelligence\\Providers\\DocumentIntelligenceServiceProvider",
+    "source_type": "local",
+    "price_type": "free",
+    "price": null,
+    "currency": null,
+    "purchase_url": null,
+    "download_url": null,
+    "dependencies": {
+        "modules": []
+    }
+}

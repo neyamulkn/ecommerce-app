@@ -1,0 +1,673 @@
+@import 'tailwindcss';
+
+/*
+ * NKPharmix look ("গ+", 2026-11-14): medicine-green brand, warm paper canvas, white "report paper" cards,
+ * ONE font everywhere: Noto Sans Bengali (Bangla + Latin + a clear ৳); headings differ by weight, not by family.
+ * Neutral greys (slate/gray) are re-tuned to a soft sage grey so every page reads calm and clinical, not cold blue.
+ * Dark mode re-maps all of this in src/ui/theme.js.
+ */
+@theme {
+    --font-sans: 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+    /* Variable font (wght 400..700) → softer in-between weights: Bangla at a true 700 looks heavy on phones. */
+    --font-weight-medium: 500;
+    --font-weight-semibold: 560;
+    --font-weight-bold: 640;
+    --font-bn: 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-50: #eef8f4;
+    --color-brand-100: #d5efe5;
+    --color-brand-200: #a9decb;
+    --color-brand-300: #74c6aa;
+    --color-brand-400: #3faa8a;
+    --color-brand-500: #1f8f72;
+    --color-brand-600: #13775f;
+    --color-brand-700: #0e644f;
+    --color-brand-800: #0d5042;
+    --color-brand-900: #0c4137;
+
+    /* sage greys (replace Tailwind's cool slate/gray everywhere) */
+    --color-slate-50: #f6f7f5;
+    --color-slate-100: #eef0ec;
+    --color-slate-200: #e0e4de;
+    --color-slate-300: #c9cfc7;
+    --color-slate-400: #9aa39a;
+    --color-slate-500: #6e776f;
+    --color-slate-600: #535c55;
+    --color-slate-700: #3f4741;
+    --color-slate-800: #2a312c;
+    --color-slate-900: #1a1f1c;
+    --color-gray-50: #f6f7f5;
+    --color-gray-100: #eef0ec;
+    --color-gray-200: #e0e4de;
+    --color-gray-300: #c9cfc7;
+    --color-gray-400: #9aa39a;
+    --color-gray-500: #6e776f;
+    --color-gray-600: #535c55;
+    --color-gray-700: #3f4741;
+    --color-gray-800: #2a312c;
+    --color-gray-900: #1a1f1c;
+
+    --shadow-card: 0 1px 2px rgb(23 32 28 / 0.04), 0 4px 14px -6px rgb(23 32 28 / 0.08);
+    --shadow-lift: 0 2px 4px rgb(23 32 28 / 0.05), 0 12px 28px -10px rgb(14 100 79 / 0.22);
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    /* motion budget (docs/cross/motion-and-guidance.md): nothing slower than --dur-done */
+    --dur-fast: 120ms;
+    --dur-base: 200ms;
+    --dur-slow: 300ms;
+    --dur-done: 600ms;
+
+    /* Warm accent for the public site (dark mode re-maps it via HUES in src/ui/theme.js) */
+    --font-display: 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif; /* same font — "display" = bold + tight */
+    --color-marigold-50: #fff8eb;
+    --color-marigold-100: #feecc7;
+    --color-marigold-200: #fdd78a;
+    --color-marigold-300: #fcbd4d;
+    --color-marigold-400: #f9a524;
+    --color-marigold-500: #f08a0b;
+    --color-marigold-600: #d46806;
+    --color-marigold-700: #b04a09;
+    --color-marigold-800: #8f3a0e;
+    --color-marigold-900: #76300f;
+
+    --color-ink: #17201c;
+    --color-muted: #66706a;
+    --color-line: #e3e2da;
+    --color-canvas: #f7f5f0;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+/*
+ * Text size follows the screen, smoothly: 16px on phones (never smaller — 44px tap targets and older eyes),
+ * ~16.6px on tablets, up to 17.5px on big desktops. Everything is rem-based, so spacing scales with it.
+ * "বড় লেখা" (help sheet) adds 12% on top instead of replacing it.
+ */
+html {
+    font-size: clamp(16px, 15.1px + 0.2vw, 17.5px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+html.big-text {
+    font-size: calc(clamp(16px, 15.1px + 0.2vw, 17.5px) * 1.12);
+}
+
+body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Bangla text reads better slightly larger and with a little more line height */
+:lang(bn) {
+    line-height: 1.55;
+}
+
+/* Page titles: same font, bold and a little tighter — hierarchy by weight/size, not by a second family. */
+h1 {
+    font-family: var(--font-display);
+    font-weight: 620;
+    letter-spacing: -0.01em;
+}
+::selection {
+    background: var(--color-brand-100);
+    color: var(--color-brand-900);
+}
+:focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+}
+/* number box inside a bordered stepper: the stepper shows focus (focus-within), not a second ring on the box */
+html.dark ::selection {
+    background: var(--color-brand-500);
+    color: #fff;
+}
+.no-ring:focus-visible {
+    outline: none;
+}
+
+/* ---------- motion: small, purposeful (page enter, press, lift) ---------- */
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+.anim-rise {
+    /* backwards, not both: a kept end transform would trap position:fixed children (the Rx pad's phone sheet) */
+    animation: rise-in 0.32s var(--ease-out-soft) backwards;
+}
+/* children appear one after another (cards on a page) */
+.stagger > * {
+    animation: rise-in 0.36s var(--ease-out-soft) both;
+}
+.stagger > *:nth-child(2) { animation-delay: 40ms; }
+.stagger > *:nth-child(3) { animation-delay: 80ms; }
+.stagger > *:nth-child(4) { animation-delay: 120ms; }
+.stagger > *:nth-child(5) { animation-delay: 160ms; }
+.stagger > *:nth-child(n + 6) { animation-delay: 200ms; }
+/* homepage: a section rises in once when it scrolls into view (landing/HomeSections.jsx <Reveal>) */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s var(--ease-out-soft), transform 0.6s var(--ease-out-soft);
+}
+.reveal.is-in {
+    opacity: 1;
+    transform: none;
+}
+.reveal-stagger > * {
+    opacity: 0;
+}
+.reveal-stagger.is-in > * {
+    animation: rise-in 0.5s var(--ease-out-soft) both;
+}
+.reveal-stagger.is-in > *:nth-child(2) { animation-delay: 60ms; }
+.reveal-stagger.is-in > *:nth-child(3) { animation-delay: 120ms; }
+.reveal-stagger.is-in > *:nth-child(4) { animation-delay: 180ms; }
+.reveal-stagger.is-in > *:nth-child(5) { animation-delay: 240ms; }
+.reveal-stagger.is-in > *:nth-child(6) { animation-delay: 300ms; }
+.reveal-stagger.is-in > *:nth-child(n + 7) { animation-delay: 360ms; }
+/* hero cards drift a little (never fast, never far) */
+@keyframes float-y {
+    0%,
+    100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+.anim-float { animation: float-y 6s ease-in-out infinite; }
+.anim-float-slow { animation: float-y 8s ease-in-out -2s infinite; }
+.anim-float-late { animation: float-y 7s ease-in-out -4s infinite; }
+/* hero portal slides: the phone screen slides in, the cards around it pop in one after another, the active tab's bar
+   fills while the slide shows (a JS timer in HeroStage changes the slide; pausing pauses the bar too) */
+@keyframes hero-screen-in {
+    from { opacity: 0; transform: translateX(18px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes hero-pop-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes hero-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-screen-in { animation: hero-screen-in 0.5s var(--ease-out-soft) both; }
+.hero-pop-in { animation: hero-pop-in 0.45s var(--ease-out-soft) both; }
+.hero-pop-in.d1 { animation-delay: 0.15s; }
+.hero-pop-in.d2 { animation-delay: 0.3s; }
+.hero-pop-in.d3 { animation-delay: 0.45s; }
+.hero-bar { transform-origin: left; animation: hero-bar 6.5s linear both; }
+.hero-paused .hero-bar { animation-play-state: paused; }
+/* typed placeholder caret */
+@keyframes caret-blink { 50% { opacity: 0; } }
+.type-caret::after {
+    content: '';
+    display: inline-block;
+    width: 1.5px;
+    height: 1.05em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: currentColor;
+    animation: caret-blink 1s step-end infinite;
+}
+/* service tile: the icon hops once on hover */
+@keyframes icon-hop {
+    0%, 100% { transform: none; }
+    45% { transform: translateY(-5px) rotate(-6deg); }
+}
+@media (hover: hover) {
+    .tile:hover .tile-icon { animation: icon-hop 0.5s var(--ease-out-soft); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-stagger > * { opacity: 1; transform: none; transition: none; }
+    .reveal-stagger.is-in > *, .anim-float, .anim-float-slow, .anim-float-late, .type-caret::after { animation: none; }
+    .hero-screen-in, .hero-pop-in, .hero-bar { animation: none; }
+    .attn-once, .nudge, .swap-in { animation: none !important; }
+}
+
+/* ---------- site-wide purposeful motion (docs/cross/motion-and-guidance.md §3) ----------
+ * attn-once — "look here": the ONE next action glows twice when the page opens, then stops for good.
+ * nudge     — "this needs fixing": a wrong / empty required field shakes a little, once.
+ * swap-in   — "same place, new content": a tab's content fades in when the tab changes.
+ * box-shadow on one element, twice — cheap; never on list rows. */
+@keyframes attn-glow {
+    0%, 100% { box-shadow: 0 0 0 0 transparent; }
+    45% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-brand-500) 32%, transparent); }
+}
+.attn-once { animation: attn-glow 1.1s var(--ease-out-soft) 0.35s 2; }
+/* POS cart: the rack tag of a just-added line glows once ("fetch it from this shelf") — small element, ends at rest */
+@keyframes rack-flash {
+    0% { background-color: color-mix(in oklab, var(--color-marigold-300, #fcd34d) 85%, transparent); box-shadow: 0 0 0 0 transparent; }
+    40% { box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-marigold-400, #fbbf24) 35%, transparent); }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+.rack-flash { animation: rack-flash 1.2s var(--ease-out-soft); }
+@media (prefers-reduced-motion: reduce) { .rack-flash { animation: none; } }
+html.lite-motion .rack-flash { animation: none; }
+@keyframes nudge-x {
+    0%, 100% { transform: none; }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+}
+.nudge { animation: nudge-x 0.36s ease-in-out; }
+@keyframes swap-in {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: none; }
+}
+.swap-in { animation: swap-in var(--dur-base) var(--ease-out-soft) backwards; }
+@keyframes coach-in {
+    from { opacity: 0; transform: translateY(4px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+.coach-in { animation: coach-in var(--dur-slow) var(--ease-out-soft) 0.4s backwards; }
+
+/* weak phone (lib/motion.js: ≤2 GB RAM, data saver, or ≤4-core Android) — keep the useful bits, drop the ambient */
+html.lite-motion .anim-float,
+html.lite-motion .anim-float-slow,
+html.lite-motion .anim-float-late,
+html.lite-motion .anim-ticker,
+html.lite-motion .reveal-stagger.is-in > *,
+html.lite-motion .stagger > *,
+html.lite-motion .attn-once,
+html.lite-motion .hero-pop-in {
+    animation: none !important;
+}
+html.lite-motion .type-caret::after,
+html.lite-motion .hero-screen-in,
+html.lite-motion .tile:hover .tile-icon {
+    animation: none !important;
+}
+/* stagger children start at opacity 0 and are shown by their animation — with the animation gone they must be shown here */
+html.lite-motion .reveal-stagger > * { opacity: 1; transform: none; }
+html.lite-motion .reveal { transition-duration: 0.2s; transform: none; }
+html.lite-motion .lift:hover { transform: none; }
+/* budget: a staggered row animates its first 8 children only; the rest are simply there */
+.reveal-stagger.is-in > *:nth-child(n + 9) { animation: none; opacity: 1; }
+.stagger > *:nth-child(n + 9) { animation: none; }
+/* the person's own "নড়াচড়া কম" switch — everything ends at once (end states still apply, animationend still fires) */
+html.no-motion *,
+html.no-motion *::before,
+html.no-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+}
+html.no-motion .reveal,
+html.no-motion .reveal-stagger > * { opacity: 1; transform: none; }
+.press {
+    transition: transform 0.12s var(--ease-out-soft), background-color 0.15s, box-shadow 0.2s, color 0.15s;
+}
+.press:active {
+    transform: scale(0.97);
+}
+.lift {
+    transition: transform 0.2s var(--ease-out-soft), box-shadow 0.2s, border-color 0.2s;
+}
+@media (hover: hover) {
+    .lift:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lift);
+        border-color: var(--color-brand-200);
+    }
+}
+/* a soft "heartbeat" pulse for live things (doctor online, serial running) */
+@keyframes pulse-ring {
+    0% {
+        box-shadow: 0 0 0 0 rgb(31 143 114 / 0.45);
+    }
+    100% {
+        box-shadow: 0 0 0 10px rgb(31 143 114 / 0);
+    }
+}
+.pulse-ring {
+    animation: pulse-ring 1.8s ease-out infinite;
+}
+/* number that just changed (serial, totals) */
+@keyframes tick {
+    0% {
+        transform: translateY(40%);
+        opacity: 0;
+    }
+    100% {
+        transform: none;
+        opacity: 1;
+    }
+}
+.anim-tick {
+    display: inline-block;
+    animation: tick 0.35s var(--ease-out-soft);
+}
+/* faint "prescription paper" ruled background for hero / profile headers */
+.rx-paper {
+    background-color: var(--color-brand-50);
+    background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgb(14 100 79 / 0.07) 27px 28px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    scrollbar-width: none;
+}
+
+.pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+
+/* Page kit: a page that shows a sticky bottom action bar (<StickyBar> or any element with data-sticky-bar)
+   flattens the raised centre button of the bottom nav (data-fab → data-fab-flat), hides other floating
+   buttons (data-fab) and lifts toasts (data-toast) above the bar. Phones/tablets only — desktop has no bottom nav. */
+[data-fab-flat] {
+    display: none;
+}
+@media (max-width: 1023.98px) {
+    html:has([data-sticky-bar]) [data-fab] {
+        display: none;
+    }
+    html:has([data-sticky-bar]) [data-fab-flat] {
+        display: grid;
+    }
+    html:has([data-sticky-bar]) [data-toast] {
+        bottom: 9.5rem;
+    }
+}
+
+@keyframes sheet-up {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.97) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+.anim-sheet {
+    animation: sheet-up 0.22s ease-out;
+}
+.anim-fade {
+    animation: fade-in 0.18s ease-out;
+}
+@media (min-width: 640px) {
+    .anim-sheet {
+        animation: pop-in 0.18s ease-out;
+    }
+}
+/* overlays (src/ui/overlays): drawers slide in from their side; phone = sheet-up */
+@keyframes drawer-r {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: none;
+    }
+}
+@keyframes drawer-l {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: none;
+    }
+}
+.anim-drawer-r,
+.anim-drawer-l {
+    animation: sheet-up 0.22s ease-out;
+}
+@media (min-width: 640px) {
+    .anim-drawer-r {
+        animation: drawer-r 0.2s ease-out;
+    }
+    .anim-drawer-l {
+        animation: drawer-l 0.2s ease-out;
+    }
+}
+.anim-pop {
+    animation: fade-in 0.12s ease-out;
+}
+
+/* ---------- public homepage (src/landing) ---------- */
+.font-display {
+    font-family: var(--font-display);
+    font-weight: 620; /* display = firm but not heavy */
+    letter-spacing: -0.01em;
+}
+@keyframes scribble-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+.scribble path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: scribble-draw 0.9s 0.3s ease-out both;
+}
+@keyframes ticker-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+.anim-ticker {
+    animation: ticker-in 0.35s ease-out;
+}
+.anim-panel {
+    animation: fade-in 0.25s ease-out;
+}
+@keyframes live-dot {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+.live-dot {
+    animation: live-dot 1.6s ease-in-out infinite;
+}
+/* "হয়ে গেছে" — booking / order / save success: the circle pops in, the tick draws itself (once, ~0.6 s) */
+@keyframes success-pop {
+    0% {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+.anim-success {
+    animation: success-pop 0.45s var(--ease-out-soft) both;
+}
+.anim-success svg path,
+.anim-success svg polyline {
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;
+    animation: scribble-draw-30 0.4s 0.25s ease-out forwards;
+}
+@keyframes scribble-draw-30 {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+/* progress bar fill that moves smoothly between steps */
+.progress-fill {
+    transition: width 0.45s var(--ease-out-soft);
+}
+/* a line that was just added to a cart / list flashes softly once */
+@keyframes added-flash {
+    0% {
+        background-color: rgb(31 143 114 / 0.16);
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+.anim-added {
+    animation: added-flash 1.1s ease-out;
+}
+.snap-row {
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+}
+.snap-row > * {
+    scroll-snap-align: start;
+}
+@media (prefers-reduced-motion: reduce) {
+    .scribble path,
+    .anim-ticker,
+    .anim-panel,
+    .live-dot,
+    .anim-sheet,
+    .anim-drawer-r,
+    .anim-drawer-l,
+    .anim-pop,
+    .anim-fade,
+    .anim-rise,
+    .stagger > *,
+    .pulse-ring,
+    .anim-tick,
+    .anim-success,
+    .anim-success svg path,
+    .anim-success svg polyline,
+    .anim-added {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+    }
+    .progress-fill {
+        transition: none !important;
+    }
+    .press:active,
+    .lift:hover {
+        transform: none !important;
+    }
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Everything you can click shows the hand cursor; disabled shows "not allowed". In @layer base so a page can still
+   override one element with a Tailwind cursor-* class. */
+@layer base {
+    button:not(:disabled),
+    a[href],
+    [role='button']:not([aria-disabled='true']),
+    [role='tab'],
+    [role='radio'],
+    [role='checkbox'],
+    [role='switch'],
+    [role='menuitem'],
+    [role='menuitemradio'],
+    [role='option'],
+    summary,
+    select:not(:disabled),
+    label:has(> input[type='checkbox']),
+    label:has(> input[type='radio']),
+    input[type='checkbox']:not(:disabled),
+    input[type='radio']:not(:disabled),
+    input[type='file'],
+    input[type='color'],
+    input[type='date'],
+    input[type='range'] {
+        cursor: pointer;
+    }
+    button:disabled,
+    [aria-disabled='true'],
+    select:disabled,
+    input:disabled {
+        cursor: not-allowed;
+    }
+}
+
+/* Global tooltip (src/ui/Tips.jsx): hover on a computer, long-press on a phone. */
+.nk-tip {
+    position: fixed;
+    z-index: 9999;
+    max-width: 260px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #1f2937;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.4;
+    pointer-events: none;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+    animation: nk-tip-in 0.12s ease-out;
+}
+html.dark .nk-tip {
+    background: #e9ecea;
+    color: #121413;
+}
+@keyframes nk-tip-in {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+}
+/* long-press on a button shows our tip, not the phone's copy / select menu */
+button,
+[role='button'] {
+    -webkit-touch-callout: none;
+}
+
+/* Phone overflow guard: a `grid sm:grid-cols-2` has no column below `sm`, so its one implicit column grows to the
+   widest unbreakable line (long names, selects) and the page scrolls sideways. One shrinkable column by default —
+   any grid-cols-* utility still wins (utilities layer beats base). Found in the 15 Nov all-portal phone sweep. */
+@layer base {
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Chart series (dataviz: validated 2026-11-24 — validate_palette.js light #1f8f72,#2a78d6 / dark #1f8f72,#3987e5 all PASS).
+   বিক্রি = brand green, কেনা = blue. Dark mode gets its own step, not a flip. */
+:root {
+    --chart-sell: #1f8f72;
+    --chart-buy: #2a78d6; /* কেনা, খরচ — money going out */
+    --chart-profit: #2a312c; /* লাভ line — neutral ink, apart from both bars by lightness + mark */
+}
+html.dark {
+    --chart-buy: #3987e5;
+    --chart-profit: #eef0ec;
+}

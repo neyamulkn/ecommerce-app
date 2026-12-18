@@ -1,0 +1,16 @@
+{
+    "slug": "support-tickets",
+    "name": "Support Tickets",
+    "version": "1.0.0",
+    "provider": "Modules\\SupportTickets\\Providers\\SupportTicketsServiceProvider",
+    "minimum_app_version": "1.0.0",
+    "source_type": "local",
+    "price_type": "free",
+    "price": null,
+    "currency": null,
+    "purchase_url": null,
+    "download_url": null,
+    "dependencies": ["ecommerce"],
+    "icon": "LifeBuoy",
+    "sort_order": 50
+}

@@ -1,0 +1,1 @@
+const r={completed:"Delivered"},a=e=>r[e]||String(e||"").replaceAll("_"," ").replace(/\b\w/g,t=>t.toUpperCase()),o=(e,t)=>t==="order_status"?String(e||"").replace(/\bCompleted\b/g,"Delivered"):e;export{o as a,a as f};

@@ -1,0 +1,60 @@
+<?php
+
+namespace Modules\Ecommerce\Services;
+
+use App\Models\InstalledPackage;
+use App\Models\PaymentMethod;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
+
+class EcommerceSettingsService
+{
+    private const CACHE_KEY = 'ecommerce:settings:v3';
+
+    private ?array $settings = null;
+
+    private ?Collection $paymentMethods = null;
+
+    public function all(): array
+    {
+        if ($this->settings !== null) {
+            return $this->settings;
+        }
+
+        return $this->settings = Cache::rememberForever(self::CACHE_KEY, function (): array {
+            $stored = InstalledPackage::query()
+                ->where('slug', 'ecommerce')
+                ->where('status', '!=', InstalledPackage::STATUS_UNINSTALLED)
+                ->value('settings');
+            $defaults = require base_path('Modules/Ecommerce/Config/settings.php');
+
+            $settings = array_replace_recursive(
+                $defaults,
+                is_array($stored) ? array_intersect_key($stored, $defaults) : [],
+            );
+            unset($settings['checkout']['payment_methods']);
+
+            return $settings;
+        });
+    }
+
+    public function value(string $key, mixed $default = null): mixed
+    {
+        return data_get($this->all(), $key, $default);
+    }
+
+    public function checkoutPaymentMethods(): Collection
+    {
+        return $this->paymentMethods ??= PaymentMethod::query()
+            ->where('is_active', true)
+            ->where('is_checkout_enabled', true)
+            ->availableFor('receive')
+            ->orderBy('sort_order')
+            ->get(['id', 'key', 'name', 'logo', 'configuration']);
+    }
+
+    public static function forgetSharedCache(): void
+    {
+        Cache::forget(self::CACHE_KEY);
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "name": "gofly/conversations",
+    "description": "Multi-channel conversations module (WhatsApp, Messenger, Instagram) for GoFly.",
+    "type": "gofly-module",
+    "autoload": {
+        "psr-4": {
+            "Modules\\Conversations\\": ""
+        }
+    }
+}

@@ -1,0 +1,93 @@
+.builder-marquee {
+    min-width: 0;
+    max-width: 100%;
+    contain: inline-size;
+}
+.builder-marquee__viewport {
+    overflow: hidden;
+}
+.builder-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: builder-marquee var(--marquee-duration) linear infinite;
+    animation-direction: var(--marquee-direction);
+}
+.builder-marquee__group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--marquee-item-gap);
+    padding-right: var(--marquee-item-gap);
+}
+.builder-marquee__item {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--marquee-content-gap);
+    border: var(--marquee-item-border-width) var(--marquee-item-border-style)
+        var(--marquee-item-border-color);
+    border-radius: var(--marquee-item-border-radius);
+    padding: var(--marquee-item-padding-y) var(--marquee-item-padding-x);
+    overflow: hidden;
+    text-decoration: none;
+    width: var(--marquee-item-width, auto);
+    height: var(--marquee-item-height, auto);
+}
+.builder-marquee__item[data-media-position="right"] {
+    flex-direction: row-reverse;
+}
+.builder-marquee__item[data-media-position="top"],
+.builder-marquee__item[data-media-position="bottom"] {
+    flex-direction: column;
+    align-items: var(--marquee-media-alignment);
+}
+.builder-marquee__item[data-media-position="bottom"] {
+    flex-direction: column-reverse;
+}
+.builder-marquee__media {
+    display: block;
+    flex-shrink: 0;
+    height: var(--marquee-media-height, var(--marquee-media-size));
+    width: var(--marquee-media-width, auto);
+    max-width: 240px;
+    object-fit: contain;
+}
+.builder-marquee__icon {
+    color: var(--marquee-icon-color);
+}
+.builder-marquee__label {
+    white-space: nowrap;
+    color: var(--marquee-label-color);
+    font-size: var(--marquee-label-size);
+    font-weight: var(--marquee-label-weight);
+    line-height: 1.4;
+}
+.builder-marquee--pause:hover .builder-marquee__track,
+.builder-marquee:focus-within .builder-marquee__track {
+    animation-play-state: paused;
+}
+.builder-marquee--grayscale img {
+    filter: grayscale(1);
+}
+@keyframes builder-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .builder-marquee__track {
+        animation: none;
+        width: auto;
+    }
+    .builder-marquee__group {
+        min-width: 0;
+        flex: 1;
+        flex-wrap: wrap;
+        padding-right: 0;
+    }
+    .builder-marquee__group[aria-hidden="true"] {
+        display: none;
+    }
+}

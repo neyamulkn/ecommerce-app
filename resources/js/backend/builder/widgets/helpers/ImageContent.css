@@ -1,0 +1,46 @@
+.builder-content-button[data-hover-effect='slide'] {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+.builder-content-button[data-hover-effect='slide']:is(:hover, :focus-visible) {
+    background-color: var(--ic-button-bg);
+}
+.builder-content-button[data-hover-effect='slide']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--ic-button-hover-bg);
+    transform: translateY(110%);
+    transition: transform 0.5s;
+}
+.builder-content-button[data-hover-effect='slide'] > span {
+    display: block;
+    transition: transform 0.5s, opacity 0.5s;
+}
+.builder-content-button__hover-label {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    text-align: center;
+    transform: translateY(100%);
+    opacity: 0;
+}
+.builder-content-button[data-hover-effect='slide']:is(:hover, :focus-visible)::after {
+    transform: translateY(0);
+}
+.builder-content-button[data-hover-effect='slide']:is(:hover, :focus-visible) .builder-content-button__label {
+    transform: translateY(-150%);
+    opacity: 0;
+}
+.builder-content-button[data-hover-effect='slide']:is(:hover, :focus-visible) .builder-content-button__hover-label {
+    transform: translateY(-50%);
+    opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    .builder-content-button[data-hover-effect='slide']::after,
+    .builder-content-button[data-hover-effect='slide'] > span {
+        transition: none;
+    }
+}

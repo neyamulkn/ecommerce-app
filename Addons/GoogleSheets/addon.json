@@ -1,0 +1,20 @@
+{
+    "slug": "google-sheets",
+    "name": "Google Sheets",
+    "version": "1.0.0",
+    "minimum_app_version": "1.0.0",
+    "type": "module_feature",
+    "scope": "global",
+    "module": null,
+    "provider": "Addons\\GoogleSheets\\Providers\\GoogleSheetsServiceProvider",
+    "source_type": "local",
+    "settings_drawer": "GoogleSheetsDashboard",
+    "price_type": "free",
+    "price": null,
+    "currency": null,
+    "purchase_url": null,
+    "download_url": null,
+    "dependencies": {
+        "modules": []
+    }
+}

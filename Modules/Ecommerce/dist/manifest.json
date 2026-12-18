@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "format": "es",
+  "kind": "module",
+  "key": "ecommerce",
+  "version": "1.0.0",
+  "surfaces": [
+    "frontend",
+    "customer-portal",
+    "seller",
+    "backend"
+  ],
+  "assets": {
+    "js": "1.0.0/module.BMhKo5fr.js",
+    "css": null
+  },
+  "frontendAssets": {
+    "js": "1.0.0/module.frontend.DaOHYM4x.js",
+    "css": null
+  }
+}

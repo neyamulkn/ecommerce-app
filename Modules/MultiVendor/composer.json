@@ -1,0 +1,10 @@
+{
+    "name": "gofly/multi-vendor",
+    "description": "Multi Vendor module for GoFly.",
+    "type": "gofly-module",
+    "autoload": {
+        "psr-4": {
+            "Modules\\MultiVendor\\": ""
+        }
+    }
+}

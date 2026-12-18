@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "format": "es",
+  "kind": "module",
+  "key": "task-management",
+  "version": "1.0.0",
+  "surfaces": [
+    "backend"
+  ],
+  "assets": {
+    "js": "1.0.0/module.D9cSz5Mb.js",
+    "css": null
+  }
+}

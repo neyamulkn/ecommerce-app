@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "addon",
+  "key": "ecommerce-b2b-wholesale",
+  "version": "1.0.0",
+  "scope": "module",
+  "module": "ecommerce",
+  "surfaces": [
+    "frontend",
+    "backend"
+  ],
+  "assets": {
+    "js": "1.0.0/addon.00d3e25c031d.js",
+    "css": null
+  }
+}

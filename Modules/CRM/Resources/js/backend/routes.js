@@ -1,0 +1,80 @@
+export default [
+    {
+        path: "crm",
+        page: "CRMDashboard",
+        title: "CRM Dashboard",
+        permission: "crm-dashboard",
+    },
+    {
+        path: "crm/pipeline",
+        page: "CRMPipeline",
+        title: "CRM Pipeline",
+        permission: { allOf: ["crm-leads", "crm-pipeline"] },
+    },
+    {
+        path: "crm/calendar",
+        page: "CRMCalendar",
+        title: "CRM Calendar",
+        permission: "crm-calendar",
+    },
+    {
+        path: "crm/reports/staff-performance/:staffId",
+        page: "CRMStaffPerformanceDetails",
+        title: "CRM Staff Lead Performance",
+        permission: "crm-reports",
+    },
+    {
+        path: "crm/reports/staff-performance",
+        page: "CRMStaffPerformance",
+        title: "CRM Staff Performance",
+        permission: "crm-reports",
+    },
+    {
+        path: "crm/reports",
+        page: "CRMReports",
+        title: "CRM Reports",
+        permission: "crm-reports",
+    },
+    {
+        path: "crm/settings",
+        page: "CRMSettings",
+        title: "CRM Settings",
+        permission: "crm-settings",
+    },
+    {
+        path: "crm/customers",
+        page: "CRMCustomers",
+        title: "CRM Customers",
+        permission: "crm-customers",
+    },
+    {
+        path: "crm/leads/:id",
+        page: "CRMLeadDetails",
+        title: "CRM Lead Details",
+        permission: "crm-leads",
+    },
+    {
+        path: "crm/leads",
+        page: "CRMLeads",
+        title: "CRM Leads",
+        permission: "crm-leads",
+    },
+    {
+        path: "crm/follow-ups",
+        page: "CRMFollowUps",
+        title: "CRM Follow-ups",
+        permission: "crm-follow-ups",
+    },
+    {
+        path: "crm/notes",
+        page: "CRMNotes",
+        title: "CRM Notes",
+        permission: "crm-notes",
+    },
+    {
+        path: "crm/documents",
+        page: "CRMDocuments",
+        title: "CRM Documents",
+        permission: "crm-documents",
+    },
+];

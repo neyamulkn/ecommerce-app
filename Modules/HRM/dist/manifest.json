@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "format": "es",
+  "kind": "module",
+  "key": "hrm",
+  "version": "1.0.0",
+  "surfaces": [
+    "backend"
+  ],
+  "assets": {
+    "js": "1.0.0/module.D8JkI-VL.js",
+    "css": null
+  }
+}

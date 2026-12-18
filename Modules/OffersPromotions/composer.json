@@ -1,0 +1,10 @@
+{
+    "name": "gofly/offers-promotions",
+    "description": "Reusable offers and promotions module for GoFly.",
+    "type": "gofly-module",
+    "autoload": {
+        "psr-4": {
+            "Modules\\OffersPromotions\\": ""
+        }
+    }
+}

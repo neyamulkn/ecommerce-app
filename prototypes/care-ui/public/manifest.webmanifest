@@ -1,0 +1,22 @@
+{
+    "name": "NKPharmix — Pharmacy & Health",
+    "short_name": "NKPharmix",
+    "description": "ফার্মেসি, ডাক্তার, রোগী ও সাপ্লায়ার — এক অ্যাপে (UI prototype)",
+    "lang": "bn",
+    "start_url": "./#/",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#f4f6f8",
+    "theme_color": "#0f766e",
+    "icons": [
+        { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+        { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    ],
+    "shortcuts": [
+        { "name": "নতুন বিক্রি", "url": "./#/pharmacy/pos" },
+        { "name": "স্টক", "url": "./#/pharmacy/stock" },
+        { "name": "রোগীর অ্যাপ", "url": "./#/patient" },
+        { "name": "হেলথ কমিউনিটি", "url": "./#/community" }
+    ]
+}

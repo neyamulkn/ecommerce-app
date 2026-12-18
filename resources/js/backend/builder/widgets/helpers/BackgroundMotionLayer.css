@@ -1,0 +1,174 @@
+@keyframes builderBgGradientFlow {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes builderBgRotateGlow {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes builderBgPulseGlow {
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.92);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes builderBgFloatGlow {
+    0%,
+    100% {
+        transform: translate3d(-6%, 7%, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(8%, -8%, 0) scale(1.12);
+    }
+}
+
+.builder-bg-motion-host {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.builder-bg-motion-host.builder-bg-motion-gradient-flow,
+.builder-bg-motion-host.builder-bg-motion-flowing-glow {
+    background-size: 180% 180% !important;
+    animation: builderBgGradientFlow var(--builder-bg-motion-speed) ease-in-out infinite;
+    animation-direction: var(--builder-bg-motion-direction);
+    will-change: background-position;
+}
+
+.builder-bg-motion-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    contain: paint;
+}
+
+.builder-bg-motion-layer::before,
+.builder-bg-motion-layer::after {
+    position: absolute;
+    content: "";
+    pointer-events: none;
+}
+
+.builder-bg-motion-rotating-glow .builder-bg-motion-layer::before,
+.builder-bg-motion-flowing-glow .builder-bg-motion-layer::before {
+    top: 50%;
+    left: 50%;
+    width: 140%;
+    height: 180%;
+    background: rgba(35, 169, 242, 0.18);
+    background: conic-gradient(
+        from 90deg at 50% 50%,
+        transparent 0 60%,
+        color-mix(
+            in srgb,
+            var(--builder-bg-motion-color) var(--builder-bg-motion-intensity),
+            transparent
+        ) 72%,
+        transparent 84%
+    );
+    animation: builderBgRotateGlow var(--builder-bg-motion-speed) linear infinite;
+    animation-direction: var(--builder-bg-motion-direction);
+    will-change: transform;
+}
+
+.builder-bg-motion-soft-pulse .builder-bg-motion-layer::before {
+    inset: -12%;
+    border-radius: 9999px;
+    background: rgba(35, 169, 242, 0.18);
+    background: radial-gradient(
+        circle,
+        color-mix(
+            in srgb,
+            var(--builder-bg-motion-color) var(--builder-bg-motion-intensity),
+            transparent
+        ),
+        transparent 68%
+    );
+    animation: builderBgPulseGlow var(--builder-bg-motion-speed) ease-in-out infinite;
+    will-change: opacity, transform;
+}
+
+.builder-bg-motion-floating-glow .builder-bg-motion-layer::before,
+.builder-bg-motion-floating-glow .builder-bg-motion-layer::after,
+.builder-bg-motion-flowing-glow .builder-bg-motion-layer::after {
+    width: 62%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(
+        circle,
+        rgba(35, 169, 242, 0.18) 0,
+        transparent 70%
+    );
+    background: radial-gradient(
+        circle,
+        color-mix(
+            in srgb,
+            var(--builder-bg-motion-color) var(--builder-bg-motion-intensity),
+            transparent
+        ) 0,
+        transparent 70%
+    );
+    animation: builderBgFloatGlow var(--builder-bg-motion-speed) ease-in-out infinite;
+    will-change: transform;
+}
+
+.builder-bg-motion-floating-glow .builder-bg-motion-layer::before,
+.builder-bg-motion-flowing-glow .builder-bg-motion-layer::after {
+    top: -28%;
+    right: -18%;
+}
+
+.builder-bg-motion-floating-glow .builder-bg-motion-layer::after {
+    bottom: -32%;
+    left: -20%;
+    animation-direction: reverse;
+}
+
+.builder-bg-motion-offscreen,
+.builder-bg-motion-offscreen .builder-bg-motion-layer::before,
+.builder-bg-motion-offscreen .builder-bg-motion-layer::after {
+    animation-play-state: paused !important;
+    will-change: auto;
+}
+
+@media (max-width: 767px) {
+    .builder-bg-motion-mobile-off,
+    .builder-bg-motion-mobile-off .builder-bg-motion-layer::before,
+    .builder-bg-motion-mobile-off .builder-bg-motion-layer::after {
+        animation: none !important;
+        will-change: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .builder-bg-motion-host,
+    .builder-bg-motion-layer::before,
+    .builder-bg-motion-layer::after {
+        animation: none !important;
+        will-change: auto;
+    }
+}

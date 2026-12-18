@@ -1,0 +1,1 @@
+import{j as s,k as t}from"./currencyFormat.BODTw3Ak.js";function o({className:e,...a}){return s.jsx("div",{"data-slot":"skeleton",className:t("animate-pulse rounded-md bg-slate-200/80 dark:bg-slate-700/50",e),...a})}export{o as S};

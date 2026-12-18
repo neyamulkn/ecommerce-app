@@ -1,0 +1,767 @@
+import {
+    ArrowLeft,
+    CheckCircle2,
+    CreditCard,
+    LockKeyhole,
+    PackageCheck,
+    Truck,
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+
+import { formatCurrency } from "@/shared/utils/currencyFormat";
+
+import { formatVariant } from "../../../formatVariant";
+import { ecommerceStorefrontService } from "../../services/ecommerceStorefrontService";
+import { productImageUrl } from "../../utils/storefrontProduct";
+import BundleItemSummary from "../../../components/bundles/BundleItemSummary";
+
+const emptyForm = {
+    contact: { name: "", email: "", phone: "" },
+    shipping_address: { address: "", city: "", state: "", postal_code: "", country: "" },
+    billing_same_as_shipping: true,
+    apply_store_credit: false,
+    payment_method: "",
+    payment_reference: "",
+    payment_note: "",
+    payment_proof: null,
+    customer_note: "",
+};
+
+const errorMessage = (error) =>
+    Object.values(error?.response?.data?.errors || {})?.[0]?.[0] ||
+    error?.response?.data?.message ||
+    "Unable to complete checkout. Please try again.";
+
+export default function CheckoutPage() {
+    const [checkout, setCheckout] = useState(null);
+    const [form, setForm] = useState(emptyForm);
+    const [order, setOrder] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [submitting, setSubmitting] = useState(false);
+    const [error, setError] = useState("");
+    const [couponCode, setCouponCode] = useState("");
+    const [couponError, setCouponError] = useState("");
+    const [couponBusy, setCouponBusy] = useState(false);
+    const paymentRefreshId = useRef(0);
+
+    const selectPaymentMethod = async (method) => {
+        const refreshId = ++paymentRefreshId.current;
+        setForm((current) => ({
+            ...current,
+            payment_method: method,
+            payment_reference: "",
+            payment_note: "",
+            payment_proof: null,
+        }));
+        try {
+            const { data } = await ecommerceStorefrontService.checkout({
+                payment_method: method,
+            });
+            if (refreshId === paymentRefreshId.current) {
+                setCheckout(data.data.session);
+            }
+        } catch (requestError) {
+            if (refreshId === paymentRefreshId.current) {
+                setError(errorMessage(requestError));
+            }
+        }
+    };
+
+    const applyCoupon = async (code) => {
+        setCouponBusy(true);
+        setCouponError("");
+        try {
+            const { data } = await ecommerceStorefrontService.applyCoupon(code);
+            setCheckout(data.data.session);
+            setCouponCode("");
+        } catch (requestError) {
+            setCouponError(errorMessage(requestError));
+        } finally {
+            setCouponBusy(false);
+        }
+    };
+
+    useEffect(() => {
+        ecommerceStorefrontService
+            .checkout()
+            .then(async ({ data }) => {
+                let session = data.data.session;
+                const defaultPaymentMethod = session.payment_methods[0]?.key || "";
+                if (defaultPaymentMethod) {
+                    const refreshed = await ecommerceStorefrontService.checkout({
+                        payment_method: defaultPaymentMethod,
+                    });
+                    session = refreshed.data.data.session;
+                }
+                setCheckout(session);
+                setForm((current) => ({
+                    ...current,
+                    contact: { ...current.contact, ...(session.contact || {}) },
+                    shipping_address: {
+                        ...current.shipping_address,
+                        country: current.shipping_address.country || session.default_country || "",
+                    },
+                    payment_method: defaultPaymentMethod,
+                }));
+            })
+            .catch((requestError) =>
+                setError(
+                    requestError?.response?.status === 404
+                        ? "Your checkout has expired or has already been completed."
+                        : errorMessage(requestError)
+                )
+            )
+            .finally(() => setLoading(false));
+    }, []);
+
+    const setContact = (key, value) =>
+        setForm((current) => ({ ...current, contact: { ...current.contact, [key]: value } }));
+    const setAddress = (key, value) =>
+        setForm((current) => ({
+            ...current,
+            shipping_address: { ...current.shipping_address, [key]: value },
+        }));
+
+    const placeOrder = async (event) => {
+        event.preventDefault();
+        setSubmitting(true);
+        setError("");
+        try {
+            const response = await ecommerceStorefrontService.placeOrder({
+                ...form,
+                expected_grand_total: checkout.grand_total,
+            });
+            setOrder(response.data.data.order);
+            ecommerceStorefrontService.clearCheckout();
+        } catch (requestError) {
+            setError(errorMessage(requestError));
+            if (
+                requestError?.response?.data?.errors?.items ||
+                requestError?.response?.data?.errors?.pricing
+            ) {
+                try {
+                    const { data } = await ecommerceStorefrontService.checkout({
+                        payment_method: form.payment_method || undefined,
+                    });
+                    setCheckout(data.data.session);
+                } catch {
+                    // Keep the original checkout error visible if refresh is unavailable.
+                }
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    if (loading) {
+        return (
+            <main className="min-h-screen animate-pulse bg-slate-50 px-4 pb-20 pt-32">
+                <div className="mx-auto h-[32rem] max-w-6xl rounded-3xl bg-white" />
+            </main>
+        );
+    }
+
+    if (order) {
+        return (
+            <main className="grid min-h-screen place-items-center bg-slate-50 px-4 py-28">
+                <div className="w-full max-w-xl rounded-3xl border border-emerald-200 bg-white p-8 text-center shadow-sm sm:p-12">
+                    <CheckCircle2 className="mx-auto text-emerald-500" size={60} />
+                    <p className="mt-5 text-sm font-bold uppercase tracking-widest text-emerald-600">
+                        Order received
+                    </p>
+                    <h1 className="mt-2 text-3xl font-black">Thank you for your order</h1>
+                    <p className="mt-3 text-slate-600">
+                        Your order number is{" "}
+                        <strong className="text-slate-900">{order.order_number}</strong>.
+                    </p>
+                    <p className="mt-2 text-sm text-slate-500">
+                        {order.payment_submission?.status === "pending_review"
+                            ? "Your payment details were submitted for verification."
+                            : "We will review your order and update its status after confirmation."}
+                    </p>
+                    <div className="mt-6 rounded-2xl bg-slate-50 p-5 text-left">
+                        <div className="flex justify-between">
+                            <span className="text-slate-500">Total</span>
+                            <strong>{formatCurrency(order.grand_total, order.currency)}</strong>
+                        </div>
+                        <div className="mt-2 flex justify-between">
+                            <span className="text-slate-500">Order status</span>
+                            <strong className="capitalize">
+                                {String(order.order_status).replaceAll("_", " ")}
+                            </strong>
+                        </div>
+                    </div>
+                    <div className="mt-7 flex flex-wrap justify-center gap-3">
+                        {order.customer_id ? (
+                            <Link
+                                to={`/account/orders/${order.id}`}
+                                className="inline-flex rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-700"
+                            >
+                                View order
+                            </Link>
+                        ) : null}
+                        <Link
+                            to="/products"
+                            className="inline-flex rounded-xl border border-slate-200 px-6 py-3 font-bold text-slate-700 hover:bg-slate-50"
+                        >
+                            Continue shopping
+                        </Link>
+                    </div>
+                </div>
+            </main>
+        );
+    }
+
+    if (!checkout) {
+        return (
+            <main className="grid min-h-screen place-items-center bg-slate-50 px-4 py-28 text-center">
+                <div>
+                    <PackageCheck className="mx-auto text-slate-300" size={54} />
+                    <h1 className="mt-4 text-2xl font-black">Checkout is not available</h1>
+                    <p className="mt-2 text-slate-500">{error}</p>
+                    <Link
+                        to="/cart"
+                        className="mt-6 inline-flex rounded-xl bg-blue-600 px-5 py-3 font-bold text-white"
+                    >
+                        Return to cart
+                    </Link>
+                </div>
+            </main>
+        );
+    }
+
+    const guestBlocked = !checkout.customer_id && !checkout.guest_checkout_allowed;
+    const showGuestAccountOptions =
+        !checkout.customer_id &&
+        (guestBlocked ||
+            checkout.login_during_checkout_allowed ||
+            checkout.account_creation_allowed);
+    const selectedPaymentMethod = checkout.payment_methods.find(
+        (method) => method.key === form.payment_method
+    );
+    const storeCreditApplied = form.apply_store_credit
+        ? Math.min(Number(checkout.store_credit?.balance || 0), Number(checkout.grand_total || 0))
+        : 0;
+    const remainingTotal = Math.max(0, Number(checkout.grand_total || 0) - storeCreditApplied);
+
+    return (
+        <main className="min-h-screen bg-slate-50 pb-20 pt-24 text-slate-900">
+            <form onSubmit={placeOrder} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+                <Link
+                    to={checkout.source === "cart" ? "/cart" : "/products"}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-blue-600"
+                >
+                    <ArrowLeft size={17} /> Back
+                </Link>
+                <div className="mt-5">
+                    <p className="text-sm font-bold uppercase tracking-widest text-blue-600">
+                        Secure checkout
+                    </p>
+                    <h1 className="mt-1 text-3xl font-black sm:text-4xl">Complete your order</h1>
+                </div>
+
+                {error && (
+                    <div className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+                        {error}
+                    </div>
+                )}
+                {showGuestAccountOptions && (
+                    <div
+                        className={`mt-5 flex flex-col gap-3 rounded-xl border px-4 py-4 text-sm sm:flex-row sm:items-center sm:justify-between ${guestBlocked ? "border-amber-200 bg-amber-50 text-amber-950" : "border-blue-200 bg-blue-50 text-blue-950"}`}
+                    >
+                        <div>
+                            <p className="font-bold">
+                                {guestBlocked
+                                    ? "Sign in to complete this order"
+                                    : "Already have a customer account?"}
+                            </p>
+                            <p className="mt-1 text-xs opacity-75">
+                                Your current cart will be kept after you sign in or create an
+                                account.
+                            </p>
+                        </div>
+                        <div className="flex shrink-0 flex-wrap gap-2">
+                            {(guestBlocked || checkout.login_during_checkout_allowed) && (
+                                <Link
+                                    to="/login?from=%2Fcheckout"
+                                    className="inline-flex h-9 items-center justify-center rounded-lg bg-slate-900 px-4 font-bold text-white hover:bg-slate-800"
+                                >
+                                    Sign in
+                                </Link>
+                            )}
+                            {checkout.account_creation_allowed && (
+                                <Link
+                                    to="/register?from=%2Fcheckout"
+                                    className="inline-flex h-9 items-center justify-center rounded-lg border border-current/20 bg-white px-4 font-bold hover:bg-white/70"
+                                >
+                                    Create account
+                                </Link>
+                            )}
+                        </div>
+                    </div>
+                )}
+
+                <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_390px]">
+                    <div className="space-y-6">
+                        <Section number="1" title="Contact information">
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <Field
+                                    label="Full name"
+                                    required
+                                    value={form.contact.name}
+                                    onChange={(value) => setContact("name", value)}
+                                    className="sm:col-span-2"
+                                />
+                                <Field
+                                    label="Email"
+                                    type="email"
+                                    value={form.contact.email}
+                                    onChange={(value) => setContact("email", value)}
+                                />
+                                <Field
+                                    label="Phone"
+                                    value={form.contact.phone}
+                                    onChange={(value) => setContact("phone", value)}
+                                />
+                            </div>
+                            <p className="mt-3 text-xs text-slate-500">
+                                Enter an email or phone number so we can contact you about the
+                                order.
+                            </p>
+                        </Section>
+
+                        {checkout.requires_shipping && (
+                            <Section number="2" title="Delivery address" icon={<Truck size={20} />}>
+                                <div className="grid gap-4 sm:grid-cols-2">
+                                    <Field
+                                        label="Street address"
+                                        required
+                                        value={form.shipping_address.address}
+                                        onChange={(value) => setAddress("address", value)}
+                                        className="sm:col-span-2"
+                                    />
+                                    <Field
+                                        label="City"
+                                        value={form.shipping_address.city}
+                                        onChange={(value) => setAddress("city", value)}
+                                    />
+                                    <Field
+                                        label="State / Region"
+                                        value={form.shipping_address.state}
+                                        onChange={(value) => setAddress("state", value)}
+                                    />
+                                    <Field
+                                        label="Postal code"
+                                        value={form.shipping_address.postal_code}
+                                        onChange={(value) => setAddress("postal_code", value)}
+                                    />
+                                    <Field
+                                        label="Country"
+                                        value={form.shipping_address.country}
+                                        onChange={(value) => setAddress("country", value)}
+                                    />
+                                </div>
+                            </Section>
+                        )}
+
+                        <Section
+                            number={checkout.requires_shipping ? "3" : "2"}
+                            title="Payment method"
+                            icon={<CreditCard size={20} />}
+                        >
+                            <div className="space-y-3">
+                                {checkout.store_credit?.enabled &&
+                                Number(checkout.store_credit.balance) > 0 ? (
+                                    <label
+                                        className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 ${form.apply_store_credit ? "border-indigo-500 bg-indigo-50" : "border-slate-200"}`}
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            checked={form.apply_store_credit}
+                                            onChange={(event) =>
+                                                setForm((current) => ({
+                                                    ...current,
+                                                    apply_store_credit: event.target.checked,
+                                                }))
+                                            }
+                                            className="mt-1 h-4 w-4 rounded text-indigo-600"
+                                        />
+                                        <span className="flex-1">
+                                            <strong className="block">Apply Store Credit</strong>
+                                            <span className="mt-1 block text-sm text-slate-500">
+                                                Available:{" "}
+                                                {formatCurrency(
+                                                    checkout.store_credit.balance,
+                                                    checkout.currency
+                                                )}
+                                            </span>
+                                        </span>
+                                        {form.apply_store_credit ? (
+                                            <strong className="text-indigo-700">
+                                                -
+                                                {formatCurrency(
+                                                    storeCreditApplied,
+                                                    checkout.currency
+                                                )}
+                                            </strong>
+                                        ) : null}
+                                    </label>
+                                ) : null}
+                                {remainingTotal <= 0 ? (
+                                    <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">
+                                        Your order is fully covered by Store Credit. No additional
+                                        payment method is required.
+                                    </div>
+                                ) : null}
+                                {remainingTotal > 0 ? (
+                                    <>
+                                        {checkout.payment_methods.length === 0 ? (
+                                            <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                                                No payment method is available right now. Please
+                                                contact us before placing your order.
+                                            </div>
+                                        ) : null}
+                                        {checkout.payment_methods.map((method) => {
+                                            const note =
+                                                method.type === "cash"
+                                                    ? "Pay when your order arrives."
+                                                    : "Payment instructions are provided after ordering.";
+                                            return (
+                                                <label
+                                                    key={method.key}
+                                                    className={`flex cursor-pointer gap-3 rounded-2xl border p-4 ${form.payment_method === method.key ? "border-blue-500 bg-blue-50" : "border-slate-200"}`}
+                                                >
+                                                    <input
+                                                        type="radio"
+                                                        name="payment_method"
+                                                        checked={form.payment_method === method.key}
+                                                        onChange={() =>
+                                                            selectPaymentMethod(method.key)
+                                                        }
+                                                        className="mt-1 h-4 w-4 text-blue-600"
+                                                    />
+                                                    <span>
+                                                        <strong className="block">
+                                                            {method.type === "cash"
+                                                                ? "Cash on delivery"
+                                                                : method.name}
+                                                        </strong>
+                                                        <span className="mt-1 block text-sm text-slate-500">
+                                                            {note}
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                            );
+                                        })}
+                                        {selectedPaymentMethod &&
+                                            (selectedPaymentMethod.instructions ||
+                                                selectedPaymentMethod.requires_reference ||
+                                                selectedPaymentMethod.allows_proof) && (
+                                                <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-4 sm:p-5">
+                                                    {selectedPaymentMethod.instructions && (
+                                                        <div className="mb-4 whitespace-pre-line rounded-xl bg-white p-4 text-sm leading-6 text-slate-700">
+                                                            {selectedPaymentMethod.instructions}
+                                                        </div>
+                                                    )}
+                                                    <div className="grid gap-4 sm:grid-cols-2">
+                                                        <Field
+                                                            label="Transaction / reference number"
+                                                            required={
+                                                                selectedPaymentMethod.requires_reference
+                                                            }
+                                                            value={form.payment_reference}
+                                                            onChange={(value) =>
+                                                                setForm((current) => ({
+                                                                    ...current,
+                                                                    payment_reference: value,
+                                                                }))
+                                                            }
+                                                        />
+                                                        {selectedPaymentMethod.allows_proof && (
+                                                            <label className="block">
+                                                                <span className="text-sm font-bold text-slate-800">
+                                                                    Payment proof{" "}
+                                                                    <span className="font-normal text-slate-400">
+                                                                        (optional)
+                                                                    </span>
+                                                                </span>
+                                                                <input
+                                                                    type="file"
+                                                                    accept=".jpg,.jpeg,.png,.webp,.pdf"
+                                                                    onChange={(event) =>
+                                                                        setForm((current) => ({
+                                                                            ...current,
+                                                                            payment_proof:
+                                                                                event.target
+                                                                                    .files?.[0] ||
+                                                                                null,
+                                                                        }))
+                                                                    }
+                                                                    className="mt-2 block w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-1.5 file:font-semibold file:text-blue-700"
+                                                                />
+                                                                <span className="mt-1 block text-xs text-slate-500">
+                                                                    JPG, PNG, WebP or PDF up to 5
+                                                                    MB.
+                                                                </span>
+                                                            </label>
+                                                        )}
+                                                    </div>
+                                                    <label className="mt-4 block">
+                                                        <span className="text-sm font-bold text-slate-800">
+                                                            Payment note{" "}
+                                                            <span className="font-normal text-slate-400">
+                                                                (optional)
+                                                            </span>
+                                                        </span>
+                                                        <textarea
+                                                            rows="2"
+                                                            value={form.payment_note}
+                                                            onChange={(event) =>
+                                                                setForm((current) => ({
+                                                                    ...current,
+                                                                    payment_note:
+                                                                        event.target.value,
+                                                                }))
+                                                            }
+                                                            placeholder="Any information that helps us verify the payment"
+                                                            className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-blue-500"
+                                                        />
+                                                    </label>
+                                                    <p className="mt-3 text-xs leading-5 text-slate-500">
+                                                        Your payment will remain pending until an
+                                                        admin verifies it.
+                                                    </p>
+                                                </div>
+                                            )}
+                                    </>
+                                ) : null}
+                            </div>
+                        </Section>
+
+                        <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                            <label className="text-sm font-bold" htmlFor="customer_note">
+                                Order note{" "}
+                                <span className="font-normal text-slate-400">(optional)</span>
+                            </label>
+                            <textarea
+                                id="customer_note"
+                                rows="3"
+                                value={form.customer_note}
+                                onChange={(event) =>
+                                    setForm((current) => ({
+                                        ...current,
+                                        customer_note: event.target.value,
+                                    }))
+                                }
+                                placeholder="Delivery instructions or anything we should know"
+                                className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                            />
+                        </section>
+                    </div>
+
+                    <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-28">
+                        <h2 className="text-xl font-black">Order summary</h2>
+                        <div className="mt-5 max-h-72 space-y-4 overflow-y-auto pr-1">
+                            {checkout.items.map((item) => (
+                                <div key={item.id} className="flex gap-3">
+                                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+                                        {productImageUrl(item.image) ? (
+                                            <img
+                                                src={productImageUrl(item.image)}
+                                                alt=""
+                                                className="h-full w-full object-cover"
+                                            />
+                                        ) : null}
+                                        <span className="absolute right-0 top-0 grid h-6 min-w-6 place-items-center rounded-bl-lg bg-slate-900 px-1 text-xs font-bold text-white">
+                                            {item.quantity}
+                                        </span>
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                        <p className="line-clamp-2 text-sm font-bold">
+                                            {item.title}
+                                        </p>
+                                        <BundleItemSummary bundle={item.bundle} />
+                                        {formatVariant(item.variant, { includeLabels: true }) && (
+                                            <p className="mt-0.5 truncate text-xs text-slate-500">
+                                                {formatVariant(item.variant, {
+                                                    includeLabels: true,
+                                                })}
+                                            </p>
+                                        )}
+                                    </div>
+                                    <strong className="text-sm">
+                                        {formatCurrency(item.line_total, checkout.currency)}
+                                    </strong>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="mt-5 space-y-3 border-t border-slate-100 pt-5 text-sm">
+                            <div className="rounded-xl bg-slate-50 p-3">
+                                {checkout.applied_coupon_code ? (
+                                    <div className="flex items-center justify-between gap-2">
+                                        <span className="font-semibold text-emerald-700">
+                                            {checkout.applied_coupon_code}
+                                            {checkout.coupon_error
+                                                ? " needs attention"
+                                                : " applied"}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            title="Remove coupon"
+                                            disabled={couponBusy || submitting}
+                                            onClick={() => applyCoupon(null)}
+                                            className="text-blue-600 underline"
+                                        >
+                                            Remove
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <div className="flex gap-2">
+                                        <input
+                                            aria-label="Coupon code"
+                                            placeholder="Coupon code"
+                                            value={couponCode}
+                                            disabled={couponBusy || submitting}
+                                            onChange={(event) => setCouponCode(event.target.value)}
+                                            className="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2"
+                                        />
+                                        <button
+                                            type="button"
+                                            title="Apply coupon"
+                                            disabled={
+                                                couponBusy || submitting || !couponCode.trim()
+                                            }
+                                            onClick={() => applyCoupon(couponCode)}
+                                            className="rounded-lg bg-blue-600 px-3 py-2 font-semibold text-white disabled:opacity-50"
+                                        >
+                                            {couponBusy ? "Applying…" : "Apply"}
+                                        </button>
+                                    </div>
+                                )}
+                                {couponError ? (
+                                    <p role="alert" className="mt-2 text-red-600">
+                                        {couponError}
+                                    </p>
+                                ) : null}
+                                {checkout.coupon_error ? (
+                                    <p role="alert" className="mt-2 text-red-600">
+                                        {checkout.coupon_error} Remove this coupon to continue.
+                                    </p>
+                                ) : null}
+                            </div>
+                            <TotalRow
+                                label="Subtotal"
+                                value={checkout.subtotal}
+                                currency={checkout.currency}
+                            />
+                            {Number(checkout.discount_total) > 0 ? (
+                                <TotalRow
+                                    label="Coupon discount"
+                                    value={`-${checkout.discount_total}`}
+                                    currency={checkout.currency}
+                                    accent
+                                />
+                            ) : null}
+                            {Number(checkout.promotion?.cashback_amount) > 0 ? (
+                                <TotalRow
+                                    label="Cashback after completion"
+                                    value={`+${checkout.promotion.cashback_amount}`}
+                                    currency={checkout.currency}
+                                    accent
+                                />
+                            ) : null}
+                            <TotalRow
+                                label="Shipping"
+                                value={
+                                    Number(checkout.shipping_total)
+                                        ? checkout.shipping_total
+                                        : "Free"
+                                }
+                                currency={checkout.currency}
+                            />
+                            {storeCreditApplied > 0 ? (
+                                <TotalRow
+                                    label="Store Credit"
+                                    value={`-${storeCreditApplied.toFixed(2)}`}
+                                    currency={checkout.currency}
+                                    accent
+                                />
+                            ) : null}
+                            <div className="flex justify-between border-t border-slate-100 pt-4 text-lg font-black">
+                                <span>{storeCreditApplied > 0 ? "Amount due" : "Total"}</span>
+                                <span>{formatCurrency(remainingTotal, checkout.currency)}</span>
+                            </div>
+                        </div>
+                        <button
+                            type="submit"
+                            disabled={
+                                submitting ||
+                                couponBusy ||
+                                guestBlocked ||
+                                !checkout.can_place_order
+                            }
+                            className="mt-6 w-full rounded-xl bg-blue-600 px-5 py-3.5 font-bold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            {submitting ? "Placing order..." : "Place order"}
+                        </button>
+                        <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-slate-500">
+                            <LockKeyhole size={13} /> Price and stock are verified securely.
+                        </p>
+                    </aside>
+                </div>
+            </form>
+        </main>
+    );
+}
+
+function Section({ number, title, icon, children }) {
+    return (
+        <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <h2 className="mb-5 flex items-center gap-3 text-xl font-black">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-blue-50 text-sm text-blue-700">
+                    {number}
+                </span>
+                {icon}
+                {title}
+            </h2>
+            {children}
+        </section>
+    );
+}
+
+function Field({ label, type = "text", required, value, onChange, className = "" }) {
+    return (
+        <label className={className}>
+            <span className="text-sm font-bold">
+                {label}
+                {required && <span className="text-red-500"> *</span>}
+            </span>
+            <input
+                required={required}
+                type={type}
+                value={value || ""}
+                onChange={(event) => onChange(event.target.value)}
+                className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            />
+        </label>
+    );
+}
+
+function TotalRow({ label, value, currency, accent }) {
+    return (
+        <div
+            className={`flex justify-between ${accent ? "font-semibold text-emerald-600" : "text-slate-600"}`}
+        >
+            <span>{label}</span>
+            <span>
+                {typeof value === "string" && value === "Free"
+                    ? value
+                    : value.startsWith?.("-")
+                      ? `-${formatCurrency(value.slice(1), currency)}`
+                      : formatCurrency(value, currency)}
+            </span>
+        </div>
+    );
+}

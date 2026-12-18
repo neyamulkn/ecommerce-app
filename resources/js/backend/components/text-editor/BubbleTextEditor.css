@@ -1,0 +1,89 @@
+.bubble-text-editor .ql-container {
+    border: 0;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.bubble-text-editor .ql-editor {
+    padding: 12px 14px;
+    line-height: 1.6;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+.bubble-text-editor .ql-editor.ql-blank::before {
+    font-style: normal;
+    color: #94a3b8;
+}
+
+/* Quill's generated URL preview is clipped by the scrollable editor/panel.
+   Use the browser's unclipped title tooltip for link hover instead. */
+.bubble-text-editor .ql-container.ql-bubble a:not(.ql-close)::before,
+.bubble-text-editor .ql-container.ql-bubble a:not(.ql-close)::after {
+    content: none;
+    display: none;
+}
+
+.bubble-editor-popup .ql-tooltip {
+    position: fixed;
+    transform: none;
+    z-index: 10050;
+    max-width: calc(100vw - 16px);
+    border-radius: 10px;
+    box-shadow: 0 4px 16px #0003;
+}
+
+.bubble-editor-popup .ql-tooltip-arrow {
+    display: none;
+}
+
+.bubble-editor-popup .ql-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.bubble-editor-popup .ql-toolbar .ql-formats {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: calc(100vw - 40px);
+}
+
+.bubble-editor-popup .ql-tooltip-editor input {
+    min-width: 0;
+}
+
+.bubble-editor-popup .ql-tooltip.ql-editing {
+    min-width: min(320px, calc(100vw - 16px));
+}
+
+.bubble-editor-popup .ql-tooltip-editor input[type="text"] {
+    padding: 10px 40px 10px 14px;
+}
+
+.bubble-editor-popup .ql-picker.ql-block {
+    width: 65px;
+}
+
+.bubble-editor-popup .ql-block .ql-picker-label::before,
+.bubble-editor-popup .ql-block .ql-picker-item::before {
+    content: attr(data-label);
+}
+
+.bubble-editor-popup .ql-block .ql-picker-options {
+    min-width: 170px;
+    max-height: min(230px, calc(100vh - 24px));
+    overflow-y: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px #0003;
+    right: 0;
+}
+
+.bubble-editor-popup .ql-block.ql-expanded .ql-picker-options {
+    top: auto;
+    bottom: calc(100% + 8px);
+}
+
+.bubble-editor-popup .ql-block.ql-expanded.opens-below .ql-picker-options {
+    top: calc(100% + 8px);
+    bottom: auto;
+}

@@ -1,0 +1,76 @@
+<?php
+
+namespace Modules\Ecommerce\Providers;
+
+use App\Models\Customer;
+use App\Models\InstalledPackage;
+use App\Models\Invoice;
+use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\ServiceProvider;
+use Modules\Ecommerce\Models\EcommerceCoupon;
+use Modules\Ecommerce\Models\EcommerceOrder;
+use Modules\Ecommerce\Models\EcommerceOrderItem;
+use Modules\Ecommerce\Services\EcommerceInvoiceObserver;
+use Modules\Ecommerce\Services\EcommerceSettingsService;
+
+class EcommerceServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->mergeConfigFrom(__DIR__.'/../Config/config.php', 'ecommerce');
+        config()->set(
+            'notification_events.modules.ecommerce',
+            config('ecommerce.notification_events', []),
+        );
+        $this->app->scoped(
+            EcommerceSettingsService::class,
+            fn (): EcommerceSettingsService => new EcommerceSettingsService,
+        );
+    }
+
+    public function boot(): void
+    {
+        EcommerceCoupon::saving(function (EcommerceCoupon $coupon): void {
+            if ($coupon->created_by_type !== 'seller'
+                || ! $coupon->is_active
+                || ($coupon->exists
+                    && $coupon->getOriginal('is_active')
+                    && $coupon->getOriginal('created_by_type') === 'seller'
+                    && (int) $coupon->getOriginal('created_by_id') === (int) $coupon->created_by_id)) {
+                return;
+            }
+
+            Event::dispatch('seller.coupon.activating', [[
+                'seller_id' => (int) $coupon->created_by_id,
+                'coupon_id' => $coupon->exists ? (int) $coupon->id : null,
+            ]]);
+        });
+
+        InstalledPackage::saved(function (InstalledPackage $module): void {
+            if ($module->slug === 'ecommerce') {
+                EcommerceSettingsService::forgetSharedCache();
+            }
+        });
+        InstalledPackage::deleted(function (InstalledPackage $module): void {
+            if ($module->slug === 'ecommerce') {
+                EcommerceSettingsService::forgetSharedCache();
+            }
+        });
+
+        Relation::morphMap([
+            EcommerceOrder::MORPH_CLASS => EcommerceOrder::class,
+            EcommerceOrderItem::MORPH_CLASS => EcommerceOrderItem::class,
+        ]);
+
+        Invoice::observe(EcommerceInvoiceObserver::class);
+
+        // Customer lists, audiences and CRM segment on when a customer last ordered.
+        Event::listen('ecommerce.order.placed', function (EcommerceOrder $order): void {
+            if ($order->customer_id) {
+                Customer::query()->whereKey($order->customer_id)
+                    ->update(['last_order_at' => $order->placed_at ?? now()]);
+            }
+        });
+    }
+}

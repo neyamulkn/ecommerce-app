@@ -1,0 +1,22 @@
+{
+    "slug": "ecommerce-b2b-wholesale",
+    "name": "B2B & Wholesale",
+    "version": "1.0.0",
+    "minimum_app_version": "1.0.0",
+    "type": "module_feature",
+    "scope": "module",
+    "module": "ecommerce",
+    "product_form": { "seller": true },
+    "provider": "Addons\\EcommerceB2BWholesale\\Providers\\EcommerceB2BWholesaleServiceProvider",
+    "source_type": "local",
+    "price_type": "free",
+    "price": null,
+    "currency": null,
+    "purchase_url": null,
+    "download_url": null,
+    "dependencies": {
+        "modules": [
+            "ecommerce"
+        ]
+    }
+}
