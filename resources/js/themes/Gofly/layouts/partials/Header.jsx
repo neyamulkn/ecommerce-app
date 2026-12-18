@@ -58,11 +58,11 @@ export default function GoflyHeader() {
 
                 <div className="flex items-center gap-3">
                     <FrontendLink
-                        href="/contact"
+                        href="/cart"
                         className="hidden items-center gap-1.5 rounded-full bg-[#0B1220] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#4F46E5] sm:inline-flex"
                     >
-                        Get Started
-                        <Icon name="ArrowRight" size={15} />
+                        <Icon name="ShoppingBag" size={15} />
+                        Cart
                     </FrontendLink>
                     {menuItems.length > 0 && (
                         <button
@@ -93,11 +93,11 @@ export default function GoflyHeader() {
                         </FrontendLink>
                     ))}
                     <FrontendLink
-                        href="/contact"
+                        href="/cart"
                         onClick={() => setMobileOpen(false)}
                         className="mt-2 block rounded-xl bg-[#0B1220] px-4 py-2.5 text-center text-sm font-bold text-white"
                     >
-                        Get Started
+                        Cart
                     </FrontendLink>
                 </nav>
             ) : null}

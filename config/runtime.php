@@ -8,6 +8,8 @@ return [
     // Development only: install local modules/addons without a license check. Ignored outside APP_ENV=local.
     // TODO: set back to false when development is finished.
     'skip_package_license_check' => true,
+    // Development only: run the installer and the site without a license (no License step). Ignored outside APP_ENV=local.
+    'local_install_without_license' => (bool) env('RUNTIME_LOCAL_INSTALL', false),
     'product_slug' => 'travelsuiteerp',
     'product_name' => 'Ecommerce ERP',
     'product_logo_path' => 'product-logo.svg',

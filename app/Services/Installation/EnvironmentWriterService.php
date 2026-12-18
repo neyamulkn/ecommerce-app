@@ -2,6 +2,7 @@
 
 namespace App\Services\Installation;
 
+use App\Support\Runtime\LocalInstallMode;
 use Illuminate\Support\Facades\Artisan;
 use PDO;
 use PDOException;
@@ -30,10 +31,13 @@ class EnvironmentWriterService
 
     public function writeApplicationConfiguration(array $data): void
     {
+        // A local install (no license) stays a local development site.
+        $local = LocalInstallMode::enabled();
+
         $this->write([
             'APP_NAME' => $data['app_name'],
-            'APP_ENV' => 'production',
-            'APP_DEBUG' => 'false',
+            'APP_ENV' => $local ? 'local' : 'production',
+            'APP_DEBUG' => $local ? 'true' : 'false',
             'APP_URL' => rtrim($data['app_url'], '/'),
             'DB_CONNECTION' => 'mysql',
             'DB_HOST' => $data['db_host'],

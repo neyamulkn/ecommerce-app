@@ -8,14 +8,15 @@
     "frontend",
     "customer-portal",
     "seller",
-    "backend"
+    "backend",
+    "builder"
   ],
   "assets": {
-    "js": "1.0.0/module.BMhKo5fr.js",
+    "js": "1.0.0/module.DS7tG_UK.js",
     "css": null
   },
   "frontendAssets": {
-    "js": "1.0.0/module.frontend.DaOHYM4x.js",
+    "js": "1.0.0/module.frontend.Dlw6qBNw.js",
     "css": null
   }
 }

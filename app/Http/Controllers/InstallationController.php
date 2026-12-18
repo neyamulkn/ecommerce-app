@@ -12,6 +12,7 @@ use App\Support\Runtime\AuthorityClient;
 use App\Support\Runtime\AuthorityRateLimitedException;
 use App\Support\Runtime\AuthorityRejectedException;
 use App\Support\Runtime\CertificateVerifier;
+use App\Support\Runtime\LocalInstallMode;
 use App\Support\Runtime\RuntimeAccess;
 use App\Support\Runtime\RuntimeEntitlementReconciler;
 use App\Support\Runtime\RuntimeState;
@@ -45,12 +46,20 @@ class InstallationController extends Controller
         }
 
         $state = $this->state->initialize();
-        $step = in_array($step, self::STEPS, true) ? $step : 'welcome';
-        $certificatePayload = $this->verifiedCertificatePayload($request);
+        $localInstall = LocalInstallMode::enabled();
+        $steps = $this->steps();
+
+        // Local installs have no License step: send it on to the next one.
+        if ($localInstall && $step === 'authority') {
+            return redirect()->route('install.show', ['step' => 'configuration']);
+        }
+
+        $step = in_array($step, $steps, true) ? $step : 'welcome';
+        $certificatePayload = $localInstall ? [] : $this->verifiedCertificatePayload($request);
         $certificateValid = $certificatePayload !== null;
         $isInstalled = ($state['status'] ?? null) === 'installed';
         $accessUsable = $certificateValid
-            && (! $isInstalled || $this->access->isUsable($state, $request));
+            && ($localInstall || ! $isInstalled || $this->access->isUsable($state, $request));
 
         if ($isInstalled && $accessUsable && $step !== 'complete') {
             if ($request->is('install')) {
@@ -101,7 +110,8 @@ class InstallationController extends Controller
 
         return response()->view('installer.index', [
             'step' => $step,
-            'steps' => self::STEPS,
+            'steps' => $steps,
+            'licenseStep' => ! $localInstall,
             'state' => Arr::except($state, ['license_key']),
             'requirements' => $this->requirements->report(),
             'requirementsPassed' => $this->requirements->passes(),
@@ -324,9 +334,17 @@ class InstallationController extends Controller
             && (int) $expiresAt > now()->timestamp;
     }
 
+    /** @return list<string> the installer steps, without License for a local install */
+    private function steps(): array
+    {
+        return LocalInstallMode::enabled()
+            ? array_values(array_diff(self::STEPS, ['authority']))
+            : self::STEPS;
+    }
+
     private function certificateIsValid(Request $request): bool
     {
-        return $this->verifiedCertificatePayload($request) !== null;
+        return LocalInstallMode::enabled() || $this->verifiedCertificatePayload($request) !== null;
     }
 
     /**

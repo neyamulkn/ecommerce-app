@@ -1,0 +1,885 @@
+{
+    "slug": "home",
+    "name": "Home",
+    "type": "custom",
+    "is_home": true,
+    "is_system": false,
+    "translations": {
+        "en": {
+            "title": "Home",
+            "meta_title": "Online Store",
+            "meta_description": "Shop the latest products with fast delivery, secure payment and easy returns."
+        }
+    },
+    "layouts": {
+        "en": [
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "full",
+                        "contentWidthPreset": "full",
+                        "width": "100%",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "gofly-home-hero-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "gofly-home-hero",
+                                    "type": "Hero",
+                                    "source": "theme",
+                                    "moduleKey": "",
+                                    "addonKey": "",
+                                    "content": {
+                                        "badgeText": "New season, new arrivals",
+                                        "title": "Everything you love, delivered to your door.",
+                                        "subtitle": "Shop quality products at fair prices, pay the way you like and get fast delivery with easy returns.",
+                                        "buttonText": "Shop now",
+                                        "buttonLink": "/products",
+                                        "secondaryButtonText": "My orders",
+                                        "secondaryButtonLink": "/account/orders"
+                                    },
+                                    "settings": {
+                                        "background": {
+                                            "type": "color",
+                                            "color": "#0B1220"
+                                        },
+                                        "padding": {
+                                            "desktop": {
+                                                "top": "104px",
+                                                "right": "24px",
+                                                "bottom": "104px",
+                                                "left": "24px"
+                                            },
+                                            "tablet": {
+                                                "top": "84px",
+                                                "right": "20px",
+                                                "bottom": "84px",
+                                                "left": "20px"
+                                            },
+                                            "mobile": {
+                                                "top": "68px",
+                                                "right": "16px",
+                                                "bottom": "68px",
+                                                "left": "16px"
+                                            }
+                                        },
+                                        "margin": {
+                                            "desktop": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "tablet": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "mobile": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            }
+                                        },
+                                        "borderStyle": "none",
+                                        "borderColor": "transparent",
+                                        "borderWidth": {
+                                            "desktop": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "tablet": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "mobile": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            }
+                                        },
+                                        "borderRadius": {
+                                            "desktop": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "tablet": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "mobile": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            }
+                                        },
+                                        "opacity": 100,
+                                        "visibility": {
+                                            "desktop": true,
+                                            "tablet": true,
+                                            "mobile": true
+                                        },
+                                        "cssId": "",
+                                        "customClass": "",
+                                        "customCSS": "",
+                                        "themeHero": {
+                                            "contentWidth": 880,
+                                            "alignment": {
+                                                "desktop": "center",
+                                                "tablet": "center",
+                                                "mobile": "center"
+                                            },
+                                            "titleColor": "#FFFFFF",
+                                            "subtitleColor": "#C9CEDB",
+                                            "accentColor": "#5EEAD4",
+                                            "buttonBackground": "#4F46E5",
+                                            "buttonTextColor": "#FFFFFF",
+                                            "secondaryButtonText": "#FFFFFF",
+                                            "secondaryButtonBorder": "rgba(255,255,255,0.35)",
+                                            "buttonRadius": 12
+                                        }
+                                    },
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            },
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "full",
+                        "contentWidthPreset": "full",
+                        "width": "100%",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "gofly-home-products-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "gofly-home-products",
+                                    "type": "EcommerceProducts",
+                                    "source": "module",
+                                    "moduleKey": "ecommerce",
+                                    "addonKey": "",
+                                    "content": {
+                                        "eyebrow": "New arrivals",
+                                        "title": "Latest products",
+                                        "subtitle": "Fresh picks added to the store.",
+                                        "sort": "latest",
+                                        "category": "",
+                                        "limit": 8,
+                                        "buttonText": "View All Products",
+                                        "buttonLink": "/products"
+                                    },
+                                    "settings": {
+                                        "columnsByDevice": {
+                                            "desktop": 4,
+                                            "tablet": 2,
+                                            "mobile": 1
+                                        },
+                                        "displayMode": "grid",
+                                        "showSliderArrows": true,
+                                        "cardGapByDevice": {
+                                            "desktop": 20,
+                                            "tablet": 16,
+                                            "mobile": 12
+                                        },
+                                        "sectionPaddingByDevice": {
+                                            "desktop": {
+                                                "top": 56,
+                                                "bottom": 56
+                                            },
+                                            "tablet": {
+                                                "top": 48,
+                                                "bottom": 48
+                                            },
+                                            "mobile": {
+                                                "top": 40,
+                                                "bottom": 40
+                                            }
+                                        },
+                                        "headingAlignment": "center",
+                                        "background": {
+                                            "type": "color",
+                                            "color": "transparent"
+                                        }
+                                    },
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            },
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "full",
+                        "contentWidthPreset": "full",
+                        "width": "100%",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "gofly-home-features-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "gofly-home-features",
+                                    "type": "Features",
+                                    "source": "theme",
+                                    "moduleKey": "",
+                                    "addonKey": "",
+                                    "content": {
+                                        "eyebrow": "Why shop with us",
+                                        "title": "Shopping made simple",
+                                        "description": "Everything you need for a smooth order, from checkout to delivery.",
+                                        "features": [
+                                            {
+                                                "icon": "Truck",
+                                                "title": "Fast delivery",
+                                                "description": "Quick dispatch and doorstep delivery across the country."
+                                            },
+                                            {
+                                                "icon": "ShieldCheck",
+                                                "title": "Secure payment",
+                                                "description": "Pay safely online or choose cash on delivery."
+                                            },
+                                            {
+                                                "icon": "RotateCcw",
+                                                "title": "Easy returns",
+                                                "description": "Changed your mind? Return eligible items without hassle."
+                                            }
+                                        ]
+                                    },
+                                    "settings": {
+                                        "background": {
+                                            "type": "color",
+                                            "color": "#FFFFFF"
+                                        },
+                                        "padding": {
+                                            "desktop": {
+                                                "top": "88px",
+                                                "right": "24px",
+                                                "bottom": "88px",
+                                                "left": "24px"
+                                            },
+                                            "tablet": {
+                                                "top": "72px",
+                                                "right": "20px",
+                                                "bottom": "72px",
+                                                "left": "20px"
+                                            },
+                                            "mobile": {
+                                                "top": "56px",
+                                                "right": "16px",
+                                                "bottom": "56px",
+                                                "left": "16px"
+                                            }
+                                        },
+                                        "margin": {
+                                            "desktop": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "tablet": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "mobile": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            }
+                                        },
+                                        "borderStyle": "none",
+                                        "borderColor": "transparent",
+                                        "borderWidth": {
+                                            "desktop": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "tablet": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "mobile": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            }
+                                        },
+                                        "borderRadius": {
+                                            "desktop": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "tablet": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "mobile": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            }
+                                        },
+                                        "opacity": 100,
+                                        "visibility": {
+                                            "desktop": true,
+                                            "tablet": true,
+                                            "mobile": true
+                                        },
+                                        "cssId": "",
+                                        "customClass": "",
+                                        "customCSS": "",
+                                        "themeFeatures": {
+                                            "contentWidth": 1152,
+                                            "columns": {
+                                                "desktop": 3,
+                                                "tablet": 2,
+                                                "mobile": 1
+                                            },
+                                            "gap": 24,
+                                            "cardRadius": 20,
+                                            "eyebrowColor": "#4F46E5",
+                                            "titleColor": "#0B1220",
+                                            "descriptionColor": "#5B6478",
+                                            "cardBackground": "#FFFFFF",
+                                            "cardBorder": "#EEF0F6",
+                                            "cardTitle": "#0B1220",
+                                            "cardText": "#5B6478",
+                                            "iconColor": "#4F46E5",
+                                            "iconBackground": "#EEF2FF"
+                                        }
+                                    },
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            },
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "full",
+                        "contentWidthPreset": "full",
+                        "width": "100%",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "gofly-home-testimonials-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "gofly-home-testimonials",
+                                    "type": "Testimonials",
+                                    "source": "theme",
+                                    "moduleKey": "",
+                                    "addonKey": "",
+                                    "content": {
+                                        "eyebrow": "Reviews",
+                                        "title": "What our customers say",
+                                        "items": [
+                                            {
+                                                "quote": "Ordered on Monday and it arrived on Wednesday, well packed and exactly as shown.",
+                                                "name": "Nusrat Jahan",
+                                                "role": "Verified buyer",
+                                                "rating": 5
+                                            },
+                                            {
+                                                "quote": "Checkout was quick and cash on delivery made it easy. Will order again.",
+                                                "name": "Tanvir Ahmed",
+                                                "role": "Verified buyer",
+                                                "rating": 5
+                                            },
+                                            {
+                                                "quote": "The return process was simple and the support team replied the same day.",
+                                                "name": "Farhana Akter",
+                                                "role": "Verified buyer",
+                                                "rating": 4
+                                            }
+                                        ]
+                                    },
+                                    "settings": {
+                                        "background": {
+                                            "type": "color",
+                                            "color": "#FFFFFF"
+                                        },
+                                        "padding": {
+                                            "desktop": {
+                                                "top": "88px",
+                                                "right": "24px",
+                                                "bottom": "88px",
+                                                "left": "24px"
+                                            },
+                                            "tablet": {
+                                                "top": "72px",
+                                                "right": "20px",
+                                                "bottom": "72px",
+                                                "left": "20px"
+                                            },
+                                            "mobile": {
+                                                "top": "56px",
+                                                "right": "16px",
+                                                "bottom": "56px",
+                                                "left": "16px"
+                                            }
+                                        },
+                                        "margin": {
+                                            "desktop": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "tablet": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "mobile": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            }
+                                        },
+                                        "borderStyle": "none",
+                                        "borderColor": "transparent",
+                                        "borderWidth": {
+                                            "desktop": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "tablet": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "mobile": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            }
+                                        },
+                                        "borderRadius": {
+                                            "desktop": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "tablet": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "mobile": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            }
+                                        },
+                                        "opacity": 100,
+                                        "visibility": {
+                                            "desktop": true,
+                                            "tablet": true,
+                                            "mobile": true
+                                        },
+                                        "cssId": "",
+                                        "customClass": "",
+                                        "customCSS": "",
+                                        "themeTestimonials": {
+                                            "contentWidth": 1152,
+                                            "columns": {
+                                                "desktop": 3,
+                                                "tablet": 2,
+                                                "mobile": 1
+                                            },
+                                            "gap": 24,
+                                            "cardRadius": 20,
+                                            "eyebrowColor": "#4F46E5",
+                                            "titleColor": "#0B1220",
+                                            "cardBackground": "#F6F7FB",
+                                            "cardBorder": "#EEF0F6",
+                                            "quoteColor": "#333B4D",
+                                            "nameColor": "#0B1220",
+                                            "roleColor": "#5B6478",
+                                            "avatarBackground": "#EEF2FF",
+                                            "avatarColor": "#4F46E5"
+                                        }
+                                    },
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

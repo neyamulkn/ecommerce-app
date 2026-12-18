@@ -212,7 +212,7 @@
     </header>
 
     <div class="layout">
-        <nav class="steps" aria-label="Installation progress">
+        <nav class="steps" aria-label="Installation progress" style="grid-template-columns:repeat({{ count($steps) }},minmax(0,1fr))">
             @foreach($steps as $index => $item)
                 <div class="step {{ $step === $item ? 'active' : '' }} {{ $index < $currentIndex ? 'done' : '' }}" @if($step === $item) aria-current="step" @endif>
                     <span class="number">{{ $index < $currentIndex ? '✓' : $index + 1 }}</span>
@@ -239,11 +239,16 @@
                     <div class="welcome-copy">
                         <p class="step-eyebrow">Get started</p>
                         <h2>Welcome to {{ $productName }} Installer</h2>
-                        <p class="muted">Your online store platform is a few simple steps away. We will check your server, verify your license and prepare your site.</p>
+                        <p class="muted">Your online store platform is a few simple steps away. We will check your server{{ ($licenseStep ?? true) ? ', verify your license' : '' }} and prepare your site.</p>
                         <ul class="welcome-benefits">
                             <li>Quick and guided setup</li>
-                            <li>Secure license verification</li>
-                            <li>Licensed modules ready to install</li>
+                            @if($licenseStep ?? true)
+                                <li>Secure license verification</li>
+                                <li>Licensed modules ready to install</li>
+                            @else
+                                <li>Online store ready out of the box</li>
+                                <li>Sample products and pages to explore</li>
+                            @endif
                         </ul>
                     </div>
                     <img class="welcome-art" src="{{ asset('assets/images/installer/travel-welcome.png') }}" alt="Welcome illustration" width="1200" height="1311">
@@ -275,7 +280,7 @@
                             <a class="button secondary" href="{{ route('install.show', ['step' => 'requirements']) }}" title="Check server requirements again">Recheck</a>
                         @endunless
                     </div>
-                    <a class="button js-step-next {{ $requirementsPassed ? '' : 'disabled' }}" href="{{ route('install.show', ['step' => 'authority']) }}" title="Continue to license verification"><span class="button-spinner" aria-hidden="true" hidden></span><span class="button-label">Next</span><svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+                    <a class="button js-step-next {{ $requirementsPassed ? '' : 'disabled' }}" href="{{ route('install.show', ['step' => ($licenseStep ?? true) ? 'authority' : 'configuration']) }}" title="Continue to the next step"><span class="button-spinner" aria-hidden="true" hidden></span><span class="button-label">Next</span><svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
                 </div>
             @elseif($step === 'authority')
                 <div class="section-head">
@@ -404,7 +409,7 @@
                         </div>
                     </div>
                     <div class="actions">
-                        <a class="button secondary button-back" href="{{ route('install.show', ['step' => 'authority']) }}" title="Back to license verification"><svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>Back</a>
+                        <a class="button secondary button-back" href="{{ route('install.show', ['step' => ($licenseStep ?? true) ? 'authority' : 'requirements']) }}" title="Back to the previous step"><svg class="nav-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>Back</a>
                         <button id="configuration-submit" class="button" type="submit" title="Test the database connection and continue">
                             <span class="button-spinner" aria-hidden="true" hidden></span>
                             <span class="button-label">Next</span>

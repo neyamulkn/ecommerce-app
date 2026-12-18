@@ -53,12 +53,12 @@ class LayoutTemplateSeeder extends Seeder
             ['Home', '/'],
             ['About Us', '/about-us'],
             ['Shop', '/products'],
-            ['Track Order', '/track'],
+            ['Track Order', '/account/orders'],
             ['Blog', '/blog'],
             ['Contact Us', '/contact'],
         ], 20);
         $this->ensureDefaultMenu('Customer Service', [
-            ['Track Your Order', '/track'],
+            ['Track Your Order', '/account/orders'],
             ['My Account', '/account'],
             ['Wishlist', '/account/wishlist'],
             ['Shopping Cart', '/cart'],

@@ -1,0 +1,280 @@
+{
+    "slug": "contact",
+    "name": "Contact",
+    "type": "custom",
+    "is_home": false,
+    "is_system": false,
+    "translations": {
+        "en": {
+            "title": "Contact",
+            "meta_title": "Contact",
+            "meta_description": "Get in touch with our customer service team."
+        }
+    },
+    "layouts": {
+        "en": [
+            {
+                "widget_type": "SectionLayout",
+                "content": {
+                    "layout": {
+                        "columns": 1,
+                        "widthMode": "full",
+                        "contentWidthPreset": "full",
+                        "width": "100%",
+                        "gap": 0,
+                        "align": "center"
+                    },
+                    "columns": [
+                        {
+                            "id": "gofly-contact-form-column",
+                            "width": {
+                                "desktop": "100%",
+                                "tablet": "100%",
+                                "mobile": "100%"
+                            },
+                            "widgets": [
+                                {
+                                    "id": "gofly-contact-form",
+                                    "type": "ContactForm",
+                                    "source": "core",
+                                    "moduleKey": "",
+                                    "addonKey": "",
+                                    "content": {
+                                        "title": "Contact us",
+                                        "subtitle": "Questions about a product or an order? Send us a message and we will reply soon.",
+                                        "fields": [
+                                            {
+                                                "id": "name_field",
+                                                "type": "text",
+                                                "label": "Full Name",
+                                                "placeholder": "Enter your full name",
+                                                "required": true,
+                                                "width": 50,
+                                                "options": ""
+                                            },
+                                            {
+                                                "id": "email_field",
+                                                "type": "email",
+                                                "label": "Email",
+                                                "placeholder": "you@example.com",
+                                                "required": true,
+                                                "width": 50,
+                                                "options": ""
+                                            },
+                                            {
+                                                "id": "phone_field",
+                                                "type": "tel",
+                                                "label": "Phone",
+                                                "placeholder": "Enter your phone number",
+                                                "required": false,
+                                                "width": 50,
+                                                "options": ""
+                                            },
+                                            {
+                                                "id": "subject_field",
+                                                "type": "text",
+                                                "label": "Subject",
+                                                "placeholder": "How can we help?",
+                                                "required": false,
+                                                "width": 50,
+                                                "options": ""
+                                            },
+                                            {
+                                                "id": "message_field",
+                                                "type": "textarea",
+                                                "label": "Message",
+                                                "placeholder": "Write your message...",
+                                                "required": true,
+                                                "width": 100,
+                                                "options": ""
+                                            }
+                                        ],
+                                        "submitText": "Send Message",
+                                        "successMessage": "Thanks! Your message has been sent.",
+                                        "privacyNote": "Your details are kept private and secure.",
+                                        "submitAction": "store",
+                                        "crmLeadHandling": "default",
+                                        "recipientEmail": "",
+                                        "emailSubject": "New Website Enquiry"
+                                    },
+                                    "settings": {
+                                        "textControl": {
+                                            "color": "#374151"
+                                        },
+                                        "padding": {
+                                            "desktop": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "tablet": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "mobile": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            }
+                                        },
+                                        "margin": {
+                                            "desktop": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "tablet": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            },
+                                            "mobile": {
+                                                "top": "0px",
+                                                "right": "0px",
+                                                "bottom": "0px",
+                                                "left": "0px"
+                                            }
+                                        },
+                                        "formMaxWidth": 760,
+                                        "formAlign": "center",
+                                        "panelPaddingByDevice": {
+                                            "desktop": 24,
+                                            "tablet": 22,
+                                            "mobile": 18
+                                        },
+                                        "panelRadius": 20,
+                                        "panelShadow": "soft",
+                                        "panelBg": "#ffffff",
+                                        "panelBorderColor": "#e5e7eb",
+                                        "headingAlign": "left",
+                                        "titleSizeByDevice": {
+                                            "desktop": 24,
+                                            "tablet": 23,
+                                            "mobile": 22
+                                        },
+                                        "subtitleSizeByDevice": {
+                                            "desktop": 14,
+                                            "tablet": 14,
+                                            "mobile": 13
+                                        },
+                                        "titleColor": "#111827",
+                                        "subtitleColor": "#6b7280",
+                                        "fieldGap": 16,
+                                        "inputHeight": 48,
+                                        "textareaHeight": 120,
+                                        "radius": 10,
+                                        "labelSize": 13,
+                                        "inputTextSize": 14,
+                                        "buttonAlign": "center",
+                                        "buttonWidthMode": "full",
+                                        "buttonWidth": 220,
+                                        "buttonHeight": 48,
+                                        "buttonRadius": 10,
+                                        "buttonFontSize": 14,
+                                        "labelColor": "#374151",
+                                        "textColor": "#111827",
+                                        "placeholderColor": "#9ca3af",
+                                        "inputBg": "#ffffff",
+                                        "inputBorderColor": "#d1d5db",
+                                        "focusColor": "#2563eb",
+                                        "requiredColor": "#ef4444",
+                                        "buttonBg": "#2563eb",
+                                        "buttonHoverBg": "#1d4ed8",
+                                        "buttonTextColor": "#ffffff",
+                                        "privacyNoteColor": "#64748b",
+                                        "privacyNoteSize": 12,
+                                        "privacyNoteGap": 10,
+                                        "background": {
+                                            "type": "color",
+                                            "color": "transparent"
+                                        }
+                                    },
+                                    "isActive": true
+                                }
+                            ],
+                            "settings": {
+                                "horizontalAlign": {
+                                    "desktop": "stretch",
+                                    "tablet": "stretch",
+                                    "mobile": "stretch"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "settings": {
+                    "background": {
+                        "type": "color",
+                        "color": "transparent"
+                    },
+                    "padding": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "margin": {
+                        "desktop": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "tablet": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        },
+                        "mobile": {
+                            "top": "0px",
+                            "right": "0px",
+                            "bottom": "0px",
+                            "left": "0px"
+                        }
+                    },
+                    "borderRadius": {
+                        "desktop": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "tablet": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        },
+                        "mobile": {
+                            "topLeft": "0px",
+                            "topRight": "0px",
+                            "bottomRight": "0px",
+                            "bottomLeft": "0px"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

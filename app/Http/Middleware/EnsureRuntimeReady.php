@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Support\Runtime\CertificateVerifier;
+use App\Support\Runtime\LocalInstallMode;
 use App\Support\Runtime\RuntimeAccess;
 use App\Support\Runtime\RuntimeHeartbeat;
 use App\Support\Runtime\RuntimeState;
@@ -38,6 +39,11 @@ class EnsureRuntimeReady
 
         if (($state['status'] ?? null) !== 'installed') {
             return $this->setupRequiredResponse($request);
+        }
+
+        // Local development without a license: no certificate or heartbeat to check.
+        if (LocalInstallMode::enabled()) {
+            return $next($request);
         }
 
         $accessUsable = $this->access->isUsable($state, $request);

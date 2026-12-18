@@ -2,11 +2,13 @@
 
 namespace App\Services\Installation;
 
+use App\Services\Modules\ModuleDiscoveryService;
 use App\Services\Packages\PackageDemoDataService;
 use App\Services\Theme\InstallThemeActivator;
 use App\Support\Runtime\AuthorityClient;
 use App\Support\Runtime\AuthorityRejectedException;
 use App\Support\Runtime\CertificateVerifier;
+use App\Support\Runtime\LocalInstallMode;
 use App\Support\Runtime\RuntimeAccess;
 use App\Support\Runtime\RuntimePackageCatalog;
 use App\Support\Runtime\RuntimePackageInstaller;
@@ -18,6 +20,9 @@ use Throwable;
 
 class InstallationService
 {
+    /** The theme a local install (no license catalog) starts on. */
+    private const LOCAL_THEME = 'gofly';
+
     public function __construct(
         private readonly RuntimeState $state,
         private readonly CertificateVerifier $verifier,
@@ -28,6 +33,7 @@ class InstallationService
         private readonly PackageDemoDataService $demoData,
         private readonly AuthorityClient $authority,
         private readonly InstallThemeActivator $installTheme,
+        private readonly ModuleDiscoveryService $modules,
     ) {}
 
     public function finalize(array $admin, string $domain): void
@@ -38,9 +44,10 @@ class InstallationService
             throw new RuntimeException('Application configuration must be completed first.');
         }
 
+        $localInstall = LocalInstallMode::enabled();
         $certificate = (string) ($state['certificate'] ?? '');
         $signature = (string) ($state['signature'] ?? '');
-        $certificatePayload = $this->verifier->verify(
+        $certificatePayload = $localInstall ? [] : $this->verifier->verify(
             $certificate,
             $signature,
             $domain,
@@ -59,7 +66,11 @@ class InstallationService
             $catalogUnavailable = false;
 
             try {
-                $catalog = $this->catalog->get($domain, true);
+                // A local install has no license catalog: it starts on the bundled theme, and
+                // further modules are installed from Module Manager.
+                $catalog = $localInstall
+                    ? ['modules' => [], 'addons' => [], 'install_theme' => self::LOCAL_THEME]
+                    : $this->catalog->get($domain, true);
             } catch (AuthorityRejectedException $exception) {
                 throw $exception;
             } catch (Throwable $exception) {
@@ -91,7 +102,10 @@ class InstallationService
             }
 
             if ($admin['include_demo_data'] ?? false) {
-                array_push($skippedPackages, ...$this->seedDemoData($installedPackages));
+                array_push($skippedPackages, ...$this->seedDemoData([
+                    ...$this->requiredModules(),
+                    ...$installedPackages,
+                ]));
             }
 
             // Last, so the theme sees every installed module (its adapters) and adds its demo menus and pages.
@@ -111,12 +125,9 @@ class InstallationService
                 'packages' => array_values($certificatePayload['packages'] ?? []),
                 'installed_packages' => $installedPackages,
                 'skipped_packages' => $skippedPackages,
-                'validation' => $this->access->snapshot(
-                    $certificatePayload,
-                    $certificate,
-                    $signature,
-                    $domain,
-                ),
+                'validation' => $localInstall
+                    ? ['status' => 'local', 'valid_until' => 0]
+                    : $this->access->snapshot($certificatePayload, $certificate, $signature, $domain),
                 'heartbeat' => [
                     'last_success_at' => $now,
                     'last_attempt_at' => $now,
@@ -126,10 +137,12 @@ class InstallationService
                 ],
             ]);
 
-            try {
-                $this->authority->installationCompleted($this->state->read(), $domain, $admin);
-            } catch (Throwable $exception) {
-                report($exception);
+            if (! $localInstall) {
+                try {
+                    $this->authority->installationCompleted($this->state->read(), $domain, $admin);
+                } catch (Throwable $exception) {
+                    report($exception);
+                }
             }
         } finally {
             if (is_resource($lock)) {
@@ -232,6 +245,20 @@ class InstallationService
         }
 
         return $skipped;
+    }
+
+    /**
+     * Required modules (Ecommerce) are installed by the database seeders, not from the catalog,
+     * so their sample data is offered here too.
+     *
+     * @return list<array{type: string, slug: string, version: string}>
+     */
+    private function requiredModules(): array
+    {
+        return array_map(
+            fn (string $slug): array => ['type' => 'module', 'slug' => $slug, 'version' => ''],
+            $this->modules->requiredSlugs(),
+        );
     }
 
     private function callArtisan(string $command, array $arguments = []): void
