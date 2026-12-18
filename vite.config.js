@@ -126,9 +126,8 @@ export default defineConfig({
                         return "vendor-radix-core";
                     }
 
-                    if (normalizedId.includes("/node_modules/lucide-react/")) {
-                        return "vendor-lucide";
-                    }
+                    // lucide-react is left to Rollup on purpose: one shared icon file would make the storefront
+                    // download every admin icon too. Each page now gets only the icons it uses.
 
                     if (normalizedId.includes("/node_modules/@tabler/icons-react/")) {
                         return "vendor-tabler-icons";

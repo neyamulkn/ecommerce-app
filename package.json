@@ -3,7 +3,8 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
+        "build": "vite build && node resources/js/build-tools/storefront-budget.mjs",
+        "build:budget": "node resources/js/build-tools/storefront-budget.mjs",
         "build:packages": "node resources/js/build-packages/build-runtime-packages.mjs",
         "build:module": "node resources/js/build-packages/build-runtime-packages.mjs --module",
         "build:addon": "node resources/js/build-packages/build-runtime-packages.mjs --addon",

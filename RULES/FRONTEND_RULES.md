@@ -65,6 +65,17 @@ Follow existing implementations from Ecommerce and CRM modules.
 * Use page-level loading skeletons.
 * Avoid unnecessary state updates.
 
+### Storefront speed
+
+Most shoppers are on phones, so the public storefront has a size budget.
+
+* `npm run build` ends with `resources/js/build-tools/storefront-budget.mjs`. It fails when the storefront's first-load JS or CSS (gzip) passes its limit, and lists the biggest files. Fix the import; raise a limit only on purpose.
+* Add every storefront and customer-portal page to its routes with `lazy(() => import(...))`.
+* Do not import heavy libraries (editors, charts, sanitizers, date pickers, admin tables) into code every page loads: the header, footer, layouts, product card, `frontendSharedModules.js`. Load them lazily where they are used.
+* Do not force a library into one shared chunk in `vite.config.js` `manualChunks` if the admin uses much more of it than the storefront (for example `lucide-react`): the storefront would download the admin's part too.
+* The storefront has its own Tailwind build (`resources/js/frontend/assets/styles/storefront.css`, sources in `tailwind.storefront.config.cjs`). Put storefront code in a folder that config scans (`resources/js/frontend`, `customer-portal`, `shared`, `components`, `themes`, or a module's `Resources/js/frontend`, `customer-portal`, `components`, `shared`); otherwise its styles are missing on the live site without any build error.
+* Show local product and content images with `responsiveImageProps()` from `@/shared/responsiveImage`, with `sizes` set to the width the image is shown at, so phones get small WebP copies.
+
 ## Themes and Page-Builder Widgets
 
 * Before changing a theme or widget, read [Frontend Widget Guide](../ai/skills/frontend_widgets.md).
