@@ -251,7 +251,7 @@
                             @endif
                         </ul>
                     </div>
-                    <img class="welcome-art" src="{{ asset('assets/images/installer/travel-welcome.png') }}" alt="Welcome illustration" width="1200" height="1311">
+                    <img class="welcome-art" src="{{ asset('assets/images/installer/store-welcome.svg') }}" alt="Online store illustration" width="600" height="640">
                 </div>
                 <div class="actions">
                     <span class="action-note">Set up your online store with confidence.</span>
