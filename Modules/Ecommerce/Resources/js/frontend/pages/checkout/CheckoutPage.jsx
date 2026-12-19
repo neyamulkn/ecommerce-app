@@ -18,6 +18,7 @@ import { ecommerceStorefrontService } from "../../services/ecommerceStorefrontSe
 import { productImageUrl } from "../../utils/storefrontProduct";
 import BundleItemSummary from "../../../components/bundles/BundleItemSummary";
 import { responsiveImageProps } from "@/shared/responsiveImage";
+import { codReasonText, isUsableMethod } from "../../utils/cashOnDelivery";
 import DeliveryAreaPicker from "../../components/delivery/DeliveryAreaPicker";
 import DeliveryDays from "../../components/delivery/DeliveryDays";
 import useDeliveryArea, { rememberDeliveryArea } from "../../hooks/useDeliveryArea";
@@ -67,7 +68,7 @@ export default function CheckoutPage() {
         }));
         try {
             const { data } = await ecommerceStorefrontService.checkout({
-                payment_method: method,
+                payment_method: method || undefined,
             });
             if (refreshId === paymentRefreshId.current) {
                 setCheckout(data.data.session);
@@ -111,11 +112,23 @@ export default function CheckoutPage() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [checkout, areasLoaded]);
 
+    // Cash on delivery can stop being possible (another area, a bigger total): move to a method that still works.
+    useEffect(() => {
+        const selected = checkout?.payment_methods.find((method) => method.key === form.payment_method);
+        if (selected && !isUsableMethod(selected)) {
+            selectPaymentMethod(checkout.payment_methods.find(isUsableMethod)?.key || "");
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [checkout, form.payment_method]);
+
     const applyCoupon = async (code) => {
         setCouponBusy(true);
         setCouponError("");
         try {
-            const { data } = await ecommerceStorefrontService.applyCoupon(code);
+            const { data } = await ecommerceStorefrontService.applyCoupon({
+                code,
+                payment_method: form.payment_method || null,
+            });
             setCheckout(data.data.session);
             setCouponCode("");
         } catch (requestError) {
@@ -130,7 +143,7 @@ export default function CheckoutPage() {
             .checkout()
             .then(async ({ data }) => {
                 let session = data.data.session;
-                const defaultPaymentMethod = session.payment_methods[0]?.key || "";
+                const defaultPaymentMethod = session.payment_methods.find(isUsableMethod)?.key || "";
                 if (defaultPaymentMethod) {
                     const refreshed = await ecommerceStorefrontService.checkout({
                         payment_method: defaultPaymentMethod,
@@ -171,6 +184,15 @@ export default function CheckoutPage() {
             shipping_address: { ...current.shipping_address, [key]: value },
         }));
 
+    const fullTotal = Number(checkout?.grand_total || 0);
+    const codFee = Number(checkout?.payment_fee || 0);
+    const storeCredit = form.apply_store_credit ? Number(checkout?.store_credit?.balance || 0) : 0;
+    // Nothing is collected at the door when Store Credit pays for everything, so that charge goes away.
+    const paidWithCredit = storeCredit > 0 && storeCredit >= Number((fullTotal - codFee).toFixed(2));
+    const paymentFee = paidWithCredit ? 0 : codFee;
+    const grandTotal = Number((fullTotal - codFee + paymentFee).toFixed(2));
+    const storeCreditApplied = Math.min(storeCredit, grandTotal);
+
     const placeOrder = async (event) => {
         event.preventDefault();
         setSubmitting(true);
@@ -178,7 +200,7 @@ export default function CheckoutPage() {
         try {
             const response = await ecommerceStorefrontService.placeOrder({
                 ...form,
-                expected_grand_total: checkout.grand_total,
+                expected_grand_total: grandTotal,
             });
             setOrder(response.data.data.order);
             ecommerceStorefrontService.clearCheckout();
@@ -190,6 +212,7 @@ export default function CheckoutPage() {
             if (
                 requestError?.response?.data?.errors?.items ||
                 requestError?.response?.data?.errors?.pricing ||
+                requestError?.response?.data?.errors?.payment_method ||
                 requestError?.response?.data?.errors?.["shipping_address.location_id"]
             ) {
                 try {
@@ -293,13 +316,11 @@ export default function CheckoutPage() {
     const selectedPaymentMethod = checkout.payment_methods.find(
         (method) => method.key === form.payment_method
     );
-    const storeCreditApplied = form.apply_store_credit
-        ? Math.min(Number(checkout.store_credit?.balance || 0), Number(checkout.grand_total || 0))
-        : 0;
     const usesAreas = Boolean(checkout.delivery?.enabled) && countries.length > 0;
     const needsArea = usesAreas && checkout.delivery.status === "needs_area";
     const parcels = checkout.delivery?.parcels || [];
-    const remainingTotal = Math.max(0, Number(checkout.grand_total || 0) - storeCreditApplied);
+    const remainingTotal = Math.max(0, grandTotal - storeCreditApplied);
+    const codAdvance = Math.min(Number(selectedPaymentMethod?.cod?.advance || 0), remainingTotal);
 
     return (
         <main className="min-h-screen bg-slate-50 pb-32 text-slate-900 lg:pb-20">
@@ -503,26 +524,29 @@ export default function CheckoutPage() {
                                             </div>
                                         ) : null}
                                         {checkout.payment_methods.map((method) => {
-                                            const note =
-                                                method.type === "cash"
+                                            const usable = isUsableMethod(method);
+                                            const note = !usable
+                                                ? codReasonText(t, method.cod.reason, checkout.currency)
+                                                : method.type === "cash"
                                                     ? t("Pay when your order arrives.")
                                                     : t("Payment instructions are provided after ordering.");
                                             return (
                                                 <label
                                                     key={method.key}
-                                                    className={`flex cursor-pointer gap-3 rounded-2xl border p-4 ${form.payment_method === method.key ? "border-blue-500 bg-blue-50" : "border-slate-200"}`}
+                                                    className={`flex gap-3 rounded-2xl border p-4 ${usable ? "cursor-pointer" : "cursor-not-allowed bg-slate-50"} ${form.payment_method === method.key ? "border-blue-500 bg-blue-50" : "border-slate-200"}`}
                                                 >
                                                     <input
                                                         type="radio"
                                                         name="payment_method"
+                                                        disabled={!usable}
                                                         checked={form.payment_method === method.key}
                                                         onChange={() =>
                                                             selectPaymentMethod(method.key)
                                                         }
                                                         className="mt-1 h-4 w-4 text-blue-600"
                                                     />
-                                                    <span>
-                                                        <strong className="block">
+                                                    <span className="min-w-0 flex-1">
+                                                        <strong className={`block ${usable ? "" : "text-slate-500"}`}>
                                                             {method.type === "cash"
                                                                 ? t("Cash on delivery")
                                                                 : method.name}
@@ -531,6 +555,11 @@ export default function CheckoutPage() {
                                                             {note}
                                                         </span>
                                                     </span>
+                                                    {method.cod?.fee > 0 ? (
+                                                        <span className="shrink-0 text-sm font-semibold text-slate-700">
+                                                            +{formatCurrency(method.cod.fee, checkout.currency)}
+                                                        </span>
+                                                    ) : null}
                                                 </label>
                                             );
                                         })}
@@ -539,6 +568,14 @@ export default function CheckoutPage() {
                                                 selectedPaymentMethod.requires_reference ||
                                                 selectedPaymentMethod.allows_proof) && (
                                                 <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-4 sm:p-5">
+                                                    {codAdvance > 0 ? (
+                                                        <p className="mb-4 text-sm font-semibold text-slate-800">
+                                                            {t("Pay {advance} now and {rest} when your order arrives.", {
+                                                                advance: formatCurrency(codAdvance, checkout.currency),
+                                                                rest: formatCurrency(remainingTotal - codAdvance, checkout.currency),
+                                                            })}
+                                                        </p>
+                                                    ) : null}
                                                     {selectedPaymentMethod.instructions && (
                                                         <div className="mb-4 whitespace-pre-line rounded-xl bg-white p-4 text-sm leading-6 text-slate-700">
                                                             {selectedPaymentMethod.instructions}
@@ -778,6 +815,13 @@ export default function CheckoutPage() {
                                         </li>
                                     ))}
                                 </ul>
+                            ) : null}
+                            {paymentFee > 0 ? (
+                                <TotalRow
+                                    label={t("Cash on delivery charge")}
+                                    value={paymentFee}
+                                    currency={checkout.currency}
+                                />
                             ) : null}
                             {storeCreditApplied > 0 ? (
                                 <TotalRow

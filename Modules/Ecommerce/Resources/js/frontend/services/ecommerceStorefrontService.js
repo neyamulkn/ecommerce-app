@@ -73,7 +73,7 @@ export const ecommerceStorefrontService = {
         api.patch("/ecommerce/checkout/area", payload, tokenConfig(CHECKOUT_TOKEN_KEY)),
     deliveryAreas: () => api.get("/ecommerce/shipping/areas"),
     shippingQuote: (payload) => api.post("/ecommerce/shipping/quote", payload, tokenConfig(CART_TOKEN_KEY)),
-    applyCoupon: (code) => api.patch("/ecommerce/checkout/coupon", { code }, tokenConfig(CHECKOUT_TOKEN_KEY)),
+    applyCoupon: (payload) => api.patch("/ecommerce/checkout/coupon", payload, tokenConfig(CHECKOUT_TOKEN_KEY)),
     placeOrder: (payload) =>
         api.post(
             "/ecommerce/checkout/place-order",

@@ -213,6 +213,12 @@ export default function CustomerOrderDetails() {
                                 label="Shipping"
                                 value={money(order.shipping_total, order.currency)}
                             />
+                            {Number(order.payment_fee) > 0 ? (
+                                <InfoRow
+                                    label="Cash on delivery charge"
+                                    value={money(order.payment_fee, order.currency)}
+                                />
+                            ) : null}
                             <InfoRow label="Tax" value={money(order.tax_total, order.currency)} />
                             <div className="flex justify-between border-t border-slate-100 pt-4 text-base">
                                 <dt className="font-bold text-slate-900">Total</dt>

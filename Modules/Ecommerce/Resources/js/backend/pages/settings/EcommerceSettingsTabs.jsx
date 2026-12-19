@@ -1,4 +1,4 @@
-import { LayoutGrid, Save, RotateCcw, Settings2, ShieldCheck, ShoppingCart } from "lucide-react";
+import { Banknote, LayoutGrid, Save, RotateCcw, Settings2, ShieldCheck, ShoppingCart } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import useCan from "@backend/hooks/useCan";
@@ -6,6 +6,7 @@ import { toastNotify } from "@backend/utils/toast";
 
 import { ecommerceSettingsService } from "../../services/ecommerceSettingsService";
 import { NumberField, SettingCard, Toggle } from "./components/EcommerceSettingControls";
+import CashOnDeliverySettings from "./components/CashOnDeliverySettings";
 import OrderWorkflowSettings from "./components/OrderWorkflowSettings";
 import ProductCardSettings from "./components/ProductCardSettings";
 
@@ -15,6 +16,12 @@ const tabs = [
         label: "Orders & checkout",
         description: "Checkout, approval and payment flow.",
         icon: ShoppingCart,
+    },
+    {
+        id: "cod",
+        label: "Cash on delivery",
+        description: "Charge, limits and advance payment.",
+        icon: Banknote,
     },
     {
         id: "returns",
@@ -101,8 +108,8 @@ export default function EcommerceSettingsTabs() {
                 )}
             </header>
 
-            <div className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[260px_minmax(0,1fr)]">
-                <nav className="border-b border-slate-200 p-3 lg:border-b-0 lg:border-r">
+            <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[260px_minmax(0,1fr)]">
+                <nav className="min-w-0 border-b border-slate-200 p-3 lg:border-b-0 lg:border-r">
                     <div className="flex gap-2 overflow-x-auto lg:flex-col">
                         {tabs.map((tab) => (
                             <TabButton
@@ -140,6 +147,13 @@ export default function EcommerceSettingsTabs() {
                         )}
                         {activeTab === "product_card" && (
                             <ProductCardSettings
+                                settings={settings}
+                                canEdit={canEdit}
+                                updateSection={updateSection}
+                            />
+                        )}
+                        {activeTab === "cod" && (
+                            <CashOnDeliverySettings
                                 settings={settings}
                                 canEdit={canEdit}
                                 updateSection={updateSection}

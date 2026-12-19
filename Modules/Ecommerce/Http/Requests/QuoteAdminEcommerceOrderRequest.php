@@ -4,6 +4,7 @@ namespace Modules\Ecommerce\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Modules\Ecommerce\Models\EcommerceOrder;
 
 class QuoteAdminEcommerceOrderRequest extends FormRequest
 {
@@ -29,6 +30,8 @@ class QuoteAdminEcommerceOrderRequest extends FormRequest
             'shipping_address.country' => ['nullable', 'string', 'max:100'],
             'shipping_total' => ['required', 'numeric', 'min:0', 'max:999999999999.99'],
             'tax_total' => ['nullable', 'numeric', 'min:0', 'max:999999999999.99'],
+            'payment_mode' => ['sometimes', Rule::in(EcommerceOrder::PAYMENT_MODES)],
+            'payment_fee' => ['nullable', 'numeric', 'min:0', 'max:999999999999.99'],
             'received_amount' => ['nullable', 'numeric', 'min:0', 'max:999999999999.99'],
         ];
     }

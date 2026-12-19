@@ -81,6 +81,7 @@ const emptyProduct = {
     hs_code: "",
     contains_battery: false,
     is_fragile: false,
+    cod_allowed: true,
     warranty_profile: "none",
     return_profile: "store-default",
     cancellation_policy: "standard",
@@ -831,6 +832,16 @@ export default function EcommerceProductForm({
                                         }
                                     />{" "}
                                     Fragile item
+                                </label>
+                                <label className="flex items-center gap-2">
+                                    <input
+                                        type="checkbox"
+                                        checked={form.cod_allowed !== false}
+                                        onChange={(event) =>
+                                            updateField("cod_allowed", event.target.checked)
+                                        }
+                                    />{" "}
+                                    Allow cash on delivery
                                 </label>
                             </div>
                         </FormSection>

@@ -60,6 +60,10 @@ class EcommerceCheckoutController extends Controller
 
     public function coupon(ApplyEcommerceCouponRequest $request): JsonResponse
     {
-        return response()->json(['success' => true, 'data' => $this->checkout->applyCoupon($request, $request->validated('code'))]);
+        return response()->json(['success' => true, 'data' => $this->checkout->applyCoupon(
+            $request,
+            $request->validated('code'),
+            $request->validated('payment_method'),
+        )]);
     }
 }

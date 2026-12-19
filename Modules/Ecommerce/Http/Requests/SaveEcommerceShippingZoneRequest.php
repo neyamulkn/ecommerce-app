@@ -21,6 +21,7 @@ class SaveEcommerceShippingZoneRequest extends FormRequest
             'free_over' => ['nullable', 'numeric', 'min:0', 'max:99999999'],
             'min_days' => ['nullable', 'integer', 'min:0', 'max:365'],
             'max_days' => ['nullable', 'integer', 'min:0', 'max:365', 'gte:min_days'],
+            'cod_allowed' => ['sometimes', 'boolean'],
             'is_fallback' => ['required', 'boolean'],
             'is_active' => ['required', 'boolean'],
             'sort_order' => ['sometimes', 'integer', 'min:0', 'max:9999'],

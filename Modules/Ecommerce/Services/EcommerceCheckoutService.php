@@ -4,6 +4,7 @@ namespace Modules\Ecommerce\Services;
 
 use App\Models\Customer;
 use App\Models\Location;
+use App\Models\PaymentMethod;
 use App\Services\AttachmentRegistryService;
 use App\Services\CurrencyService;
 use App\Services\Invoice\InvoiceManager;
@@ -40,6 +41,7 @@ class EcommerceCheckoutService
         private readonly CurrencyService $currencies,
         private readonly EcommerceCouponService $coupons,
         private readonly EcommerceShippingCalculator $shipping,
+        private readonly EcommerceCodService $cod,
         private readonly EcommerceShippingZoneService $shippingZones,
     ) {}
 
@@ -227,7 +229,8 @@ class EcommerceCheckoutService
             'shipping_charge' => $delivery['charges'][$item['id']]['total'] ?? 0,
             'shipping_fixed' => $delivery['charges'][$item['id']]['fixed'] ?? 0,
         ]);
-        $paymentMethods = $this->settings->checkoutPaymentMethods();
+        $paymentMethods = $this->settings->checkoutPaymentMethods()
+            ->reject(fn (PaymentMethod $method): bool => $this->cod->isCod($method) && ! $this->cod->enabled());
         $eligiblePaymentMethod = $paymentMethods->contains('key', $selectedPaymentMethod)
             ? $selectedPaymentMethod
             : null;
@@ -298,6 +301,19 @@ class EcommerceCheckoutService
         $shippingShares = OrderShipping::spread($shipping, $items->pluck('shipping_charge', 'id')->all());
         $items = $items->map(fn (array $item): array => [...$item, 'shipping_total' => $shippingShares[$item['id']] ?? 0]);
         $grandTotal = max(0, round($subtotal - $discount + $shipping, 2));
+        $cod = $paymentMethods->contains(fn (PaymentMethod $method): bool => $this->cod->isCod($method))
+            ? $this->cod->offer(
+                $session->items->pluck('product')->filter(),
+                $grandTotal,
+                $shipping,
+                $areaId,
+                $customer,
+                data_get($session->contact, 'phone'),
+            )
+            : null;
+        $codSelected = $this->cod->isCod($paymentMethods->firstWhere('key', $eligiblePaymentMethod));
+        $paymentFee = $codSelected ? $cod['fee'] : 0.0;
+        $grandTotal = round($grandTotal + $paymentFee, 2);
 
         return [
             'checkout_token' => $rawToken,
@@ -321,8 +337,12 @@ class EcommerceCheckoutService
                         'name' => $method->name,
                         'logo' => $method->logo,
                         'type' => data_get($method->configuration, 'type', 'other'),
-                        'instructions' => data_get($method->configuration, 'checkout_instructions'),
-                        'requires_reference' => (bool) data_get($method->configuration, 'requires_checkout_reference', false),
+                        'instructions' => $this->needsAdvance($method, $cod)
+                            ? $this->cod->advanceInstructions()
+                            : data_get($method->configuration, 'checkout_instructions'),
+                        'requires_reference' => $this->needsAdvance($method, $cod)
+                            || (bool) data_get($method->configuration, 'requires_checkout_reference', false),
+                        'cod' => $this->cod->isCod($method) ? $cod : null,
                         'allows_proof' => (bool) data_get($method->configuration, 'allows_checkout_proof', false),
                     ])->values(),
                 'store_credit' => [
@@ -337,11 +357,12 @@ class EcommerceCheckoutService
                 'coupon_error' => $couponError,
                 'discount_total' => number_format($discount, 2, '.', ''),
                 'shipping_total' => number_format($shipping, 2, '.', ''),
+                'payment_fee' => number_format($paymentFee, 2, '.', ''),
                 'tax_total' => '0.00',
                 'grand_total' => number_format($grandTotal, 2, '.', ''),
                 'can_place_order' => $items->isNotEmpty()
                     && ! $couponError
-                    && ($paymentMethods->isNotEmpty() || $storeCreditBalance + 0.001 >= $grandTotal)
+                    && ($paymentMethods->contains(fn (PaymentMethod $method): bool => ! $this->cod->isCod($method) || $cod['available']) || $storeCreditBalance + 0.001 >= $grandTotal)
                     && $items->every(fn (array $item): bool => $item['can_purchase'] && $item['in_stock']),
                 'expires_at' => $session->expires_at,
             ],
@@ -428,6 +449,7 @@ class EcommerceCheckoutService
 
             // The area sent with the order decides the charge, whatever the session held before.
             $lockedSession->shipping_address = $data['shipping_address'] ?? null;
+            $lockedSession->contact = $data['contact'];
             $summary = $this->summary(
                 $lockedSession,
                 $request,
@@ -444,6 +466,23 @@ class EcommerceCheckoutService
                     ...($data['shipping_address'] ?? []),
                     ...$this->shippingZones->addressParts($summary['delivery']['area_id']),
                 ];
+            }
+            $codOffer = collect($summary['payment_methods'])->firstWhere('key', $paymentMethod?->key)['cod'] ?? null;
+            $totalWithoutFee = round((float) $summary['grand_total'] - (float) $summary['payment_fee'], 2);
+            if ($codOffer && ($data['apply_store_credit'] ?? false)
+                && (float) data_get($summary, 'store_credit.balance', 0) + 0.001 >= $totalWithoutFee) {
+                // Store Credit pays for everything, so nothing is left to collect at the door.
+                $codOffer = null;
+                $summary['payment_fee'] = '0.00';
+                $summary['grand_total'] = number_format($totalWithoutFee, 2, '.', '');
+            }
+            if ($paymentMethod && $this->cod->isCod($paymentMethod) && ! $this->cod->enabled()) {
+                throw ValidationException::withMessages(['payment_method' => 'Select an available payment method.']);
+            }
+            if ($codOffer && ! $codOffer['available']) {
+                throw ValidationException::withMessages([
+                    'payment_method' => EcommerceCodService::METHOD_NAME.': '.$this->cod->explain($codOffer['reason'], $summary['currency']),
+                ]);
             }
             if (! $summary['can_place_order']) {
                 throw ValidationException::withMessages(['items' => 'One or more products cannot be purchased.']);
@@ -471,6 +510,14 @@ class EcommerceCheckoutService
                     'payment_method' => 'Select a payment method for the remaining balance.',
                 ]);
             }
+            $codAdvance = $codOffer ? min($codOffer['advance'], $remainingTotal) : 0.0;
+            if ($codAdvance > 0 && blank($data['payment_reference'] ?? null)) {
+                throw ValidationException::withMessages([
+                    'payment_reference' => 'Enter the transaction number of your advance payment.',
+                ]);
+            }
+            $requiresPaymentSubmission = $requiresPaymentSubmission || $codAdvance > 0;
+            $paymentMethodName = $codOffer ? EcommerceCodService::METHOD_NAME : $paymentMethod?->name;
 
             $order = EcommerceOrder::create([
                 'order_number' => 'EC-'.now()->format('Ymd').'-'.Str::upper(Str::random(8)),
@@ -488,6 +535,7 @@ class EcommerceCheckoutService
                 'subtotal' => $summary['subtotal'],
                 'discount_total' => $summary['discount_total'],
                 'shipping_total' => $summary['shipping_total'],
+                'payment_fee' => $summary['payment_fee'],
                 'tax_total' => $summary['tax_total'],
                 'grand_total' => $summary['grand_total'],
                 'order_status' => $this->orderApproval->initialStatus(
@@ -504,8 +552,13 @@ class EcommerceCheckoutService
                         ...array_diff_key($summary['delivery'], ['enabled' => true, 'status' => true]),
                         'paid_to_sellers' => $this->shipping->sellersReceiveCharges(),
                     ] : null,
-                    'payment_method_name' => $remainingTotal > 0 ? $paymentMethod?->name : 'Store Credit',
+                    'payment_method_name' => $remainingTotal > 0 ? $paymentMethodName : 'Store Credit',
                     'payment_method_type' => $remainingTotal > 0 ? $paymentType : 'store_credit',
+                    ...($codOffer ? ['cod' => [
+                        'fee' => (float) $summary['payment_fee'],
+                        'fee_type' => $this->settings->value('cod.fee_type'),
+                        'advance' => $codAdvance,
+                    ]] : []),
                     'store_credit_applied' => number_format($storeCreditAmount, 2, '.', ''),
                     'payment_submission' => $remainingTotal > 0 && $requiresPaymentSubmission ? [
                         'status' => $hasSubmittedPaymentDetails
@@ -680,13 +733,13 @@ class EcommerceCheckoutService
         return $this->orderResponse($order);
     }
 
-    public function applyCoupon(Request $request, ?string $code): array
+    public function applyCoupon(Request $request, ?string $code, ?string $paymentMethod = null): array
     {
-        return DB::transaction(function () use ($request, $code): array {
+        return DB::transaction(function () use ($request, $code, $paymentMethod): array {
             [$session, $token] = $this->resolveSession($request);
             $session = EcommerceCheckoutSession::query()->lockForUpdate()->findOrFail($session->id);
             $session->coupon_code = filled($code) ? strtoupper(trim($code)) : null;
-            $summary = $this->summary($session, $request, $token);
+            $summary = $this->summary($session, $request, $token, selectedPaymentMethod: $paymentMethod);
             $session->save();
 
             return $summary;
@@ -700,6 +753,11 @@ class EcommerceCheckoutService
         $session->update(['shipping_address' => ['location_id' => $locationId]]);
 
         return $this->summary($session, $request, $token, strictCoupon: false, selectedPaymentMethod: $paymentMethod);
+    }
+
+    private function needsAdvance(PaymentMethod $method, ?array $cod): bool
+    {
+        return $this->cod->isCod($method) && ($cod['advance'] ?? 0) > 0;
     }
 
     private function checkoutCountry(?Customer $customer): string

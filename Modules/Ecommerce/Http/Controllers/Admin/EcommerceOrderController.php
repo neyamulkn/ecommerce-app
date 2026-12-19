@@ -756,6 +756,7 @@ class EcommerceOrderController extends Controller
                 'subtotal' => $order->subtotal,
                 'discount_total' => $order->discount_total,
                 'shipping_total' => $order->shipping_total,
+                'payment_fee' => $order->payment_fee,
                 'tax_total' => $order->tax_total,
                 'billing_address' => $order->billing_address,
                 'shipping_address' => $order->shipping_address,

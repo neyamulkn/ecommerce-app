@@ -12,7 +12,7 @@ use Modules\Ecommerce\Models\EcommerceShippingZone;
 /** Delivery zones: which areas they cover, and how an address finds its zone. */
 class EcommerceShippingZoneService
 {
-    private const ZONES_KEY = 'ecommerce:shipping-zones:v1';
+    private const ZONES_KEY = 'ecommerce:shipping-zones:v2';
 
     private const AREAS_KEY = 'ecommerce:shipping-areas:v1';
 
@@ -30,7 +30,7 @@ class EcommerceShippingZoneService
             ->map(fn (EcommerceShippingZone $zone): array => [
                 ...$zone->only([
                     'id', 'name', 'base_charge', 'included_weight', 'extra_charge', 'free_over',
-                    'min_days', 'max_days', 'is_fallback',
+                    'min_days', 'max_days', 'cod_allowed', 'is_fallback',
                 ]),
                 'location_ids' => $zone->locations->modelKeys(),
             ])

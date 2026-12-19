@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Event;
 use Modules\Ecommerce\Models\EcommerceOrder;
 use Modules\Ecommerce\Models\EcommerceOrderItem;
 use Modules\Ecommerce\Models\EcommerceReturnItem;
-use Modules\Ecommerce\Support\OrderShipping;
 use Modules\Ecommerce\Support\OrderItemVariantLabel;
+use Modules\Ecommerce\Support\OrderShipping;
 
 class EcommerceOrderBillingService
 {
@@ -42,7 +42,7 @@ class EcommerceOrderBillingService
                 'tax_type' => 'fixed',
                 'tax_value' => $order->tax_total,
                 'tax' => $order->tax_total,
-                'service_fee' => $order->shipping_total,
+                'service_fee' => $this->serviceFee($order),
                 'total' => $order->grand_total,
                 'paid_amount' => 0,
                 'status' => 'sent',
@@ -133,15 +133,17 @@ class EcommerceOrderBillingService
         $shipping = OrderShipping::isTracked($order)
             ? OrderShipping::remaining($order, $order->items)
             : (float) $order->shipping_total;
+        $paymentFee = $this->remainingPaymentFee($order);
         $total = round(max(
             0,
-            $subtotal - $discount + $shipping + (float) $order->tax_total,
+            $subtotal - $discount + $shipping + $paymentFee + (float) $order->tax_total,
         ), 2);
 
         $order->update([
             'subtotal' => $subtotal,
             'discount_total' => $discount,
             'shipping_total' => $shipping,
+            'payment_fee' => $paymentFee,
             'grand_total' => $total,
         ]);
 
@@ -180,7 +182,7 @@ class EcommerceOrderBillingService
             'tax_type' => 'fixed',
             'tax_value' => $order->tax_total,
             'tax' => $order->tax_total,
-            'service_fee' => $order->shipping_total,
+            'service_fee' => $this->serviceFee($order),
             'total' => $total,
         ]);
 
@@ -221,6 +223,31 @@ class EcommerceOrderBillingService
         if ($paymentStatus === 'paid' && $this->orderApproval->shouldConfirmPaidOrder($order->refresh())) {
             $this->lifecycle->transition($order, 'confirmed', source: 'payment');
         }
+    }
+
+    /** Invoices keep every charge besides the products in one amount. */
+    private function serviceFee(EcommerceOrder $order): float
+    {
+        return round((float) $order->shipping_total + (float) $order->payment_fee, 2);
+    }
+
+    /** A percentage shrinks with what was cancelled, a fixed charge stays until nothing is left. Returned items keep it: they were delivered. */
+    private function remainingPaymentFee(EcommerceOrder $order): float
+    {
+        $charged = (float) data_get($order->metadata, 'cod.fee', $order->payment_fee);
+        $quantity = (int) $order->items->sum('quantity');
+        $kept = fn (EcommerceOrderItem $item): float => max(0, (int) $item->quantity - (int) $item->cancelled_quantity) / max(1, (int) $item->quantity);
+        if ($charged <= 0 || $quantity === 0 || $order->items->sum($kept) <= 0) {
+            return 0.0;
+        }
+        if (data_get($order->metadata, 'cod.fee_type') !== 'percent') {
+            return $charged;
+        }
+        $value = (float) $order->items->sum('line_total');
+
+        return $value > 0
+            ? round($charged * $order->items->sum(fn (EcommerceOrderItem $item): float => (float) $item->line_total * $kept($item)) / $value, 2)
+            : $charged;
     }
 
     private function itemDescription(EcommerceOrderItem $item): ?string

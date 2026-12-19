@@ -1,1 +1,0 @@
-import{j as a}from"./createLucideIcon.BiWgNBdd.js";import{u}from"./storefrontProduct.Ccp69I4Z.js";function l({min:r,max:i,className:e=""}){const n=u(),t=i??r;if(t==null)return null;const s=r??t,o=s<t?n("Arrives in {min}–{max} days",{min:s,max:t}):t<=1?n("Arrives within a day"):n("Arrives in {count} days",{count:t});return a.jsx("span",{className:e,children:o})}export{l as D};

@@ -73,6 +73,10 @@ final class OrderEmailSummary
             'value' => (float) $order->shipping_total > 0 ? self::money($order->shipping_total, $order) : 'Free',
         ];
 
+        if ((float) $order->payment_fee > 0) {
+            $rows[] = ['label' => 'Cash on delivery charge', 'value' => self::money($order->payment_fee, $order)];
+        }
+
         if ((float) $order->tax_total > 0) {
             $rows[] = ['label' => 'Tax', 'value' => self::money($order->tax_total, $order)];
         }

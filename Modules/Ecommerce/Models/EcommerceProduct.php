@@ -29,6 +29,7 @@ class EcommerceProduct extends Model
         'allow_backorders' => 'boolean',
         'contains_battery' => 'boolean',
         'is_fragile' => 'boolean',
+        'cod_allowed' => 'boolean',
         'is_featured' => 'boolean',
     ];
 

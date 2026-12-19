@@ -27,6 +27,8 @@ const initialForm = {
     discount_type: 'fixed',
     discount_value: '0',
     shipping_total: '0',
+    // null: the charge from Cash on delivery settings
+    payment_fee: null,
     tax_total: '0',
     shipping_address: emptyAddress,
     courier: '',
@@ -115,8 +117,10 @@ export default function EcommerceOrderCreate() {
         shipping_address: { city: form.shipping_address.city, state: form.shipping_address.state, country: form.shipping_address.country },
         shipping_total: Number(form.shipping_total || 0),
         tax_total: Number(form.tax_total || 0),
+        payment_mode: form.payment_mode,
+        payment_fee: form.payment_fee === '' ? null : form.payment_fee,
         received_amount: Number(form.received_amount || 0),
-    }), [canDiscount, form.customer_id, form.customer_mode, form.discount_type, form.discount_value, form.items, form.received_amount, form.shipping_address.city, form.shipping_address.country, form.shipping_address.state, form.shipping_total, form.tax_total]);
+    }), [canDiscount, form.customer_id, form.customer_mode, form.discount_type, form.discount_value, form.items, form.payment_fee, form.payment_mode, form.received_amount, form.shipping_address.city, form.shipping_address.country, form.shipping_address.state, form.shipping_total, form.tax_total]);
 
     useEffect(() => {
         if ((quotePayload.customer_mode === 'existing' && !quotePayload.customer_id) || !quotePayload.items.length) {
@@ -171,7 +175,8 @@ export default function EcommerceOrderCreate() {
         setForm((current) => ({
             ...current,
             payment_mode: mode,
-            payment_method: mode === 'cash_on_delivery' ? 'cash_on_delivery' : '',
+            payment_fee: null,
+            payment_method: '',
             received_amount: mode === 'record_payment' ? String(quote?.grand_total || 0) : '0',
             payment_reference: '',
             payment_note: '',
@@ -339,6 +344,7 @@ export default function EcommerceOrderCreate() {
                     discountValue={form.discount_value}
                     taxTotal={form.tax_total}
                     paymentMode={form.payment_mode}
+                    paymentFee={form.payment_fee}
                     paymentMethod={form.payment_method}
                     receivedAmount={form.received_amount}
                     paymentReference={form.payment_reference}

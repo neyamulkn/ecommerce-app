@@ -40,4 +40,13 @@ class MarketplaceShippingPolicy implements SellerShippingPolicy
     {
         return Seller::query()->whereIn('id', $sellerIds)->pluck('display_name', 'id')->all();
     }
+
+    public function sellersWithoutCod(array $sellerIds): array
+    {
+        return Seller::query()
+            ->whereIn('id', $sellerIds)
+            ->where('accepts_cod', false)
+            ->pluck('display_name', 'id')
+            ->all();
+    }
 }

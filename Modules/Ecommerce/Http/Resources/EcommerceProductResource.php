@@ -78,6 +78,7 @@ class EcommerceProductResource extends JsonResource
             'hs_code' => $this->hs_code,
             'contains_battery' => $this->contains_battery,
             'is_fragile' => $this->is_fragile,
+            'cod_allowed' => $this->cod_allowed,
             'warranty_profile' => $this->warranty_profile,
             'return_profile' => $this->return_profile,
             'cancellation_policy' => $this->cancellation_policy,

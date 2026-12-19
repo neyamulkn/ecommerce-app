@@ -21,6 +21,7 @@ class SellerPortalAuthController extends Controller
     public function __construct(
         private readonly SellerPermissionService $permissions,
         private readonly SellerNavigationService $navigation,
+        private readonly SellerPortalSettings $portalSettings,
     ) {}
 
     public function settings(SellerPortalSettings $settings): JsonResponse
@@ -78,10 +79,15 @@ class SellerPortalAuthController extends Controller
         SellerPortalAccountService $accounts,
     ): JsonResponse {
         $seller = $accounts->activeSeller($request->user('seller'));
-        $seller->user->forceFill([
-            'timezone' => $request->validated('timezone'),
-        ])->save();
-        $seller->setRelation('user', $seller->user->fresh());
+        $data = $request->validated();
+        if (array_key_exists('accepts_cod', $data)) {
+            abort_unless($this->portalSettings->sellersChooseCod(), 403, 'Cash on delivery is managed by the marketplace.');
+            $seller->update(['accepts_cod' => $data['accepts_cod']]);
+        }
+        if (array_key_exists('timezone', $data)) {
+            $seller->user->forceFill(['timezone' => $data['timezone']])->save();
+            $seller->setRelation('user', $seller->user->fresh());
+        }
 
         return ApiResponse::success($this->payload($seller), 'Preferences updated.');
     }
@@ -112,6 +118,8 @@ class SellerPortalAuthController extends Controller
             'id' => $seller->id,
             'display_name' => $seller->display_name,
             'status' => $seller->status,
+            'accepts_cod' => $seller->accepts_cod,
+            'can_choose_cod' => $this->portalSettings->sellersChooseCod(),
             'permission_keys' => $permissionKeys,
             'is_owner' => $isOwner,
             'navigation' => $this->navigation->forPermissions($permissionKeys, $isOwner),

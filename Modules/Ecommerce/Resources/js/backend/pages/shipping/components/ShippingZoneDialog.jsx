@@ -25,6 +25,7 @@ const initialForm = (zone, count) => ({
     free_over: zone.free_over ?? "",
     min_days: zone.min_days ?? "",
     max_days: zone.max_days ?? "",
+    cod_allowed: zone.cod_allowed ?? true,
     is_fallback: zone.is_fallback ?? false,
     is_active: zone.is_active ?? true,
     sort_order: zone.sort_order ?? count + 1,
@@ -173,6 +174,12 @@ export default function ShippingZoneDialog({ zone, zones, areas, onClose, onSave
                         })}
                         {field("max_days", "Latest delivery (days)", { step: 1, placeholder: "—" })}
                     </div>
+                    <Toggle
+                        checked={form.cod_allowed}
+                        onChange={(value) => set("cod_allowed", value)}
+                        title="Cash on delivery"
+                        note="Turn it off when couriers do not collect cash here or too many parcels are refused."
+                    />
                     <Toggle
                         checked={form.is_active}
                         onChange={(value) => set("is_active", value)}

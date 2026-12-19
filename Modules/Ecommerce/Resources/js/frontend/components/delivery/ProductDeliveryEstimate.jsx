@@ -1,10 +1,11 @@
-import { Truck } from "lucide-react";
+import { Banknote, Truck } from "lucide-react";
 
 import { formatCurrency } from "@/shared/utils/currencyFormat";
 import useStoreText from "@frontend/hooks/useStoreText";
 
 import useDeliveryArea from "../../hooks/useDeliveryArea";
 import useShippingQuote from "../../hooks/useShippingQuote";
+import { codReasonText } from "../../utils/cashOnDelivery";
 import DeliveryAreaPicker from "./DeliveryAreaPicker";
 import DeliveryDays from "./DeliveryDays";
 
@@ -37,6 +38,16 @@ export default function ProductDeliveryEstimate({ payload, currency }) {
                     ? <DeliveryDays min={quote.min_days} max={quote.max_days} />
                     : t("Choose your area to see the delivery charge.")}
             </p>
+            {quote?.cod ? (
+                <p className="mt-2 flex items-start gap-2 border-t border-slate-100 pt-2 text-xs text-slate-600">
+                    <Banknote size={16} className={`shrink-0 ${quote.cod.available ? "text-emerald-600" : "text-slate-400"}`} />
+                    <span>
+                        <strong className="font-semibold">{t("Cash on delivery")}</strong>{" · "}
+                        {quote.cod.available ? t("Available") : codReasonText(t, quote.cod.reason, currency)}
+                        {quote.cod.fee > 0 ? ` (+${formatCurrency(quote.cod.fee, currency)})` : null}
+                    </span>
+                </p>
+            ) : null}
         </section>
     );
 }

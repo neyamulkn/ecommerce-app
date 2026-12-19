@@ -99,8 +99,14 @@ function OrderTotal({ order }) {
                         ))}
                     </ul>
                 ) : null}
+                {Number(order.payment_fee) > 0 ? <MoneyRow label="Cash on delivery charge" value={money(order.payment_fee, order.currency)} /> : null}
                 {Number(order.tax_total) > 0 ? <MoneyRow label="Tax" value={money(order.tax_total, order.currency)} /> : null}
                 <div className="flex justify-between border-t border-slate-200 pt-3 text-lg font-bold text-slate-950"><span>Total</span><span>{money(order.grand_total, order.currency)}</span></div>
+                {Number(order.cod_advance) > 0 ? (
+                    <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
+                        Advance to pay before shipping: <strong>{money(order.cod_advance, order.currency)}</strong>. Check the transaction number and record it in Payments; the courier collects what is still due.
+                    </p>
+                ) : null}
             </div>
         </section>
     );

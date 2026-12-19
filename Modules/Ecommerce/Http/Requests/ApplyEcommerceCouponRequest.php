@@ -13,6 +13,9 @@ class ApplyEcommerceCouponRequest extends FormRequest
 
     public function rules(): array
     {
-        return ['code' => ['nullable', 'string', 'max:64']];
+        return [
+            'code' => ['nullable', 'string', 'max:64'],
+            'payment_method' => ['nullable', 'string', 'max:100'],
+        ];
     }
 }

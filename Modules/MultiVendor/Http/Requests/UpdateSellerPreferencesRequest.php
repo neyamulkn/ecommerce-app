@@ -14,7 +14,8 @@ class UpdateSellerPreferencesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'timezone' => ['nullable', 'timezone:all'],
+            'timezone' => ['sometimes', 'nullable', 'timezone:all'],
+            'accepts_cod' => ['sometimes', 'boolean'],
         ];
     }
 }

@@ -77,6 +77,8 @@ class EcommerceOrderDetailsService
             'subtotal' => $order->subtotal,
             'discount_total' => $order->discount_total,
             'shipping_total' => $order->shipping_total,
+            'payment_fee' => $order->payment_fee,
+            'cod_advance' => data_get($order->metadata, 'cod.advance', 0),
             'parcels' => data_get($order->metadata, 'shipping.parcels', []),
             'tax_total' => $order->tax_total,
             'grand_total' => $order->grand_total,

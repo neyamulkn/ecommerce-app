@@ -74,6 +74,24 @@ return [
             'Battery / restricted' => 0,
         ],
     ],
+    // Cash on delivery rules. Areas, products and sellers have their own switch; empty amounts mean "no limit".
+    'cod' => [
+        'enabled' => true,
+        // none, fixed (amount) or percent (of the order total)
+        'fee_type' => 'none',
+        'fee_value' => 0,
+        'fee_free_from' => null,
+        'minimum_order' => null,
+        'maximum_order' => null,
+        'allow_guests' => true,
+        'new_customer_maximum' => null,
+        'block_after_cancellations' => null,
+        // none, shipping (the delivery charge) or percent (of the order total)
+        'advance_type' => 'none',
+        'advance_value' => 0,
+        'advance_from' => null,
+        'advance_instructions' => '',
+    ],
     'returns' => [
         'customer_requests_enabled' => true,
         'return_window_days' => 14,

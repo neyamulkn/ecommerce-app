@@ -17,6 +17,7 @@ class EcommerceShippingZone extends Model
         'free_over' => 'decimal:2',
         'min_days' => 'integer',
         'max_days' => 'integer',
+        'cod_allowed' => 'boolean',
         'is_fallback' => 'boolean',
         'is_active' => 'boolean',
         'sort_order' => 'integer',

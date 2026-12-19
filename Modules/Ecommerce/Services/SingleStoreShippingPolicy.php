@@ -26,4 +26,9 @@ class SingleStoreShippingPolicy implements SellerShippingPolicy
     {
         return [];
     }
+
+    public function sellersWithoutCod(array $sellerIds): array
+    {
+        return [];
+    }
 }

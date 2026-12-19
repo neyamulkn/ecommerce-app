@@ -71,6 +71,11 @@ class SellerPortalSettings
             && (bool) $this->all()['pay_shipping_to_sellers'];
     }
 
+    public function sellersChooseCod(): bool
+    {
+        return (bool) $this->all()['sellers_choose_cod'];
+    }
+
     public function commissionEnabled(): bool
     {
         return (bool) $this->all()['commission_enabled'];

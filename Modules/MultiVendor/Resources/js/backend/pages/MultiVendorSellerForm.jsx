@@ -19,6 +19,7 @@ const defaults = {
     contact_email: "",
     contact_phone: "",
     status: "active",
+    accepts_cod: true,
 };
 
 export default function MultiVendorSellerForm() {
@@ -45,6 +46,7 @@ export default function MultiVendorSellerForm() {
                     contact_email: seller.contact_email || "",
                     contact_phone: seller.contact_phone || "",
                     status: seller.status || "active",
+                    accepts_cod: seller.accepts_cod !== false,
                 });
                 setSelectedUser(seller.user || null);
                 setProductsCount(Number(seller.products_count || 0));
@@ -188,6 +190,22 @@ export default function MultiVendorSellerForm() {
                             ]}
                             onChange={(value) => change("status", value)}
                         />
+                        <label className="flex items-start gap-3 rounded-lg bg-slate-50 p-4">
+                            <input
+                                type="checkbox"
+                                checked={form.accepts_cod}
+                                onChange={(event) => change("accepts_cod", event.target.checked)}
+                                className="mt-0.5 size-5 rounded text-blue-600"
+                            />
+                            <span>
+                                <strong className="block text-sm font-semibold text-slate-900">
+                                    Cash on delivery
+                                </strong>
+                                <span className="mt-0.5 block text-xs text-slate-500">
+                                    Customers can pay for this seller&apos;s products at the door.
+                                </span>
+                            </span>
+                        </label>
                     </div>
                 </FormSection>
                 <div className="flex justify-end gap-2">

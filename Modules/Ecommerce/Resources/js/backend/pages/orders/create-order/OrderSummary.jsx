@@ -54,6 +54,7 @@ export default function OrderSummary({
     discountValue,
     taxTotal,
     paymentMode,
+    paymentFee,
     paymentMethod,
     receivedAmount,
     paymentReference,
@@ -117,6 +118,9 @@ export default function OrderSummary({
                         </div>
                     ) : null}
                     <SummaryRow label={'Shipping'} value={money(quote?.shipping_total)} muted />
+                    {paymentMode === 'cash_on_delivery' ? (
+                        <AmountInputRow label={'COD charge'} value={paymentFee ?? quote?.suggested_payment_fee ?? ''} error={errors.payment_fee} onChange={(value) => onChange('payment_fee', value)} />
+                    ) : null}
                     <AmountInputRow label={'Tax / VAT'} value={taxTotal} error={errors.tax_total} onChange={(value) => onChange('tax_total', value)} />
                 </div>
 

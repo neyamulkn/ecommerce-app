@@ -153,6 +153,26 @@ export default function MultiVendorSettings() {
                                 />
                             </div>
                         ) : null}
+                        <div className="mt-4 flex items-start justify-between gap-5 rounded-lg bg-slate-50 p-4">
+                            <div>
+                                <h3 className="font-semibold text-slate-900">Sellers may refuse cash on delivery</h3>
+                                <p className="mt-1 text-sm text-slate-500">
+                                    Sellers get a switch in their own settings. You can always change it per
+                                    seller; the rules for every order are in Ecommerce settings → Cash on delivery.
+                                </p>
+                            </div>
+                            <ToggleButton
+                                title="Sellers may refuse cash on delivery"
+                                isActive={Boolean(settings.sellers_choose_cod)}
+                                disabled={!can("multi-vendor-settings-edit")}
+                                onClick={() =>
+                                    setSettings((current) => ({
+                                        ...current,
+                                        sellers_choose_cod: !current.sellers_choose_cod,
+                                    }))
+                                }
+                            />
+                        </div>
                     </section>
 
                     <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">

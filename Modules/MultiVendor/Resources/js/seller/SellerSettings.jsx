@@ -5,6 +5,7 @@ import TimezoneSelect from "@backend/components/input/TimezoneSelect";
 import { timezoneOptions } from "@backend/utils/adminDateTimeFormat";
 
 import { sellerApi } from "./sellerApi";
+import SellerCashOnDelivery from "./SellerCashOnDelivery";
 import SellerDeliveryRates from "./SellerDeliveryRates";
 import { useSellerAuth } from "./SellerAuthContext";
 import useSellerCan from "./useSellerCan";
@@ -50,7 +51,7 @@ export default function SellerSettings({ onUpdated }) {
             <div>
                 <h1 className="text-2xl font-bold text-slate-950">Settings</h1>
                 <p className="mt-1 text-sm text-slate-500">
-                    Manage your timezone and delivery charges.
+                    Manage your timezone, cash on delivery and delivery charges.
                 </p>
             </div>
 
@@ -97,6 +98,7 @@ export default function SellerSettings({ onUpdated }) {
                 ) : null}
             </form>
 
+            {seller ? <SellerCashOnDelivery seller={seller} editable={editable} onUpdated={onUpdated} /> : null}
             <SellerDeliveryRates />
         </div>
     );

@@ -20,6 +20,11 @@ class Seller extends Model
         'contact_email',
         'contact_phone',
         'status',
+        'accepts_cod',
+    ];
+
+    protected $casts = [
+        'accepts_cod' => 'boolean',
     ];
 
     public function user(): BelongsTo

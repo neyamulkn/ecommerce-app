@@ -25,6 +25,7 @@ class CustomerOrderResource extends JsonResource
             'subtotal' => $this->subtotal,
             'discount_total' => $this->discount_total,
             'shipping_total' => $this->shipping_total,
+            'payment_fee' => $this->payment_fee,
             'tax_total' => $this->tax_total,
             'grand_total' => $this->grand_total,
             'order_status' => $this->order_status,

@@ -86,6 +86,7 @@ class SaveEcommerceProductRequest extends FormRequest
             'hs_code' => ['nullable', 'string', 'max:255'],
             'contains_battery' => ['required', 'boolean'],
             'is_fragile' => ['required', 'boolean'],
+            'cod_allowed' => ['sometimes', 'boolean'],
             'warranty_profile' => ['required', 'string', 'max:100'],
             'return_profile' => ['required', 'string', 'max:100'],
             'cancellation_policy' => ['required', Rule::in(['standard', 'final-sale'])],

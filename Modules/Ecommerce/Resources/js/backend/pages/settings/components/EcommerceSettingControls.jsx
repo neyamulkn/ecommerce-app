@@ -39,7 +39,7 @@ export function Toggle({ checked, onChange, title, note, disabled }) {
     );
 }
 
-export function NumberField({ label, suffix, value, min, max, disabled, onChange }) {
+export function NumberField({ label, suffix, value, min, max, step, disabled, onChange }) {
     return (
         <label className={disabled ? "block opacity-60" : "block"}>
             <span className="text-sm font-medium text-slate-700">{label}</span>
@@ -48,6 +48,7 @@ export function NumberField({ label, suffix, value, min, max, disabled, onChange
                     type="number"
                     min={min}
                     max={max}
+                    step={step}
                     disabled={disabled}
                     value={value}
                     onChange={(event) => onChange(Number(event.target.value))}

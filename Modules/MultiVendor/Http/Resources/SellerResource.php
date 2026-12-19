@@ -17,6 +17,7 @@ class SellerResource extends JsonResource
             'contact_email' => $this->contact_email,
             'contact_phone' => $this->contact_phone,
             'status' => $this->status,
+            'accepts_cod' => $this->accepts_cod,
             'products_count' => $this->whenCounted('products'),
             'orders_count' => $this->whenCounted('orders'),
             'user' => $this->whenLoaded('user', fn (): array => [

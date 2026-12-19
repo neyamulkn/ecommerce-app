@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Cache;
 
 class EcommerceSettingsService
 {
-    private const CACHE_KEY = 'ecommerce:settings:v3';
+    private const CACHE_KEY = 'ecommerce:settings:v4';
 
     private ?array $settings = null;
 

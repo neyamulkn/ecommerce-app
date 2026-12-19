@@ -16,13 +16,15 @@ class EcommerceShippingQuoteService
         private readonly EcommerceSettingsService $settings,
         private readonly EcommerceShippingCalculator $shipping,
         private readonly EcommerceShippingZoneService $zones,
+        private readonly EcommerceCodService $cod,
     ) {}
 
     public function quote(Request $request, array $data): array
     {
         $rows = empty($data['product_id']) ? $this->cartRows($request, $data) : $this->productRow($data);
         $areaId = $this->zones->matchAddress(['location_id' => $data['location_id'] ?? null]);
-        $prices = $this->prices->quoteMany($rows, $request, $this->carts->customer($request));
+        $customer = $this->carts->customer($request);
+        $prices = $this->prices->quoteMany($rows, $request, $customer);
         $lines = $rows->map(fn (EcommerceCartItem $row): array => [
             'id' => $row->id,
             'line_total' => (float) $prices->get((string) $row->id)['unit_price'] * $row->quantity,
@@ -30,12 +32,16 @@ class EcommerceShippingQuoteService
         $quote = $this->shipping->quote($this->carts->shippingLines($rows, $lines), $areaId);
         $freeFrom = (float) $this->settings->value('checkout.free_shipping_minimum', 0);
         $isFree = $freeFrom > 0 && $lines->sum('line_total') >= $freeFrom;
+        $shipping = $isFree || $quote['status'] !== EcommerceShippingCalculator::STATUS_READY ? 0.0 : $quote['total'];
 
         return [
             ...$this->shipping->present($quote, $areaId),
             'requires_shipping' => $rows->contains(fn (EcommerceCartItem $row): bool => $row->product->product_type === 'physical'),
+            'cod' => $this->cod->offeredAtCheckout()
+                ? $this->cod->offer($rows->pluck('product'), $lines->sum('line_total') + $shipping, $shipping, $areaId, $customer)
+                : null,
             'total' => $quote['status'] === EcommerceShippingCalculator::STATUS_READY
-                ? number_format($isFree ? 0 : $quote['total'], 2, '.', '')
+                ? number_format($shipping, 2, '.', '')
                 : null,
         ];
     }

@@ -32,6 +32,7 @@ class EcommerceAdminOrderService
         private readonly CurrencyService $currencies,
         private readonly EcommerceShippingCalculator $shipping,
         private readonly EcommerceShippingZoneService $shippingZones,
+        private readonly EcommerceCodService $cod,
     ) {}
 
     public function options(bool $includeStaffAssignment = false): array
@@ -51,11 +52,7 @@ class EcommerceAdminOrderService
         return [
             'currency' => $this->currencies->defaultCode(),
             'default_country' => $defaultCountry?->only(['id', 'name', 'country_code']),
-            'cod_available' => PaymentMethod::query()
-                ->where('key', EcommerceOrder::CASH_ON_DELIVERY_METHOD)
-                ->where('is_active', true)
-                ->availableFor('receive')
-                ->exists(),
+            'cod_available' => $this->cod->method() !== null,
             'has_multiple_staff' => $includeStaffAssignment
                 && User::query()
                     ->where('status', 'active')
@@ -181,6 +178,7 @@ class EcommerceAdminOrderService
                 ? ['name' => $customer->name, 'email' => $customer->email, 'phone' => $customer->phone]
                 : $data['walk_in_customer'];
             $paymentMode = $data['payment_mode'];
+            $isCod = $paymentMode === EcommerceOrder::PAYMENT_MODE_CASH_ON_DELIVERY;
             $paymentMethod = $this->resolvePaymentMethod($paymentMode, $data['payment_method'] ?? null);
             $shippingAddress = $data['shipping_address'] ?? $this->customerAddress($customer);
 
@@ -213,6 +211,7 @@ class EcommerceAdminOrderService
                 'subtotal' => $quote['subtotal'],
                 'discount_total' => $quote['discount_total'],
                 'shipping_total' => $quote['shipping_total'],
+                'payment_fee' => $quote['payment_fee'],
                 'tax_total' => $quote['tax_total'],
                 'grand_total' => $quote['grand_total'],
                 'order_status' => ($data['create_confirmed'] ?? false) ? 'confirmed' : 'pending',
@@ -220,7 +219,12 @@ class EcommerceAdminOrderService
                 'payment_method' => $paymentMethod?->key,
                 'customer_note' => $data['customer_note'] ?? null,
                 'metadata' => [
-                    'payment_method_name' => $paymentMethod?->name ?: 'Pay later',
+                    'payment_method_name' => $isCod ? EcommerceCodService::METHOD_NAME : ($paymentMethod?->name ?: 'Pay later'),
+                    ...($isCod ? ['cod' => [
+                        'fee' => (float) $quote['payment_fee'],
+                        'fee_type' => filled($data['payment_fee'] ?? null) ? 'fixed' : $this->cod->feeType(),
+                        'advance' => 0,
+                    ]] : []),
                     'payment_method_type' => $paymentMethod
                         ? data_get($paymentMethod->configuration, 'type', 'other')
                         : null,
@@ -319,14 +323,13 @@ class EcommerceAdminOrderService
             return null;
         }
 
-        $methodKey = $paymentMode === EcommerceOrder::PAYMENT_MODE_CASH_ON_DELIVERY
-            ? EcommerceOrder::CASH_ON_DELIVERY_METHOD
-            : $selectedMethod;
-        $paymentMethod = PaymentMethod::query()
-            ->where('key', $methodKey)
-            ->where('is_active', true)
-            ->availableFor('receive')
-            ->first();
+        $paymentMethod = $paymentMode === EcommerceOrder::PAYMENT_MODE_CASH_ON_DELIVERY
+            ? $this->cod->method()
+            : PaymentMethod::query()
+                ->where('key', $selectedMethod)
+                ->where('is_active', true)
+                ->availableFor('receive')
+                ->first();
 
         if (! $paymentMethod) {
             throw ValidationException::withMessages([
@@ -406,12 +409,19 @@ class EcommerceAdminOrderService
         $shipping = round((float) $data['shipping_total'], 2);
         $tax = round((float) ($data['tax_total'] ?? 0), 2);
         $grandTotal = round($subtotal - $manualDiscount + $shipping + $tax, 2);
+        $isCod = ($data['payment_mode'] ?? null) === EcommerceOrder::PAYMENT_MODE_CASH_ON_DELIVERY;
+        $suggestedFee = $isCod ? $this->cod->feeFor($grandTotal) : 0.0;
+        // Staff may type another charge, or 0 to waive it.
+        $paymentFee = $isCod && filled($data['payment_fee'] ?? null) ? round((float) $data['payment_fee'], 2) : $suggestedFee;
+        $grandTotal = round($grandTotal + $paymentFee, 2);
 
         return [
             ...$this->quoteData(
                 $customer, $resolved, $regularSubtotal, $subtotal, $manualDiscount,
                 $shipping, $tax, $grandTotal, (float) ($data['received_amount'] ?? 0),
             ),
+            'payment_fee' => number_format($paymentFee, 2, '.', ''),
+            'suggested_payment_fee' => number_format($suggestedFee, 2, '.', ''),
             'suggested_shipping' => $this->suggestedShipping($resolved, $data['shipping_address'] ?? null),
         ];
     }

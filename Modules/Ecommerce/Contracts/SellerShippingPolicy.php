@@ -26,4 +26,12 @@ interface SellerShippingPolicy
      * @return array<int, string> keyed by seller id
      */
     public function sellerNames(array $sellerIds): array;
+
+    /**
+     * Which of these sellers do not take cash on delivery.
+     *
+     * @param  array<int, int>  $sellerIds
+     * @return array<int, string> names keyed by seller id
+     */
+    public function sellersWithoutCod(array $sellerIds): array;
 }
