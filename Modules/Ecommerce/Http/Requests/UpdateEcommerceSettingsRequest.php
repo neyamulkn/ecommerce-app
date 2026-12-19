@@ -4,6 +4,7 @@ namespace Modules\Ecommerce\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Modules\Ecommerce\Services\EcommerceOnlinePaymentService;
 
 class UpdateEcommerceSettingsRequest extends FormRequest
 {
@@ -50,6 +51,7 @@ class UpdateEcommerceSettingsRequest extends FormRequest
             'settings.order_approval.review_orders_above' => ['nullable', 'numeric', 'min:0'],
             'settings.payment_handling' => ['required', 'array'],
             'settings.payment_handling.auto_confirm_fully_paid_orders' => ['required', 'boolean'],
+            'settings.payment_handling.release_unpaid_online_after_hours' => ['sometimes', 'integer', 'min:0', 'max:720'],
             'settings.store_credit' => ['required', 'array'],
             'settings.store_credit.enabled' => ['required', 'boolean'],
             'settings.store_credit.allow_at_checkout' => ['required', 'boolean'],
@@ -70,7 +72,8 @@ class UpdateEcommerceSettingsRequest extends FormRequest
             'settings.cod.advance_type' => ['sometimes', Rule::in(['none', 'shipping', 'percent'])],
             'settings.cod.advance_value' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'settings.cod.advance_from' => ['nullable', 'numeric', 'min:0'],
-            'settings.cod.advance_instructions' => ['nullable', 'string', 'max:2000', Rule::requiredIf(in_array($this->input('settings.cod.advance_type'), ['shipping', 'percent'], true))],
+            'settings.cod.advance_instructions' => ['nullable', 'string', 'max:2000', Rule::requiredIf(in_array($this->input('settings.cod.advance_type'), ['shipping', 'percent'], true)
+                && app(EcommerceOnlinePaymentService::class)->methods()->isEmpty())],
             'settings.returns' => ['required', 'array'],
             'settings.returns.customer_requests_enabled' => ['required', 'boolean'],
             'settings.returns.return_window_days' => ['required', 'integer', 'min:1', 'max:365'],

@@ -1,10 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Ecommerce\Http\Controllers\Admin\EcommerceBundleController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceCollectionController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceCouponController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceCourierController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceDashboardController;
+use Modules\Ecommerce\Http\Controllers\Admin\EcommerceOnlinePaymentController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceOrderController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceProductController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceSettingController;
@@ -12,11 +14,11 @@ use Modules\Ecommerce\Http\Controllers\Admin\EcommerceShippingController;
 
 Route::prefix('ecommerce')
     ->group(function (): void {
-        Route::get('/bundles/candidates', [\Modules\Ecommerce\Http\Controllers\Admin\EcommerceBundleController::class, 'candidates'])->middleware('role.permission:ecommerce-bundles');
-        Route::get('/bundles', [\Modules\Ecommerce\Http\Controllers\Admin\EcommerceBundleController::class, 'index'])->middleware('role.permission:ecommerce-bundles');
-        Route::post('/bundles', [\Modules\Ecommerce\Http\Controllers\Admin\EcommerceBundleController::class, 'store'])->middleware('role.permission:ecommerce-products-create');
-        Route::get('/bundles/{product}', [\Modules\Ecommerce\Http\Controllers\Admin\EcommerceBundleController::class, 'show'])->middleware('role.permission:ecommerce-bundles');
-        Route::put('/bundles/{product}', [\Modules\Ecommerce\Http\Controllers\Admin\EcommerceBundleController::class, 'update'])->middleware('role.permission:ecommerce-products-edit');
+        Route::get('/bundles/candidates', [EcommerceBundleController::class, 'candidates'])->middleware('role.permission:ecommerce-bundles');
+        Route::get('/bundles', [EcommerceBundleController::class, 'index'])->middleware('role.permission:ecommerce-bundles');
+        Route::post('/bundles', [EcommerceBundleController::class, 'store'])->middleware('role.permission:ecommerce-products-create');
+        Route::get('/bundles/{product}', [EcommerceBundleController::class, 'show'])->middleware('role.permission:ecommerce-bundles');
+        Route::put('/bundles/{product}', [EcommerceBundleController::class, 'update'])->middleware('role.permission:ecommerce-products-edit');
         Route::get('/collections/metadata', [EcommerceCollectionController::class, 'metadata'])->middleware('role.permission:ecommerce-collections');
         Route::get('/collections/options', [EcommerceCollectionController::class, 'options'])->middleware('role.permission:ecommerce-products');
         Route::get('/collections/product-candidates', [EcommerceCollectionController::class, 'productCandidates'])->middleware('role.permission:ecommerce-collections');
@@ -61,6 +63,9 @@ Route::prefix('ecommerce')
         Route::post('/orders/{order}/payments', [EcommerceOrderController::class, 'collectPayment']);
         Route::post('/orders/{order}/payments/{payment}/void', [EcommerceOrderController::class, 'voidPayment']);
         Route::post('/orders/{order}/payments/{payment}/refund', [EcommerceOrderController::class, 'refundPayment']);
+        Route::post('/orders/{order}/payments/{payment}/online-refund', [EcommerceOnlinePaymentController::class, 'refund']);
+        Route::post('/orders/{order}/online-payments/{onlinePayment}/refund', [EcommerceOnlinePaymentController::class, 'refundReview']);
+        Route::post('/orders/{order}/online-payments/{onlinePayment}/close', [EcommerceOnlinePaymentController::class, 'closeReview']);
         Route::get('/orders/{order}/payments/{payment}/receipt', [EcommerceOrderController::class, 'paymentReceipt']);
         Route::get('/orders/{order}/payments/{payment}/receipt/download', [EcommerceOrderController::class, 'downloadPaymentReceipt']);
         Route::post('/orders/{order}/shipments', [EcommerceOrderController::class, 'storeShipment']);

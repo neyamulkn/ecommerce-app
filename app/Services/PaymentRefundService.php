@@ -63,7 +63,7 @@ class PaymentRefundService
                     'refund_destination' => $data['method_info'],
                     'settlement_mode' => ($data['refund_destination'] ?? null) === 'store_credit'
                         ? 'store_credit'
-                        : ($gatewaySettlement ? 'gateway_manual_confirmation' : 'manual'),
+                        : ($data['settlement_mode'] ?? ($gatewaySettlement ? 'gateway_manual_confirmation' : 'manual')),
                     'original_payment_no' => $originalPayment->payment_no,
                     'original_gateway_transaction_id' => $originalPayment->gateway_transaction_id,
                     'refunded_at' => now()->toISOString(),

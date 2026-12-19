@@ -3,6 +3,9 @@
 namespace Modules\Ecommerce\Services;
 
 use App\Http\Resources\Admin\PaymentTransactionResource;
+use App\Models\OnlinePayment;
+use App\Models\OnlinePaymentRefund;
+use App\Services\Payment\PaymentGateways;
 use App\Services\StoreCreditService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -19,6 +22,8 @@ class EcommerceOrderDetailsService
         private readonly EcommerceSettingsService $settings,
         private readonly SellerShippingPolicy $sellers,
         private readonly EcommerceCourierService $couriers,
+        private readonly EcommerceOnlinePaymentService $onlinePayments,
+        private readonly PaymentGateways $gateways,
     ) {}
 
     public function workspace(EcommerceOrder $order): array
@@ -265,6 +270,7 @@ class EcommerceOrderDetailsService
             'payment_method_name' => data_get($order->metadata, 'payment_method_name'),
             'payment_submission' => data_get($order->metadata, 'payment_submission'),
             'cod_advance' => data_get($order->metadata, 'cod.advance', 0),
+            'online' => $this->online($order),
             'currency' => $order->currency,
             'store_credit' => [
                 'enabled' => (bool) $customer,
@@ -294,6 +300,39 @@ class EcommerceOrderDetailsService
                 'name' => $proof->media->original_name,
                 'mime_type' => $proof->media->mime_type,
             ] : null,
+        ];
+    }
+
+    private function online(EcommerceOrder $order): array
+    {
+        $payments = OnlinePayment::query()
+            ->with('refunds')
+            ->where('source_type', $order->getMorphClass())
+            ->where('source_id', $order->id)
+            ->latest('id')
+            ->limit(20)
+            ->get();
+        $amount = $this->onlinePayments->amountToPay($order);
+        $canPay = $amount > 0 && $this->onlinePayments->methods()->isNotEmpty();
+
+        return [
+            'waiting' => data_get($order->metadata, 'online_payment') !== null
+                && $order->payment_status === 'unpaid' && $order->order_status === 'pending',
+            'risky' => (bool) data_get($order->metadata, 'online_payment.risky'),
+            'pay_url' => $canPay ? url($this->onlinePayments->payPath($order)) : null,
+            'amount_to_pay' => $canPay ? $amount : 0,
+            'payments' => $payments->map(fn (OnlinePayment $payment): array => [
+                ...$payment->only([
+                    'id', 'number', 'status', 'amount', 'charged_amount', 'charged_currency', 'label', 'note',
+                    'payment_transaction_id', 'created_at',
+                ]),
+                'gateway' => $this->gateways->find($payment->gateway)?->name() ?? $payment->gateway,
+                // Whether money can go back from here, without the gateway's own dashboard.
+                'can_refund' => filled($payment->gateway_reference) && $this->gateways->ready($payment->gateway) !== null,
+                'refunds' => $payment->refunds
+                    ->map(fn (OnlinePaymentRefund $refund): array => $refund->only(['id', 'amount', 'status', 'note', 'created_at']))
+                    ->values(),
+            ])->values(),
         ];
     }
 

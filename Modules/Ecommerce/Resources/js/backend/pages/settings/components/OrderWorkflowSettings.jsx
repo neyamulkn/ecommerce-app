@@ -180,6 +180,21 @@ export default function OrderWorkflowSettings({ settings, canEdit, updateSection
                     <p className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm leading-6 text-blue-900">
                         Cash on delivery stays unpaid until collection. Bank transfer stays unpaid until an admin records or verifies it.
                     </p>
+                    <label className="block text-sm font-semibold text-slate-800">
+                        Cancel orders that were never paid online after (hours)
+                        <input
+                            type="number"
+                            min="0"
+                            max="720"
+                            disabled={!canEdit}
+                            value={settings.payment_handling.release_unpaid_online_after_hours ?? 3}
+                            onChange={(event) => updateSection("payment_handling", "release_unpaid_online_after_hours", Number(event.target.value))}
+                            className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 font-normal outline-none focus:border-blue-500"
+                        />
+                        <span className="mt-1 block text-xs font-normal leading-5 text-slate-500">
+                            The stock goes back on sale. The customer can pay again until then. 0 keeps the orders.
+                        </span>
+                    </label>
                 </SettingCard>
             </WorkflowSection>
 

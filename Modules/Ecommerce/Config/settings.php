@@ -30,6 +30,8 @@ return [
     ],
     'payment_handling' => [
         'auto_confirm_fully_paid_orders' => false,
+        // An order whose online payment never came gives its stock back after this many hours (0 = keep it).
+        'release_unpaid_online_after_hours' => 3,
     ],
     'store_credit' => [
         'enabled' => false,

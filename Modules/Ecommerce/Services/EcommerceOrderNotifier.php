@@ -116,6 +116,18 @@ class EcommerceOrderNotifier
         );
     }
 
+    public function onlinePaymentNeedsAttention(EcommerceOrder $order, string $message): void
+    {
+        $this->sendTeam(
+            $order,
+            'online_payment_attention',
+            'Online payment needs attention',
+            $message,
+            'ecommerce-orders-payment',
+            $this->channels('payments', 'online_attention_team'),
+        );
+    }
+
     public function paymentVerified(EcommerceOrder $order): void
     {
         $this->send($order, 'order_payment_verified', 'Payment verified',

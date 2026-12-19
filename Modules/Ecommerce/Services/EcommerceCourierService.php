@@ -2,7 +2,6 @@
 
 namespace Modules\Ecommerce\Services;
 
-use App\Models\Currency;
 use App\Services\CurrencyService;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Collection;
@@ -27,6 +26,7 @@ class EcommerceCourierService
     public function __construct(
         private readonly Application $app,
         private readonly EcommerceShipmentService $shipments,
+        private readonly CurrencyService $currencies,
     ) {}
 
     /** @return Collection<string, CourierProvider> */
@@ -87,6 +87,9 @@ class EcommerceCourierService
             $shipment = EcommerceShipment::query()->lockForUpdate()->with('items.orderItem')->findOrFail($shipment->id);
             abort_unless((int) $shipment->order_id === (int) $order->id, 404);
             $this->ensureCanSend($order, $shipment);
+            if (! $cash && data_get($order->metadata, 'online_payment') && $order->payment_status === 'unpaid') {
+                throw ValidationException::withMessages(['payment' => 'The customer has not finished the online payment. Wait for it, or enter the cash to collect.']);
+            }
 
             $cash ??= $this->cashToCollect($order, $shipment);
             if ($cash > $this->uncollected($order, $shipment) + 0.001) {
@@ -383,13 +386,7 @@ class EcommerceCourierService
             return $amount;
         }
 
-        // Saved rates say how much one unit of the reference currency is worth.
-        $rates = Currency::query()->active()->whereIn('code', [$from, $to])->pluck('exchange_rate', 'code');
-        $rate = fn (string $code): float => $code === CurrencyService::REFERENCE_CURRENCY ? 1.0 : (float) ($rates[$code] ?? 0);
-        if ($rate($from) <= 0 || $rate($to) <= 0) {
-            throw new CourierException("{$courier} collects cash in {$to}. Add {$to} with an exchange rate in Currencies first.");
-        }
-
-        return round($amount * $rate($to) / $rate($from));
+        return round($this->currencies->convert($amount, $from, $to)
+            ?? throw new CourierException("{$courier} collects cash in {$to}. Add {$to} with an exchange rate in Currencies first."));
     }
 }

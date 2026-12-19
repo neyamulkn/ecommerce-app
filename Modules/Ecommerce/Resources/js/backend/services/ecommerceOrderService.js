@@ -29,6 +29,10 @@ export const ecommerceOrderService = {
         api.post(`${baseUrl}/${orderId}/payments/${paymentId}/void`, { reason }),
     refundPayment: (orderId, paymentId, payload) =>
         api.post(`${baseUrl}/${orderId}/payments/${paymentId}/refund`, payload),
+    refundOnlinePayment: (orderId, paymentId, payload) =>
+        api.post(`${baseUrl}/${orderId}/payments/${paymentId}/online-refund`, payload),
+    refundOnlineReview: (orderId, id) => api.post(`${baseUrl}/${orderId}/online-payments/${id}/refund`),
+    closeOnlineReview: (orderId, id) => api.post(`${baseUrl}/${orderId}/online-payments/${id}/close`),
     paymentReceipt: (orderId, paymentId) =>
         api.get(`${baseUrl}/${orderId}/payments/${paymentId}/receipt`, { responseType: "blob" }),
     downloadPaymentReceipt: (orderId, paymentId) =>

@@ -161,7 +161,8 @@ export default function CashOnDeliverySettings({ settings, canEdit, updateSectio
                             />
                             <span className="mt-1 block text-xs leading-5 text-slate-500">
                                 Customers enter the transaction number at checkout. Check it, then record
-                                the payment on the order.
+                                the payment on the order. Not needed when an online payment gateway is
+                                connected: the advance is then paid and confirmed online.
                             </span>
                         </label>
                     </>

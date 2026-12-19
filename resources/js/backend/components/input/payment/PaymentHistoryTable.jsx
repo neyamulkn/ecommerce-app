@@ -76,7 +76,9 @@ export default function PaymentHistoryTable({ invoice, renderActions = null }) {
                                     <span className="block">{formatPaymentMethod(payment.method)}</span>
                                     {payment.type === "refund" && payment.settlement_mode ? (
                                         <span className="mt-0.5 block text-[11px] text-slate-400">
-                                            {payment.settlement_mode === "gateway_manual_confirmation"
+                                            {payment.settlement_mode === "gateway"
+                                                ? "Sent back online"
+                                                : payment.settlement_mode === "gateway_manual_confirmation"
                                                 ? "Provider refund recorded"
                                                 : "Manual refund record"}
                                         </span>

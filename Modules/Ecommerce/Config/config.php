@@ -67,6 +67,7 @@ return [
                         'description' => 'Alerts team members who review payments.',
                         'events' => [
                             ['id' => 'details_submitted_team', 'label' => 'Payment details submitted', 'description' => 'A customer submits offline payment information for review.', 'channels' => ['email' => true, 'sms' => false]],
+                            ['id' => 'online_attention_team', 'label' => 'Online payment needs attention', 'description' => 'Money arrived online for a cancelled or already paid order, or a refund was refused.', 'channels' => ['email' => true, 'sms' => false]],
                         ],
                     ],
                     [

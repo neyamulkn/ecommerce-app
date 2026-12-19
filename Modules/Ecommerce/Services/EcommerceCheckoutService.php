@@ -9,6 +9,7 @@ use App\Services\AttachmentRegistryService;
 use App\Services\CurrencyService;
 use App\Services\Invoice\InvoiceManager;
 use App\Services\StoreCreditService;
+use App\Support\Payments\GatewayException;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -43,6 +44,7 @@ class EcommerceCheckoutService
         private readonly EcommerceShippingCalculator $shipping,
         private readonly EcommerceCodService $cod,
         private readonly EcommerceShippingZoneService $shippingZones,
+        private readonly EcommerceOnlinePaymentService $onlinePayments,
     ) {}
 
     public function start(Request $request, array $data): array
@@ -312,6 +314,9 @@ class EcommerceCheckoutService
             )
             : null;
         $codSelected = $this->cod->isCod($paymentMethods->firstWhere('key', $eligiblePaymentMethod));
+        // An advance is paid online when the shop can do that, so nobody has to check a transaction number.
+        $advanceMethod = $paymentMethods->first(fn (PaymentMethod $method): bool => $this->onlinePayments->isOnline($method));
+        $advanceOnline = $advanceMethod ? $this->onlinePayments->present($advanceMethod) : null;
         $paymentFee = $codSelected ? $cod['fee'] : 0.0;
         $grandTotal = round($grandTotal + $paymentFee, 2);
 
@@ -337,10 +342,18 @@ class EcommerceCheckoutService
                         'name' => $method->name,
                         'logo' => $method->logo,
                         'type' => data_get($method->configuration, 'type', 'other'),
-                        'instructions' => $this->needsAdvance($method, $cod)
-                            ? $this->cod->advanceInstructions()
-                            : data_get($method->configuration, 'checkout_instructions'),
-                        'requires_reference' => $this->needsAdvance($method, $cod)
+                        // Filled for methods whose money arrives online: the whole order, or only the advance.
+                        'online' => match (true) {
+                            $this->onlinePayments->isOnline($method) => $this->onlinePayments->present($method),
+                            $this->needsAdvance($method, $cod) => $advanceOnline,
+                            default => null,
+                        },
+                        'instructions' => match (true) {
+                            ! $this->needsAdvance($method, $cod) => data_get($method->configuration, 'checkout_instructions'),
+                            $advanceOnline !== null => null,
+                            default => $this->cod->advanceInstructions(),
+                        },
+                        'requires_reference' => ($this->needsAdvance($method, $cod) && ! $advanceOnline)
                             || (bool) data_get($method->configuration, 'requires_checkout_reference', false),
                         'cod' => $this->cod->isCod($method) ? $cod : null,
                         'allows_proof' => (bool) data_get($method->configuration, 'allows_checkout_proof', false),
@@ -375,9 +388,12 @@ class EcommerceCheckoutService
         $customer = $this->carts->customer($request);
 
         if ($session->status === 'completed') {
-            return $this->orderResponse(
-                EcommerceOrder::query()->where('checkout_session_id', $session->id)->firstOrFail(),
-            );
+            $order = EcommerceOrder::query()->where('checkout_session_id', $session->id)->firstOrFail();
+
+            // Pressed twice: the payment page of the order shows what is left to do.
+            return [...$this->orderResponse($order), ...(data_get($order->metadata, 'online_payment')
+                ? ['payment' => ['path' => $this->onlinePayments->payPath($order), 'redirect_url' => null]]
+                : [])];
         }
 
         if (! $customer && ! $this->settings->value('checkout.allow_guest_checkout', true)) {
@@ -393,14 +409,15 @@ class EcommerceCheckoutService
         $paymentType = $paymentMethod
             ? (string) data_get($paymentMethod->configuration, 'type', 'other')
             : null;
-        $requiresPaymentSubmission = $paymentMethod && ($paymentType !== 'cash'
+        $paysOnline = $this->onlinePayments->isOnline($paymentMethod);
+        $requiresPaymentSubmission = $paymentMethod && ! $paysOnline && ($paymentType !== 'cash'
             || filled(data_get($paymentMethod->configuration, 'checkout_instructions'))
             || (bool) data_get($paymentMethod->configuration, 'requires_checkout_reference', false)
             || (bool) data_get($paymentMethod->configuration, 'allows_checkout_proof', false));
         $hasSubmittedPaymentDetails = filled($data['payment_reference'] ?? null)
             || isset($data['payment_proof']);
 
-        $order = DB::transaction(function () use ($session, $request, $rawToken, $data, $customer, $paymentMethod, $paymentType, $requiresPaymentSubmission, $hasSubmittedPaymentDetails): EcommerceOrder {
+        $order = DB::transaction(function () use ($session, $request, $rawToken, $data, $customer, $paymentMethod, $paymentType, $requiresPaymentSubmission, $hasSubmittedPaymentDetails, $paysOnline): EcommerceOrder {
             $lockedSession = EcommerceCheckoutSession::query()->lockForUpdate()->findOrFail($session->id);
             if ($lockedSession->status !== 'active') {
                 return EcommerceOrder::query()->where('checkout_session_id', $lockedSession->id)->firstOrFail();
@@ -511,12 +528,20 @@ class EcommerceCheckoutService
                 ]);
             }
             $codAdvance = $codOffer ? min($codOffer['advance'], $remainingTotal) : 0.0;
-            if ($codAdvance > 0 && blank($data['payment_reference'] ?? null)) {
+            $onlineMethod = match (true) {
+                $paysOnline && $remainingTotal > 0.001 => $paymentMethod,
+                $codAdvance > 0 => $this->onlinePayments->methods()->first(),
+                default => null,
+            };
+            if ($onlineMethod) {
+                $this->onlinePayments->ensureAccepts($onlineMethod, $codAdvance > 0 ? $codAdvance : $remainingTotal, $summary['currency']);
+            }
+            if ($codAdvance > 0 && ! $onlineMethod && blank($data['payment_reference'] ?? null)) {
                 throw ValidationException::withMessages([
                     'payment_reference' => 'Enter the transaction number of your advance payment.',
                 ]);
             }
-            $requiresPaymentSubmission = $requiresPaymentSubmission || $codAdvance > 0;
+            $requiresPaymentSubmission = ($requiresPaymentSubmission || $codAdvance > 0) && ! $onlineMethod;
             $paymentMethodName = $codOffer ? EcommerceCodService::METHOD_NAME : $paymentMethod?->name;
 
             $order = EcommerceOrder::create([
@@ -538,7 +563,8 @@ class EcommerceCheckoutService
                 'payment_fee' => $summary['payment_fee'],
                 'tax_total' => $summary['tax_total'],
                 'grand_total' => $summary['grand_total'],
-                'order_status' => $this->orderApproval->initialStatus(
+                // Nothing is confirmed before the online payment arrived.
+                'order_status' => $onlineMethod ? 'pending' : $this->orderApproval->initialStatus(
                     $customer,
                     (float) $summary['grand_total'],
                 ),
@@ -559,6 +585,7 @@ class EcommerceCheckoutService
                         'fee_type' => $this->settings->value('cod.fee_type'),
                         'advance' => $codAdvance,
                     ]] : []),
+                    ...($onlineMethod ? ['online_payment' => ['gateway' => $onlineMethod->key]] : []),
                     'store_credit_applied' => number_format($storeCreditAmount, 2, '.', ''),
                     'payment_submission' => $remainingTotal > 0 && $requiresPaymentSubmission ? [
                         'status' => $hasSubmittedPaymentDetails
@@ -725,6 +752,10 @@ class EcommerceCheckoutService
                 'storefront',
             );
         }
+        if ($gateway = data_get($order->metadata, 'online_payment.gateway')) {
+            // Customer and staff hear about the order when it is paid.
+            return [...$this->orderResponse($order), 'payment' => $this->startOnlinePayment($order, $gateway)];
+        }
         $this->notifier->orderPlaced($order);
         if (data_get($order->metadata, 'payment_submission.submitted_at')) {
             $this->notifier->paymentSubmitted($order);
@@ -753,6 +784,18 @@ class EcommerceCheckoutService
         $session->update(['shipping_address' => ['location_id' => $locationId]]);
 
         return $this->summary($session, $request, $token, strictCoupon: false, selectedPaymentMethod: $paymentMethod);
+    }
+
+    /** The order exists from here on, so a gateway that does not answer only sends the customer to the payment page. */
+    private function startOnlinePayment(EcommerceOrder $order, string $gateway): array
+    {
+        try {
+            $url = $this->onlinePayments->start($order, $gateway);
+        } catch (GatewayException|ValidationException) {
+            $url = null;
+        }
+
+        return ['path' => $this->onlinePayments->payPath($order), 'redirect_url' => $url];
     }
 
     private function needsAdvance(PaymentMethod $method, ?array $cod): bool

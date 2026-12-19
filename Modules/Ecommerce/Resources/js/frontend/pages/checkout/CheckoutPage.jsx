@@ -7,7 +7,7 @@ import {
     Truck,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { formatCurrency } from "@/shared/utils/currencyFormat";
 import useDocumentTitle from "@frontend/hooks/useDocumentTitle";
@@ -19,6 +19,7 @@ import { productImageUrl } from "../../utils/storefrontProduct";
 import BundleItemSummary from "../../../components/bundles/BundleItemSummary";
 import { responsiveImageProps } from "@/shared/responsiveImage";
 import { codReasonText, isUsableMethod } from "../../utils/cashOnDelivery";
+import { leaveToGateway } from "../../utils/onlinePayment";
 import DeliveryAreaPicker from "../../components/delivery/DeliveryAreaPicker";
 import DeliveryDays from "../../components/delivery/DeliveryDays";
 import useDeliveryArea, { rememberDeliveryArea } from "../../hooks/useDeliveryArea";
@@ -42,6 +43,7 @@ const errorMessage = (error) =>
 
 export default function CheckoutPage() {
     const t = useStoreText();
+    const navigate = useNavigate();
     useDocumentTitle(t("Checkout"));
     const [checkout, setCheckout] = useState(null);
     const [form, setForm] = useState(emptyForm);
@@ -197,13 +199,27 @@ export default function CheckoutPage() {
         event.preventDefault();
         setSubmitting(true);
         setError("");
+        let leaving = false;
         try {
             const response = await ecommerceStorefrontService.placeOrder({
                 ...form,
                 expected_grand_total: grandTotal,
             });
-            setOrder(response.data.data.order);
             ecommerceStorefrontService.clearCheckout();
+            const payment = response.data.data.payment;
+            if (payment?.redirect_url) {
+                leaving = true;
+                // The Back button of the gateway's page then leads to the payment page, not to a finished checkout.
+                window.history.replaceState(window.history.state, "", payment.path);
+                leaveToGateway(payment.redirect_url);
+                return;
+            }
+            if (payment) {
+                window.dispatchEvent(new CustomEvent("ecommerce:cart-updated"));
+                navigate(payment.path, { replace: true });
+                return;
+            }
+            setOrder(response.data.data.order);
             // The bought items have left the cart: refresh the header badge and show the thank-you from the top.
             window.dispatchEvent(new CustomEvent("ecommerce:cart-updated"));
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -226,7 +242,7 @@ export default function CheckoutPage() {
             }
             window.scrollTo({ top: 0, behavior: "smooth" });
         } finally {
-            setSubmitting(false);
+            if (!leaving) setSubmitting(false);
         }
     };
 
@@ -321,6 +337,8 @@ export default function CheckoutPage() {
     const parcels = checkout.delivery?.parcels || [];
     const remainingTotal = Math.max(0, grandTotal - storeCreditApplied);
     const codAdvance = Math.min(Number(selectedPaymentMethod?.cod?.advance || 0), remainingTotal);
+    const onlineMethods = checkout.payment_methods.filter((method) => method.online && !method.cod);
+    const payNow = !selectedPaymentMethod?.online ? 0 : codAdvance > 0 ? codAdvance : selectedPaymentMethod.cod ? 0 : remainingTotal;
 
     return (
         <main className="min-h-screen bg-slate-50 pb-32 text-slate-900 lg:pb-20">
@@ -527,6 +545,8 @@ export default function CheckoutPage() {
                                             const usable = isUsableMethod(method);
                                             const note = !usable
                                                 ? codReasonText(t, method.cod.reason, checkout.currency)
+                                                : method.online && !method.cod
+                                                    ? t(method.online.description)
                                                 : method.type === "cash"
                                                     ? t("Pay when your order arrives.")
                                                     : t("Payment instructions are provided after ordering.");
@@ -549,12 +569,17 @@ export default function CheckoutPage() {
                                                         <strong className={`block ${usable ? "" : "text-slate-500"}`}>
                                                             {method.type === "cash"
                                                                 ? t("Cash on delivery")
-                                                                : method.name}
+                                                                : method.online && onlineMethods.length === 1
+                                                                    ? t("Pay online")
+                                                                    : method.name}
                                                         </strong>
                                                         <span className="mt-1 block text-sm text-slate-500">
                                                             {note}
                                                         </span>
                                                     </span>
+                                                    {method.online && method.logo ? (
+                                                        <img src={method.logo} alt="" className="h-7 w-auto max-w-20 shrink-0 object-contain" />
+                                                    ) : null}
                                                     {method.cod?.fee > 0 ? (
                                                         <span className="shrink-0 text-sm font-semibold text-slate-700">
                                                             +{formatCurrency(method.cod.fee, checkout.currency)}
@@ -563,7 +588,23 @@ export default function CheckoutPage() {
                                                 </label>
                                             );
                                         })}
-                                        {selectedPaymentMethod &&
+                                        {payNow > 0 ? (
+                                            <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-4 text-sm text-slate-700">
+                                                {codAdvance > 0 ? (
+                                                    <p className="mb-1 font-semibold text-slate-800">
+                                                        {t("Pay {advance} now and {rest} when your order arrives.", {
+                                                            advance: formatCurrency(codAdvance, checkout.currency),
+                                                            rest: formatCurrency(remainingTotal - codAdvance, checkout.currency),
+                                                        })}
+                                                    </p>
+                                                ) : null}
+                                                <p>{t("After you place the order, the secure page of the payment company opens.")}</p>
+                                                {selectedPaymentMethod.online.test_mode ? (
+                                                    <p className="mt-1 font-semibold text-amber-700">{t("Test mode: no real money is taken.")}</p>
+                                                ) : null}
+                                            </div>
+                                        ) : null}
+                                        {selectedPaymentMethod && !payNow &&
                                             (selectedPaymentMethod.instructions ||
                                                 selectedPaymentMethod.requires_reference ||
                                                 selectedPaymentMethod.allows_proof) && (
@@ -848,7 +889,11 @@ export default function CheckoutPage() {
                             }
                             className="h-12 shrink-0 rounded-xl bg-blue-600 px-6 font-bold text-white hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 lg:mt-5 lg:w-full"
                         >
-                            {submitting ? t("Placing order...") : t("Place order")}
+                            {submitting
+                                ? t("Placing order...")
+                                : payNow > 0
+                                  ? t("Pay {amount}", { amount: formatCurrency(payNow, checkout.currency) })
+                                  : t("Place order")}
                         </button>
                         </div>
                         <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-slate-500">

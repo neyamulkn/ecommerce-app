@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\Payment\PaymentGateways;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -41,6 +42,10 @@ class PaymentMethod extends Model
     {
         $direction = $usage === 'receive' ? 'receive' : 'pay';
 
-        return $query->whereIn('direction', [$direction, 'both']);
+        // Money of an online gateway is recorded when the gateway confirms it, never typed in by hand.
+        return $query->whereIn('direction', [$direction, 'both'])
+            ->where(fn (Builder $query) => $query
+                ->whereNull('configuration->type')
+                ->orWhere('configuration->type', '!=', PaymentGateways::METHOD_TYPE));
     }
 }

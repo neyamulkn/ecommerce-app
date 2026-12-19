@@ -81,7 +81,8 @@ class PaymentTransactionResource extends JsonResource
             'causer' => $receiver?->name,
             'voidable' => $this->status === 'completed'
                 && in_array($this->type, ['payment', 'deposit', 'expense_payment'], true)
-                && $refundedAmount <= 0,
+                && $refundedAmount <= 0
+                && data_get($this->meta, 'source') !== 'online_payment',
             'refunded_amount' => $refundedAmount,
             'refundable_amount' => $refundableAmount,
             'refundable' => $refundableAmount > 0,

@@ -20,12 +20,14 @@ import {
     ArrowUpFromLine,
     Edit3,
     GripVertical,
+    KeyRound,
     Plus,
     Trash2,
     WalletCards,
     X,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 
 import CommonButton from "@backend/components/button/Button";
 import SecondaryButton from "@backend/components/button/SecondaryButton";
@@ -257,8 +259,8 @@ export default function PaymentMethodsSettings() {
                         <h2 className="text-lg font-semibold text-slate-950">Payment Methods</h2>
                         <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
                             Control which methods can receive money, make payments, or do both.
-                            Provider credentials can be added securely when gateway integrations are
-                            introduced.
+                            Online gateways such as SSLCommerz are add-ons: install one in Modules &
+                            Add-ons and it appears here.
                         </p>
                     </div>
                     {canManage && (
@@ -396,18 +398,20 @@ function PaymentMethodFormModal({
                                 logo, and status.
                             </p>
                         </div>
-                        <DirectionField
-                            value={form.direction}
-                            error={errors.direction}
-                            onChange={(value) => onChange("direction", value)}
-                        />
+                        {editing.gateway ? null : (
+                            <DirectionField
+                                value={form.direction}
+                                error={errors.direction}
+                                onChange={(value) => onChange("direction", value)}
+                            />
+                        )}
                         <CheckoutAvailabilityField
                             checked={form.is_checkout_enabled}
                             direction={form.direction}
                             error={errors.is_checkout_enabled}
                             onChange={(value) => onChange("is_checkout_enabled", value)}
                         />
-                        {form.is_checkout_enabled && (
+                        {form.is_checkout_enabled && !editing.gateway && (
                             <CheckoutPaymentFields
                                 form={form}
                                 errors={errors}
@@ -637,7 +641,10 @@ function SortablePaymentMethodRow({ method, canManage, ordering, onEdit, onDelet
         position: "relative",
         zIndex: isDragging ? 10 : "auto",
     };
-    const shownAtCheckout = method.is_active && method.is_checkout_enabled;
+    const shownAtCheckout =
+        method.is_active &&
+        method.is_checkout_enabled &&
+        (!method.gateway || method.gateway.ready);
 
     return (
         <tr
@@ -663,14 +670,20 @@ function SortablePaymentMethodRow({ method, canManage, ordering, onEdit, onDelet
                     <div>
                         <div className="flex items-center gap-2 font-semibold text-slate-950">
                             {method.name}
-                            {method.is_system && (
+                            {method.gateway ? (
+                                <GatewayBadge gateway={method.gateway} />
+                            ) : method.is_system ? (
                                 <span className="rounded-full bg-violet-50 px-2 py-0.5 text-[11px] font-semibold text-violet-700">
                                     Built-in
                                 </span>
-                            )}
+                            ) : null}
                         </div>
                         <div className="mt-0.5 text-xs text-slate-400">
-                            {method.is_system ? "Fixed method" : "Custom payment method"}
+                            {method.gateway
+                                ? "Online payment gateway"
+                                : method.is_system
+                                  ? "Fixed method"
+                                  : "Custom payment method"}
                         </div>
                     </div>
                 </div>
@@ -698,6 +711,14 @@ function SortablePaymentMethodRow({ method, canManage, ordering, onEdit, onDelet
             </td>
             <td className="px-4 py-3">
                 <div className="flex justify-end gap-1">
+                    {method.gateway?.installed && method.gateway.settings_path ? (
+                        <Link
+                            to={`/admin${method.gateway.settings_path}`}
+                            className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 hover:border-cPrimary600 hover:text-cPrimary600"
+                        >
+                            <KeyRound size={14} /> {method.gateway.ready ? "Account" : "Set up"}
+                        </Link>
+                    ) : null}
                     {canManage && (
                         <IconButton title={`Edit ${method.name}`} onClick={() => onEdit(method)}>
                             <Edit3 size={15} />
@@ -715,6 +736,20 @@ function SortablePaymentMethodRow({ method, canManage, ordering, onEdit, onDelet
                 </div>
             </td>
         </tr>
+    );
+}
+
+function GatewayBadge({ gateway }) {
+    const [label, color] = !gateway.installed
+        ? ["Add-on is off", "bg-slate-100 text-slate-600"]
+        : !gateway.ready
+          ? ["Needs setup", "bg-amber-50 text-amber-700"]
+          : gateway.test_mode
+            ? ["Test mode", "bg-amber-50 text-amber-700"]
+            : ["Connected", "bg-emerald-50 text-emerald-700"];
+
+    return (
+        <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold ${color}`}>{label}</span>
     );
 }
 

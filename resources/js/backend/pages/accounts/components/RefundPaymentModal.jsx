@@ -10,12 +10,15 @@ import { formatMoney } from "../shared";
 
 const today = () => getAdminDateInputValue();
 
-const initialForm = (payment, storeCredit) => ({
+const initialForm = (payment, storeCredit, gatewayName) => ({
     amount: payment?.refundable_amount || "",
     refund_destination: storeCredit?.enabled
+        && (!gatewayName || storeCredit.default_refund_destination === "store_credit")
         ? storeCredit.default_refund_destination || "original_payment"
-        : "original_payment",
-    method: payment?.method || "",
+        : gatewayName
+          ? "gateway"
+          : "original_payment",
+    method: gatewayName ? "" : payment?.method || "",
     method_info: "",
     reference_no: "",
     refund_date: today(),
@@ -33,21 +36,28 @@ export default function RefundPaymentModal({
     saving = false,
     errors = {},
     storeCredit = null,
+    // Set when the money can be sent back through the online gateway it came from.
+    gatewayName = null,
     onClose,
     onSubmit,
 }) {
-    const [form, setForm] = useState(() => initialForm(payment, storeCredit));
+    const [form, setForm] = useState(() => initialForm(payment, storeCredit, gatewayName));
 
     useEffect(() => {
-        if (open) setForm(initialForm(payment, storeCredit));
-    }, [open, payment, storeCredit]);
+        if (open) setForm(initialForm(payment, storeCredit, gatewayName));
+    }, [open, payment, storeCredit, gatewayName]);
 
     if (!payment) return null;
 
+    const throughGateway = form.refund_destination === "gateway";
     const requiresExternalSettlement = Boolean(payment.gateway_transaction_id);
 
     const patch = (values) => setForm((current) => ({ ...current, ...values }));
-    const submit = () => onSubmit?.({
+    const submit = () => onSubmit?.(throughGateway ? {
+        through_gateway: true,
+        amount: Number(form.amount),
+        reason: form.reason.trim(),
+    } : {
         amount: Number(form.amount),
         refund_destination: form.refund_destination,
         method: form.refund_destination === "store_credit" ? "store_credit" : form.method,
@@ -100,7 +110,7 @@ export default function RefundPaymentModal({
                         {errors.amount ? <span className="mt-1 block text-xs text-rose-600">{errors.amount}</span> : null}
                     </label>
 
-                    <label className="text-sm font-medium text-slate-700">
+                    {throughGateway ? null : <label className="text-sm font-medium text-slate-700">
                         Refund Date <span className="text-rose-600">*</span>
                         <input
                             type="date"
@@ -110,26 +120,36 @@ export default function RefundPaymentModal({
                             onChange={(event) => patch({ refund_date: event.target.value })}
                         />
                         {errors.refund_date ? <span className="mt-1 block text-xs text-rose-600">{errors.refund_date}</span> : null}
-                    </label>
+                    </label>}
 
-                    {storeCredit?.enabled ? (
+                    {storeCredit?.enabled || gatewayName ? (
                         <div className="grid gap-3 sm:col-span-2 sm:grid-cols-2">
+                            {gatewayName ? (
+                                <DestinationOption
+                                    selected={throughGateway}
+                                    title={`Send back with ${gatewayName}`}
+                                    note="To the card or wallet the customer paid with. Nothing else to do."
+                                    onClick={() => patch({ refund_destination: "gateway" })}
+                                />
+                            ) : null}
                             <DestinationOption
                                 selected={form.refund_destination === "original_payment"}
-                                title="Original payment method"
-                                note="Return funds using the original or selected payout method."
+                                title={gatewayName ? "I paid it back myself" : "Original payment method"}
+                                note={gatewayName ? "Only records cash, a bank or a mobile transfer you already sent." : "Return funds using the original or selected payout method."}
                                 onClick={() => patch({ refund_destination: "original_payment" })}
                             />
-                            <DestinationOption
-                                selected={form.refund_destination === "store_credit"}
-                                title="Store Credit"
-                                note={`Available immediately. Current balance: ${formatMoney(storeCredit.balance, payment.currency)}`}
-                                onClick={() => patch({ refund_destination: "store_credit" })}
-                            />
+                            {storeCredit?.enabled ? (
+                                <DestinationOption
+                                    selected={form.refund_destination === "store_credit"}
+                                    title="Store Credit"
+                                    note={`Available immediately. Current balance: ${formatMoney(storeCredit.balance, payment.currency)}`}
+                                    onClick={() => patch({ refund_destination: "store_credit" })}
+                                />
+                            ) : null}
                         </div>
                     ) : null}
 
-                    {form.refund_destination !== "store_credit" ? <div className="sm:col-span-2">
+                    {form.refund_destination === "original_payment" ? <div className="sm:col-span-2">
                         <p className="text-sm font-medium text-slate-700">
                             Refund Method <span className="text-rose-600">*</span>
                         </p>
@@ -177,9 +197,11 @@ export default function RefundPaymentModal({
                 ) : null}
 
                 <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-800">
-                    {form.refund_destination === "store_credit"
+                    {throughGateway
+                        ? `${gatewayName} sends the money back and the refund is recorded here. Banks can take 7 to 10 working days.`
+                        : form.refund_destination === "store_credit"
                         ? "The approved amount will be added instantly to this customer's Store Credit. It can be used at checkout but cannot be withdrawn or transferred."
-                        : requiresExternalSettlement
+                        : requiresExternalSettlement && !gatewayName
                         ? "Online payment detected. Complete the refund in the payment provider first. This action only records that completed provider refund and recalculates the linked balance."
                         : "Return the money using the selected method before submitting. This action records the refund as completed and recalculates the linked balance; it does not initiate a bank, card, or mobile transfer."}
                 </div>
@@ -187,9 +209,11 @@ export default function RefundPaymentModal({
                 <div className="flex justify-end gap-2 border-t border-slate-100 pt-4">
                     <Button type="button" variant="outline" disabled={saving} onClick={onClose}>Cancel</Button>
                     <Button type="button" variant="destructive" disabled={saving} onClick={submit}>
-                        {saving
+                        {throughGateway
+                            ? saving ? "Sending refund..." : "Send refund"
+                            : saving
                             ? "Recording Refund..."
-                            : requiresExternalSettlement
+                            : requiresExternalSettlement && !gatewayName
                               ? "I've refunded it — record"
                               : "Record completed refund"}
                     </Button>

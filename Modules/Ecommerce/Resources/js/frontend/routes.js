@@ -15,4 +15,8 @@ export default [
         path: "/checkout",
         page: "checkout/CheckoutPage",
     },
+    {
+        path: "/order-payment/:token",
+        page: "checkout/OrderPaymentPage",
+    },
 ];

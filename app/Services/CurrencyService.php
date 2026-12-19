@@ -131,6 +131,20 @@ class CurrencyService
         return $code !== '' ? $code : $this->defaultCode();
     }
 
+    /** Converts with the saved rates, or null when one of the two currencies has no rate. */
+    public function convert(float $amount, string $from, string $to): ?float
+    {
+        if ($from === $to) {
+            return $amount;
+        }
+
+        // Saved rates say how much one unit of the reference currency is worth.
+        $rates = Currency::query()->active()->whereIn('code', [$from, $to])->pluck('exchange_rate', 'code');
+        $rate = fn (string $code): float => $code === self::REFERENCE_CURRENCY ? 1.0 : (float) ($rates[$code] ?? 0);
+
+        return $rate($from) > 0 && $rate($to) > 0 ? $amount * $rate($to) / $rate($from) : null;
+    }
+
     public function create(array $data): Currency
     {
         $currency = DB::transaction(function () use ($data): Currency {

@@ -17,13 +17,19 @@ class EcommerceCustomerPaymentService
         private readonly EcommerceOrderActivityService $activities,
         private readonly EcommerceOrderNotifier $notifier,
         private readonly EcommerceSettingsService $settings,
+        private readonly EcommerceOnlinePaymentService $onlinePayments,
     ) {}
 
     public function options(EcommerceOrder $order): array
     {
         $method = $this->settings->checkoutPaymentMethods()->firstWhere('key', $order->payment_method);
 
+        $amount = $this->onlinePayments->amountToPay($order);
+
         return [
+            'online' => $amount > 0 && $this->onlinePayments->methods()->isNotEmpty()
+                ? ['amount' => $amount, 'path' => $this->onlinePayments->payPath($order)]
+                : null,
             'instructions' => data_get($method?->configuration, 'checkout_instructions'),
             'requires_reference' => (bool) data_get($method?->configuration, 'requires_checkout_reference', false),
             'allows_proof' => (bool) data_get($method?->configuration, 'allows_checkout_proof', false),

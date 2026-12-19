@@ -34,6 +34,12 @@ class PaymentTransactionManager
                 ]);
             }
 
+            if (data_get($payment->meta, 'source') === 'online_payment') {
+                throw ValidationException::withMessages([
+                    'payment' => "Payment {$payment->payment_no} was taken online, so the money is real. Refund it instead.",
+                ]);
+            }
+
             if ($payment->refunds()->where('status', 'completed')->exists()) {
                 throw ValidationException::withMessages([
                     'payment' => 'A payment with processed refunds cannot be cancelled.',
@@ -188,6 +194,7 @@ class PaymentTransactionManager
                 });
         });
     }
+
     private function voidInvoicePayment(PaymentTransaction $payment, ?string $reason, ?int $userId): PaymentTransaction
     {
         $payment->forceFill([

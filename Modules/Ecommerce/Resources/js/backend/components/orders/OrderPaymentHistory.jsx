@@ -81,7 +81,9 @@ export default function OrderPaymentHistory({ order, canManage, canRefund, onCha
         setSaving(true);
         setRefundErrors({});
         try {
-            const { data } = await ecommerceOrderService.refundPayment(order.id, refundTarget.id, payload);
+            const { data } = payload.through_gateway
+                ? await ecommerceOrderService.refundOnlinePayment(order.id, refundTarget.id, payload)
+                : await ecommerceOrderService.refundPayment(order.id, refundTarget.id, payload);
             onChanged?.(data.data);
             setRefundTarget(null);
             setDetailsPayment(null);
@@ -104,6 +106,10 @@ export default function OrderPaymentHistory({ order, canManage, canRefund, onCha
             setSaving(false);
         }
     };
+
+    const onlinePayment = refundTarget
+        ? order.online?.payments.find((payment) => payment.can_refund && payment.payment_transaction_id === refundTarget.id)
+        : null;
 
     const actions = (payment) => [
         { label: "View details", icon: Eye, action: () => setDetailsPayment(payment) },
@@ -174,6 +180,7 @@ export default function OrderPaymentHistory({ order, canManage, canRefund, onCha
                 saving={saving}
                 errors={refundErrors}
                 storeCredit={order.store_credit}
+                gatewayName={onlinePayment?.gateway}
                 onClose={() => setRefundTarget(null)}
                 onSubmit={refundPayment}
             />

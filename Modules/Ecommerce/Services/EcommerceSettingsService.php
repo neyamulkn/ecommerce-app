@@ -4,6 +4,7 @@ namespace Modules\Ecommerce\Services;
 
 use App\Models\InstalledPackage;
 use App\Models\PaymentMethod;
+use App\Services\Payment\PaymentGateways;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 
@@ -48,9 +49,13 @@ class EcommerceSettingsService
         return $this->paymentMethods ??= PaymentMethod::query()
             ->where('is_active', true)
             ->where('is_checkout_enabled', true)
-            ->availableFor('receive')
+            ->whereIn('direction', ['receive', 'both'])
             ->orderBy('sort_order')
-            ->get(['id', 'key', 'name', 'logo', 'configuration']);
+            ->get(['id', 'key', 'name', 'logo', 'configuration'])
+            // A gateway that is removed or has no keys must not be offered.
+            ->filter(fn (PaymentMethod $method): bool => data_get($method->configuration, 'type') !== PaymentGateways::METHOD_TYPE
+                || app(PaymentGateways::class)->ready($method->key) !== null)
+            ->values();
     }
 
     /** Drops what this request already read, after the settings were saved. */

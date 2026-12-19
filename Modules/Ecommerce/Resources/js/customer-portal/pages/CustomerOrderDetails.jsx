@@ -10,6 +10,7 @@ import { customerOrderService } from "../services/customerOrderService";
 import OrderHistory from "../components/order-details/OrderHistory";
 import OrderProgress from "../components/order-details/OrderProgress";
 import PaymentSubmissionCard from "../components/order-details/PaymentSubmissionCard";
+import PayOnlineCard from "../components/order-details/PayOnlineCard";
 import CustomerReturns from "../components/order-details/CustomerReturns";
 import CustomerPaymentHistory from "../components/order-details/CustomerPaymentHistory";
 import CustomerCancellation from "../components/order-details/CustomerCancellation";
@@ -160,6 +161,7 @@ export default function CustomerOrderDetails() {
                 </section>
 
                 <div className="space-y-5">
+                    <PayOnlineCard order={order} />
                     <PaymentSubmissionCard order={order} onSubmit={submitPayment} />
                     <InfoCard icon={CreditCard} title="Payment">
                         <InfoRow

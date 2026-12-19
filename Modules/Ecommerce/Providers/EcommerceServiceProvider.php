@@ -2,26 +2,29 @@
 
 namespace Modules\Ecommerce\Providers;
 
-use App\Models\Customer;
+use App\Contracts\Payments\PaymentGateway;
 use App\Contracts\PublicSettingsProvider;
+use App\Models\Customer;
 use App\Models\InstalledPackage;
+use App\Models\Invoice;
 use App\Services\CacheManagementService;
 use App\Support\ScheduledCommand;
-use Modules\Ecommerce\Console\RefreshCourierParcels;
-use Modules\Ecommerce\Contracts\CourierProvider;
-use Modules\Ecommerce\Contracts\SellerShippingPolicy;
-use Modules\Ecommerce\Services\DemoCourier;
-use Modules\Ecommerce\Services\EcommercePublicSettings;
-use Modules\Ecommerce\Services\SingleStoreShippingPolicy;
-use App\Models\Invoice;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use Modules\Ecommerce\Console\CheckOnlinePayments;
+use Modules\Ecommerce\Console\RefreshCourierParcels;
+use Modules\Ecommerce\Contracts\CourierProvider;
+use Modules\Ecommerce\Contracts\SellerShippingPolicy;
 use Modules\Ecommerce\Models\EcommerceCoupon;
 use Modules\Ecommerce\Models\EcommerceOrder;
 use Modules\Ecommerce\Models\EcommerceOrderItem;
+use Modules\Ecommerce\Services\DemoCourier;
+use Modules\Ecommerce\Services\DemoPaymentGateway;
 use Modules\Ecommerce\Services\EcommerceInvoiceObserver;
+use Modules\Ecommerce\Services\EcommercePublicSettings;
 use Modules\Ecommerce\Services\EcommerceSettingsService;
+use Modules\Ecommerce\Services\SingleStoreShippingPolicy;
 
 class EcommerceServiceProvider extends ServiceProvider
 {
@@ -30,6 +33,7 @@ class EcommerceServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../Config/config.php', 'ecommerce');
         $this->app->tag([EcommercePublicSettings::class], PublicSettingsProvider::TAG);
         $this->app->tag([DemoCourier::class], CourierProvider::TAG);
+        $this->app->tag([DemoPaymentGateway::class], PaymentGateway::TAG);
         $this->app->bindIf(SellerShippingPolicy::class, SingleStoreShippingPolicy::class);
         config()->set(
             'notification_events.modules.ecommerce',
@@ -80,10 +84,11 @@ class EcommerceServiceProvider extends ServiceProvider
         Invoice::observe(EcommerceInvoiceObserver::class);
 
         if ($this->app->runningInConsole()) {
-            $this->commands([RefreshCourierParcels::class]);
+            $this->commands([RefreshCourierParcels::class, CheckOnlinePayments::class]);
         }
         $this->app->booted(function (): void {
             ScheduledCommand::register('ecommerce:refresh-courier-parcels')->everyThirtyMinutes()->withoutOverlapping();
+            ScheduledCommand::register('ecommerce:check-online-payments')->everyFiveMinutes()->withoutOverlapping();
         });
 
         // Customer lists, audiences and CRM segment on when a customer last ordered.

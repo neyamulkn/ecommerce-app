@@ -6,6 +6,7 @@ use App\Models\Currency;
 use App\Models\Notification;
 use App\Models\PaymentMethod;
 use App\Services\NotificationService;
+use App\Services\PaymentMethodService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\Request;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Ecommerce\Models\EcommerceOrder;
 use Modules\Ecommerce\Models\EcommerceProduct;
 use Modules\Ecommerce\Services\DemoCourier;
+use Modules\Ecommerce\Services\DemoPaymentGateway;
 use Modules\Ecommerce\Services\EcommerceAdminOrderService;
 use Modules\Ecommerce\Services\EcommerceCourierService;
 use Modules\Ecommerce\Services\EcommerceOrderLifecycleService;
@@ -53,6 +55,7 @@ class EcommerceOrderDemoSeeder extends Seeder
             return;
         }
 
+        app(PaymentMethodService::class)->ensureGateway(DemoPaymentGateway::KEY, 'Demo payment', '');
         $this->silenceNotifications();
         $products = $this->products();
         if ($products->isEmpty()) {

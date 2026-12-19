@@ -9,6 +9,7 @@ import { toastNotify } from "@backend/utils/toast";
 import OrderPaymentHistory from "../../../components/orders/OrderPaymentHistory";
 import { ecommerceOrderService } from "../../../services/ecommerceOrderService";
 import { firstError, titleCase } from "./detailHelpers";
+import OnlinePaymentsCard from "./OnlinePaymentsCard";
 import { OrderTabError, OrderTabLoading } from "./OrderTabState";
 import StatusBadge from "./StatusBadge";
 
@@ -108,6 +109,8 @@ export default function PaymentsTab({ orderId, canManage, canRefund, canViewInvo
                     {canManage && order.invoice && Number(order.invoice.due_amount) > 0 && order.order_status !== "cancelled" ? <button type="button" onClick={() => setCollectOpen(true)} className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 text-sm font-semibold text-white hover:bg-violet-700"><CreditCard className="size-4" /> Record payment</button> : null}
                     {canViewInvoice && order.invoice ? <button type="button" onClick={() => navigate(`/admin/invoices/${order.invoice.id}`)} className="mt-2 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 text-sm font-semibold text-blue-700 hover:bg-blue-100"><FileText className="size-4" /> Open invoice</button> : null}
                 </section>
+
+                <OnlinePaymentsCard order={order} canManage={canManage} canRefund={canRefund} onChanged={refresh} />
 
                 {submission ? (
                     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">

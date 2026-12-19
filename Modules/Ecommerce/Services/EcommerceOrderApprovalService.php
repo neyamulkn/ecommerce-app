@@ -37,7 +37,8 @@ class EcommerceOrderApprovalService
     {
         if (! $this->automationEnabled()
             || ! $this->settings->value('payment_handling.auto_confirm_fully_paid_orders', false)
-            || ! in_array($order->order_status, ['pending'], true)) {
+            || ! in_array($order->order_status, ['pending'], true)
+            || data_get($order->metadata, 'online_payment.risky')) {
             return false;
         }
 

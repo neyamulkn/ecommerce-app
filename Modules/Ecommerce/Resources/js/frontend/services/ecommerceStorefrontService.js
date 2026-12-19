@@ -80,5 +80,7 @@ export const ecommerceStorefrontService = {
             orderFormData(payload),
             tokenConfig(CHECKOUT_TOKEN_KEY)
         ),
+    orderPayment: (token) => api.get(`/ecommerce/payments/order/${token}`, { params: { check: 1 } }),
+    payOrder: (token, gateway) => api.post(`/ecommerce/payments/order/${token}`, { gateway }),
     clearCheckout: () => localStorage.removeItem(CHECKOUT_TOKEN_KEY),
 };

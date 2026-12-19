@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\PaymentMethod;
+use App\Services\Payment\PaymentGateways;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -39,6 +40,30 @@ class PaymentMethodService
             'created_by' => $userId,
             'updated_by' => $userId,
         ]);
+    }
+
+    /** The payment method of an online gateway add-on. Safe to call again: the shop's own choices stay. */
+    public function ensureGateway(string $key, string $name, string $settingsPath): PaymentMethod
+    {
+        $method = PaymentMethod::withTrashed()->firstOrNew(['key' => $key]);
+        if (! $method->exists) {
+            $method->fill([
+                'direction' => 'receive',
+                'is_active' => true,
+                'is_checkout_enabled' => true,
+                'sort_order' => ((int) PaymentMethod::query()->max('sort_order')) + 1,
+            ]);
+        }
+        $method->fill([
+            'name' => $name,
+            'is_system' => true,
+            'configuration' => [...($method->configuration ?? []), 'type' => PaymentGateways::METHOD_TYPE, 'settings_path' => $settingsPath],
+        ])->save();
+        if ($method->trashed()) {
+            $method->restore();
+        }
+
+        return $method;
     }
 
     public function update(PaymentMethod $paymentMethod, array $data, ?int $userId): PaymentMethod
@@ -214,6 +239,11 @@ class PaymentMethodService
 
     private function checkoutConfiguration(string $name, array $data, array $existing = []): array
     {
+        // The gateway confirms the payment itself, so there is nothing to explain or to check by hand.
+        if (($existing['type'] ?? null) === PaymentGateways::METHOD_TYPE) {
+            return $existing;
+        }
+
         $instructions = array_key_exists('checkout_instructions', $data)
             ? $data['checkout_instructions']
             : ($existing['checkout_instructions'] ?? null);
