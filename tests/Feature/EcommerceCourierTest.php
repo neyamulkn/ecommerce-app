@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Testing\TestResponse;
 use Illuminate\Validation\ValidationException;
 use Modules\Ecommerce\Data\CourierUpdate;
+use Modules\Ecommerce\Database\Seeders\EcommerceOrderDemoSeeder;
 use Modules\Ecommerce\Models\EcommerceOrder;
 use Modules\Ecommerce\Models\EcommerceProduct;
 use Modules\Ecommerce\Models\EcommerceShipment;
@@ -241,6 +242,22 @@ class EcommerceCourierTest extends TestCase
         $response = $this->putJson('/api/v1/admin/steadfast-courier/settings', $keys)->assertOk()->assertJsonPath('data.api_key_hint', '••••9999');
         $this->assertStringNotContainsString('new-', $response->getContent());
         $this->assertStringNotContainsString('new-', (string) InstalledPackage::query()->where('slug', SteadfastSettings::SLUG)->value('settings->api_key'));
+    }
+
+    public function test_demo_orders_reach_every_stage_without_telling_anyone_and_the_demo_courier_is_local_only(): void
+    {
+        $this->assertNotContains('demo', array_column(app(EcommerceCourierService::class)->options(), 'key'));
+
+        $this->app->detectEnvironment(fn (): string => 'local');
+        $this->seed(EcommerceOrderDemoSeeder::class);
+
+        $this->assertEquals(
+            ['pending' => 2, 'confirmed' => 5, 'ready_to_ship' => 1, 'shipped' => 2, 'completed' => 3, 'cancelled' => 1],
+            EcommerceOrder::query()->selectRaw('order_status, count(*) as total')->groupBy('order_status')->pluck('total', 'order_status')->all(),
+        );
+        $this->assertCount(2, app(EcommerceCourierCashService::class)->parcels('cash')->get());
+        $this->assertSame(0, EcommerceOrder::query()->whereNotNull('customer_email')->count());
+        $this->assertDatabaseCount('notifications', 0);
     }
 
     private function steadfastBooks(array $more = []): void

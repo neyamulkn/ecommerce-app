@@ -8,7 +8,9 @@ use App\Models\InstalledPackage;
 use App\Services\CacheManagementService;
 use App\Support\ScheduledCommand;
 use Modules\Ecommerce\Console\RefreshCourierParcels;
+use Modules\Ecommerce\Contracts\CourierProvider;
 use Modules\Ecommerce\Contracts\SellerShippingPolicy;
+use Modules\Ecommerce\Services\DemoCourier;
 use Modules\Ecommerce\Services\EcommercePublicSettings;
 use Modules\Ecommerce\Services\SingleStoreShippingPolicy;
 use App\Models\Invoice;
@@ -27,6 +29,7 @@ class EcommerceServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../Config/config.php', 'ecommerce');
         $this->app->tag([EcommercePublicSettings::class], PublicSettingsProvider::TAG);
+        $this->app->tag([DemoCourier::class], CourierProvider::TAG);
         $this->app->bindIf(SellerShippingPolicy::class, SingleStoreShippingPolicy::class);
         config()->set(
             'notification_events.modules.ecommerce',
