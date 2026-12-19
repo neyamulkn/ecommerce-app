@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\Ecommerce\Http\Controllers\Customer\CustomerOrderController;
 use Modules\Ecommerce\Http\Controllers\EcommerceCartController;
 use Modules\Ecommerce\Http\Controllers\EcommerceCheckoutController;
+use Modules\Ecommerce\Http\Controllers\EcommerceShippingQuoteController;
 use Modules\Ecommerce\Http\Controllers\EcommerceStorefrontController;
 
 Route::prefix('ecommerce')->name('ecommerce.storefront.')->group(function (): void {
@@ -16,6 +17,9 @@ Route::prefix('ecommerce')->name('ecommerce.storefront.')->group(function (): vo
     Route::patch('/cart/coupon', [EcommerceCartController::class, 'coupon'])->middleware('throttle:20,1')->name('cart.coupon');
     Route::post('/checkout', [EcommerceCheckoutController::class, 'store'])->middleware('throttle:30,1')->name('checkout.store');
     Route::get('/checkout', [EcommerceCheckoutController::class, 'show'])->name('checkout.show');
+    Route::patch('/checkout/area', [EcommerceCheckoutController::class, 'area'])->middleware('throttle:60,1')->name('checkout.area');
+    Route::get('/shipping/areas', [EcommerceShippingQuoteController::class, 'areas'])->name('shipping.areas');
+    Route::post('/shipping/quote', [EcommerceShippingQuoteController::class, 'quote'])->middleware('throttle:120,1')->name('shipping.quote');
     Route::patch('/checkout/coupon', [EcommerceCheckoutController::class, 'coupon'])->middleware('throttle:20,1')->name('checkout.coupon');
     Route::post('/checkout/place-order', [EcommerceCheckoutController::class, 'place'])->middleware('throttle:10,1')->name('checkout.place');
     Route::get('/products', [EcommerceStorefrontController::class, 'index'])->name('products.index');

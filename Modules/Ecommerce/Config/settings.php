@@ -61,6 +61,19 @@ return [
         'button_style' => 'outline',
         'button_text' => '',
     ],
+    // Delivery charges (Ecommerce → Shipping). Zones and their rates live in their own tables.
+    'shipping' => [
+        // A product's own fixed charge counts once per product line ("product") or for every unit ("unit").
+        'fixed_charge_per' => 'product',
+        // cm³ that count as 1 kg, so large but light parcels are priced by their size (0 = off).
+        'volumetric_divisor' => 5000,
+        // Added per unit on top of the zone charge, by the product's shipping class.
+        'class_charges' => [
+            'Bulky' => 0,
+            'Fragile' => 0,
+            'Battery / restricted' => 0,
+        ],
+    ],
     'returns' => [
         'customer_requests_enabled' => true,
         'return_window_days' => 14,

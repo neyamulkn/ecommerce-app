@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             DefaultTranslationSeeder::class,
             QueueManagerSeeder::class,
             LocationSeeder::class,
+            AreaSeeder::class,
             ExpenseCategorySeeder::class,
             // Required modules register their permissions, so roles are assigned after them.
             RequiredModuleSeeder::class,

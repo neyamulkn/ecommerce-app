@@ -117,10 +117,12 @@ class EcommerceBundleService
                 'id', 'title', 'slug', 'sku', 'product_type', 'product_structure',
                 'regular_price', 'sale_price', 'stock', 'manage_stock', 'allow_backorders',
                 'status', 'visibility', 'variation_attributes', 'shipping_type', 'shipping_cost',
+                'shipping_class', 'handling_time', 'weight', 'length', 'width', 'height',
+                'package_weight', 'package_length', 'package_width', 'package_height',
                 'minimum_order_quantity', 'maximum_order_quantity', 'return_profile', 'cancellation_policy', 'deleted_at',
             ])->when(ModuleStatus::enabled('multi-vendor'), fn ($query) => $query->addSelect('seller_id')),
             'bundle.items.product.variants' => fn ($query) => $query->where('is_active', true)
-                ->select(['id', 'product_id', 'sku', 'combination', 'regular_price', 'sale_price', 'stock', 'is_active', 'sort_order']),
+                ->select(['id', 'product_id', 'sku', 'combination', 'regular_price', 'sale_price', 'stock', 'weight', 'is_active', 'sort_order']),
         ]);
     }
 

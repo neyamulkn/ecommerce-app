@@ -21,6 +21,7 @@ class EcommerceCartService
         private readonly EcommerceSettingsService $settings,
         private readonly CurrencyService $currencies,
         private readonly EcommerceCouponService $coupons,
+        private readonly EcommerceShippingCalculator $shipping,
     ) {}
 
     public function current(Request $request, bool $create = true): array
@@ -213,14 +214,17 @@ class EcommerceCartService
                 'is_sale' => (float) $quote['standard_price'] < (float) $quote['regular_price'],
                 'category_ids' => $item->product->categories->modelKeys(),
                 'requires_shipping' => $item->product->product_type === 'physical',
-                'shipping_charge' => $item->product->product_type === 'physical' && $item->product->shipping_type !== 'free'
-                    ? (float) $item->product->shipping_cost : 0,
                 'can_purchase' => $productAvailable && $quote['can_purchase'],
                 'quantity_valid' => $item->quantity >= $minimum && $item->quantity <= $maximum,
                 'in_stock' => ! $item->product->manage_stock || $this->availableStock($item->product, $item->variant) >= $item->quantity
                     || $item->product->allow_backorders,
             ];
         })->values();
+        $delivery = $this->shipping->quote($this->shippingLines($cart->items, $items), null);
+        $items = $items->map(fn (array $item): array => [
+            ...$item,
+            'shipping_charge' => $delivery['charges'][$item['id']]['total'] ?? 0,
+        ]);
         [$coupon, $couponError] = $this->couponPreview($cart, $items, $request, $strictCoupon);
         $couponDiscount = (float) ($coupon['discount_total'] ?? 0);
         $freeShippingMinimum = (float) $this->settings->value('checkout.free_shipping_minimum', 0);
@@ -253,6 +257,20 @@ class EcommerceCartService
                         && $item['in_stock']),
             ],
         ];
+    }
+
+    /** Cart or checkout rows in the shape the shipping calculator reads. */
+    public function shippingLines(Collection $rows, Collection $pricedItems): Collection
+    {
+        $lineTotals = $pricedItems->pluck('line_total', 'id');
+
+        return $rows->toBase()->map(fn ($row): array => [
+            'id' => $row->id,
+            'product' => $row->product,
+            'variant' => $row->variant,
+            'quantity' => (int) $row->quantity,
+            'line_total' => $lineTotals->get($row->id, 0),
+        ]);
     }
 
     /** The cart coupon worked out on the items that can be bought: [coupon, error message]. */

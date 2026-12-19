@@ -6,7 +6,9 @@ use App\Models\Customer;
 use App\Contracts\PublicSettingsProvider;
 use App\Models\InstalledPackage;
 use App\Services\CacheManagementService;
+use Modules\Ecommerce\Contracts\SellerShippingPolicy;
 use Modules\Ecommerce\Services\EcommercePublicSettings;
+use Modules\Ecommerce\Services\SingleStoreShippingPolicy;
 use App\Models\Invoice;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Event;
@@ -23,6 +25,7 @@ class EcommerceServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../Config/config.php', 'ecommerce');
         $this->app->tag([EcommercePublicSettings::class], PublicSettingsProvider::TAG);
+        $this->app->bindIf(SellerShippingPolicy::class, SingleStoreShippingPolicy::class);
         config()->set(
             'notification_events.modules.ecommerce',
             config('ecommerce.notification_events', []),

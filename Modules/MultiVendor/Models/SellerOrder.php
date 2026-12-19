@@ -21,6 +21,7 @@ class SellerOrder extends Model
             'grand_total' => 'decimal:2',
             'commission_total' => 'decimal:2',
             'seller_net_total' => 'decimal:2',
+            'shipping_earning' => 'decimal:2',
             'item_count' => 'integer',
             'quantity_total' => 'integer',
             'placed_at' => 'datetime',

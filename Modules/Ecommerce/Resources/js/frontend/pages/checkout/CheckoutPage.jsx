@@ -18,6 +18,9 @@ import { ecommerceStorefrontService } from "../../services/ecommerceStorefrontSe
 import { productImageUrl } from "../../utils/storefrontProduct";
 import BundleItemSummary from "../../../components/bundles/BundleItemSummary";
 import { responsiveImageProps } from "@/shared/responsiveImage";
+import DeliveryAreaPicker from "../../components/delivery/DeliveryAreaPicker";
+import DeliveryDays from "../../components/delivery/DeliveryDays";
+import useDeliveryArea, { rememberDeliveryArea } from "../../hooks/useDeliveryArea";
 
 const emptyForm = {
     contact: { name: "", email: "", phone: "" },
@@ -49,6 +52,9 @@ export default function CheckoutPage() {
     const [couponError, setCouponError] = useState("");
     const [couponBusy, setCouponBusy] = useState(false);
     const paymentRefreshId = useRef(0);
+    const [areaBusy, setAreaBusy] = useState(false);
+    const { countries, defaultCountryId, areaId: rememberedAreaId, loaded: areasLoaded } = useDeliveryArea();
+    const triedRememberedArea = useRef(false);
 
     const selectPaymentMethod = async (method) => {
         const refreshId = ++paymentRefreshId.current;
@@ -72,6 +78,38 @@ export default function CheckoutPage() {
             }
         }
     };
+
+    const chooseArea = async (id) => {
+        const refreshId = ++paymentRefreshId.current;
+        setAddress("location_id", id);
+        rememberDeliveryArea(id);
+        if (!id) {
+            setCheckout((current) => ({ ...current, delivery: { ...current.delivery, status: "needs_area", parcels: [] } }));
+            return;
+        }
+        setAreaBusy(true);
+        try {
+            const { data } = await ecommerceStorefrontService.chooseDeliveryArea({
+                location_id: id,
+                payment_method: form.payment_method || null,
+            });
+            if (refreshId === paymentRefreshId.current) setCheckout(data.data.session);
+        } catch (requestError) {
+            if (refreshId === paymentRefreshId.current) setError(errorMessage(requestError));
+        } finally {
+            setAreaBusy(false);
+        }
+    };
+
+    // The area picked on the product page or in the cart carries over, unless this checkout already has one.
+    useEffect(() => {
+        if (!checkout || !areasLoaded || triedRememberedArea.current) return;
+        triedRememberedArea.current = true;
+        if (checkout.delivery?.enabled && checkout.requires_shipping && !checkout.delivery.area_id && rememberedAreaId) {
+            chooseArea(rememberedAreaId);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [checkout, areasLoaded]);
 
     const applyCoupon = async (code) => {
         setCouponBusy(true);
@@ -110,6 +148,7 @@ export default function CheckoutPage() {
                             ...current.shipping_address,
                             ...(session.saved_address || {}),
                             country: session.saved_address?.country || current.shipping_address.country || session.default_country || "",
+                            location_id: session.delivery?.area_id || null,
                         },
                     payment_method: defaultPaymentMethod,
                 }));
@@ -150,7 +189,8 @@ export default function CheckoutPage() {
             setError(errorMessage(requestError));
             if (
                 requestError?.response?.data?.errors?.items ||
-                requestError?.response?.data?.errors?.pricing
+                requestError?.response?.data?.errors?.pricing ||
+                requestError?.response?.data?.errors?.["shipping_address.location_id"]
             ) {
                 try {
                     const { data } = await ecommerceStorefrontService.checkout({
@@ -256,6 +296,9 @@ export default function CheckoutPage() {
     const storeCreditApplied = form.apply_store_credit
         ? Math.min(Number(checkout.store_credit?.balance || 0), Number(checkout.grand_total || 0))
         : 0;
+    const usesAreas = Boolean(checkout.delivery?.enabled) && countries.length > 0;
+    const needsArea = usesAreas && checkout.delivery.status === "needs_area";
+    const parcels = checkout.delivery?.parcels || [];
     const remainingTotal = Math.max(0, Number(checkout.grand_total || 0) - storeCreditApplied);
 
     return (
@@ -350,6 +393,17 @@ export default function CheckoutPage() {
 
                         {checkout.requires_shipping && (
                             <Section number="2" title={t("Delivery address")} icon={<Truck size={20} />}>
+                                {usesAreas ? (
+                                    <div className="mb-4">
+                                        <DeliveryAreaPicker required countries={countries} defaultCountryId={defaultCountryId}
+                                            value={form.shipping_address.location_id} onChange={chooseArea} disabled={submitting} />
+                                        {!needsArea ? (
+                                            <p className="mt-2 text-sm font-medium text-slate-600">
+                                                <DeliveryDays min={checkout.delivery.min_days} max={checkout.delivery.max_days} />
+                                            </p>
+                                        ) : null}
+                                    </div>
+                                ) : null}
                                 <div className="grid gap-4 sm:grid-cols-2">
                                     <Field
                                         label={t("Street address")}
@@ -360,29 +414,33 @@ export default function CheckoutPage() {
                                         className="sm:col-span-2"
                                     />
                                     <Field
-                                        label={t("City")}
+                                        label={usesAreas ? t("Town / City") : t("City")}
                                         autoComplete="address-level2"
                                         value={form.shipping_address.city}
                                         onChange={(value) => setAddress("city", value)}
                                     />
-                                    <Field
-                                        label={t("State / Region")}
-                                        autoComplete="address-level1"
-                                        value={form.shipping_address.state}
-                                        onChange={(value) => setAddress("state", value)}
-                                    />
+                                    {usesAreas ? null : (
+                                        <Field
+                                            label={t("State / Region")}
+                                            autoComplete="address-level1"
+                                            value={form.shipping_address.state}
+                                            onChange={(value) => setAddress("state", value)}
+                                        />
+                                    )}
                                     <Field
                                         label={t("Postal code")}
                                         autoComplete="postal-code"
                                         value={form.shipping_address.postal_code}
                                         onChange={(value) => setAddress("postal_code", value)}
                                     />
-                                    <Field
-                                        label={t("Country")}
-                                        autoComplete="country-name"
-                                        value={form.shipping_address.country}
-                                        onChange={(value) => setAddress("country", value)}
-                                    />
+                                    {usesAreas ? null : (
+                                        <Field
+                                            label={t("Country")}
+                                            autoComplete="country-name"
+                                            value={form.shipping_address.country}
+                                            onChange={(value) => setAddress("country", value)}
+                                        />
+                                    )}
                                 </div>
                             </Section>
                         )}
@@ -693,16 +751,34 @@ export default function CheckoutPage() {
                                     accent
                                 />
                             ) : null}
-                            <TotalRow
-                                label={t("Shipping")}
-                                freeLabel={t("Free")}
-                                value={
-                                    Number(checkout.shipping_total)
-                                        ? checkout.shipping_total
-                                        : "Free"
-                                }
-                                currency={checkout.currency}
-                            />
+                            {needsArea ? (
+                                <div className="flex justify-between gap-3 text-slate-600">
+                                    <span>{t("Shipping")}</span>
+                                    <span className="text-right">{t("Choose your area")}</span>
+                                </div>
+                            ) : (
+                                <TotalRow
+                                    label={t("Shipping")}
+                                    freeLabel={t("Free")}
+                                    value={
+                                        Number(checkout.shipping_total)
+                                            ? checkout.shipping_total
+                                            : "Free"
+                                    }
+                                    currency={checkout.currency}
+                                />
+                            )}
+                            {/* Several shops send several parcels: show what makes up the charge. */}
+                            {!needsArea && parcels.length > 1 && Number(checkout.shipping_total) > 0 ? (
+                                <ul className="space-y-1 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-500">
+                                    {parcels.map((parcel) => (
+                                        <li key={parcel.seller_id || 0} className="flex justify-between gap-3">
+                                            <span className="truncate">{t("Parcel from {shop}", { shop: parcel.seller || t("our store") })}</span>
+                                            <span className="shrink-0">{Number(parcel.charge) > 0 ? formatCurrency(parcel.charge, checkout.currency) : t("Free")}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : null}
                             {storeCreditApplied > 0 ? (
                                 <TotalRow
                                     label="Store Credit"
@@ -722,6 +798,7 @@ export default function CheckoutPage() {
                             disabled={
                                 submitting ||
                                 couponBusy ||
+                                areaBusy ||
                                 guestBlocked ||
                                 !checkout.can_place_order
                             }

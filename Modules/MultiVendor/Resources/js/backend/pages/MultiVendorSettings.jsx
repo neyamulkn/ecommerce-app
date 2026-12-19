@@ -110,6 +110,52 @@ export default function MultiVendorSettings() {
                     </section>
 
                     <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <h2 className="text-lg font-bold text-slate-900">Delivery charges</h2>
+                        <p className="mt-1 text-sm text-slate-500">
+                            How customers pay for delivery when an order has products of several sellers. Zones
+                            and store rates are set in Ecommerce → Shipping.
+                        </p>
+                        <div className="mt-4">
+                            <InputSelect
+                                name="shipping_charge_mode"
+                                label="Delivery charge"
+                                value={settings.shipping_charge_mode || "seller"}
+                                disabled={!can("multi-vendor-settings-edit")}
+                                options={[
+                                    { value: "order", label: "One charge per order (store collects and ships everything)" },
+                                    { value: "seller", label: "One charge per seller, at the store's rates" },
+                                    { value: "seller_rates", label: "One charge per seller, sellers may set their own rates" },
+                                ]}
+                                onChange={(value) =>
+                                    setSettings((current) => ({ ...current, shipping_charge_mode: value }))
+                                }
+                            />
+                        </div>
+                        {settings.shipping_charge_mode !== "order" ? (
+                            <div className="mt-4 flex items-start justify-between gap-5 rounded-lg bg-slate-50 p-4">
+                                <div>
+                                    <h3 className="font-semibold text-slate-900">Pay delivery charges to sellers</h3>
+                                    <p className="mt-1 text-sm text-slate-500">
+                                        Turn on when sellers pay their own courier. What the customer paid for
+                                        the parcel is added to the seller&apos;s earnings after delivery, without commission.
+                                    </p>
+                                </div>
+                                <ToggleButton
+                                    title="Pay delivery charges to sellers"
+                                    isActive={Boolean(settings.pay_shipping_to_sellers)}
+                                    disabled={!can("multi-vendor-settings-edit")}
+                                    onClick={() =>
+                                        setSettings((current) => ({
+                                            ...current,
+                                            pay_shipping_to_sellers: !current.pay_shipping_to_sellers,
+                                        }))
+                                    }
+                                />
+                            </div>
+                        ) : null}
+                    </section>
+
+                    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                         <h2 className="text-lg font-bold text-slate-900">Returns</h2>
                         <p className="mt-1 text-sm text-slate-500">
                             Admins always control payment refunds. Choose whether sellers can also

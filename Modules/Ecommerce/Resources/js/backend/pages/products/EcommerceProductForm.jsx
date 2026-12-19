@@ -65,7 +65,7 @@ const emptyProduct = {
     gallery: [],
     video_source: "youtube",
     video_url: "",
-    shipping_type: "flat",
+    shipping_type: "zone",
     shipping_cost: "",
     shipping_time: "",
     shipping_class: "Standard",
@@ -637,14 +637,17 @@ export default function EcommerceProductForm({
                                             updateField("shipping_type", event.target.value)
                                         }
                                     >
+                                        <option value="zone">By area and weight (shipping zones)</option>
+                                        <option value="flat">Own fixed charge</option>
                                         <option value="free">Free shipping</option>
-                                        <option value="flat">Flat rate</option>
-                                        <option value="zone">Shipping zone rate</option>
-                                        <option value="calculated">Calculated by carrier</option>
+                                        {form.shipping_type === "calculated" ? <option value="calculated">By area and weight</option> : null}
                                     </select>
                                 </Field>
-                                {form.shipping_type === "flat" ? (
-                                    <Field label="Shipping charge">
+                                {form.shipping_type !== "free" ? (
+                                    <Field
+                                        label="Shipping charge"
+                                        hint={form.shipping_type === "flat" ? undefined : "Used only while the store has no shipping zones."}
+                                    >
                                         <input
                                             type="number"
                                             min="0"

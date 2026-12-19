@@ -167,12 +167,23 @@ return [
             'sort_order' => 10,
         ],
         [
+            'slug' => 'ecommerce-shipping',
+            'name' => 'Shipping',
+            'icon' => 'Truck',
+            'route' => '/ecommerce/shipping',
+            'page' => 'EcommerceShipping',
+            'sort_order' => 11,
+            'permissions' => [
+                ['ecommerce-shipping-edit', 'Edit Shipping', 'edit'],
+            ],
+        ],
+        [
             'slug' => 'ecommerce-settings',
             'name' => 'Checkout Settings',
             'icon' => 'Settings2',
             'route' => '/ecommerce/settings',
             'page' => 'EcommerceSettings',
-            'sort_order' => 11,
+            'sort_order' => 12,
             'permissions' => [
                 ['ecommerce-settings-edit', 'Edit Settings', 'edit'],
             ],

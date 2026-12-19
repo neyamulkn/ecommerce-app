@@ -10,6 +10,7 @@ use Modules\MultiVendor\Http\Controllers\SellerPortalAuthController;
 use Modules\MultiVendor\Http\Controllers\SellerProductController;
 use Modules\MultiVendor\Http\Controllers\SellerReturnController;
 use Modules\MultiVendor\Http\Controllers\SellerRoleController;
+use Modules\MultiVendor\Http\Controllers\SellerShippingController;
 use Modules\MultiVendor\Http\Controllers\SellerStaffController;
 
 Route::prefix('seller')->middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): void {
@@ -30,6 +31,10 @@ Route::prefix('seller')->middleware(EnsureFrontendRequestsAreStateful::class)->g
         Route::get('/me', [SellerPortalAuthController::class, 'me']);
         Route::get('/dashboard', SellerDashboardController::class);
         Route::put('/profile', [SellerPortalAuthController::class, 'updatePreferences'])
+            ->middleware('seller.permission:seller-settings-manage');
+        Route::get('/shipping', [SellerShippingController::class, 'show'])
+            ->middleware('seller.permission:seller-settings-view,seller-settings-manage');
+        Route::put('/shipping', [SellerShippingController::class, 'update'])
             ->middleware('seller.permission:seller-settings-manage');
         Route::post('/workspace', [SellerPortalAuthController::class, 'switchWorkspace']);
         Route::post('/logout', [SellerPortalAuthController::class, 'logout']);

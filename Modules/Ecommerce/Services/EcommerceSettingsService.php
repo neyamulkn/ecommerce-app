@@ -53,6 +53,12 @@ class EcommerceSettingsService
             ->get(['id', 'key', 'name', 'logo', 'configuration']);
     }
 
+    /** Drops what this request already read, after the settings were saved. */
+    public function refresh(): void
+    {
+        $this->settings = null;
+    }
+
     public static function forgetSharedCache(): void
     {
         Cache::forget(self::CACHE_KEY);

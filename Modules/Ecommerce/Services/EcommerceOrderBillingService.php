@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Event;
 use Modules\Ecommerce\Models\EcommerceOrder;
 use Modules\Ecommerce\Models\EcommerceOrderItem;
 use Modules\Ecommerce\Models\EcommerceReturnItem;
+use Modules\Ecommerce\Support\OrderShipping;
 use Modules\Ecommerce\Support\OrderItemVariantLabel;
 
 class EcommerceOrderBillingService
@@ -129,14 +130,18 @@ class EcommerceOrderBillingService
             max(0, (float) data_get($order->metadata, 'manual_discount.amount', 0)),
         );
         $discount = round($manualDiscount + $activeItems->sum('discount'), 2);
+        $shipping = OrderShipping::isTracked($order)
+            ? OrderShipping::remaining($order, $order->items)
+            : (float) $order->shipping_total;
         $total = round(max(
             0,
-            $subtotal - $discount + (float) $order->shipping_total + (float) $order->tax_total,
+            $subtotal - $discount + $shipping + (float) $order->tax_total,
         ), 2);
 
         $order->update([
             'subtotal' => $subtotal,
             'discount_total' => $discount,
+            'shipping_total' => $shipping,
             'grand_total' => $total,
         ]);
 

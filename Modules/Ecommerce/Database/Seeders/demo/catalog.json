@@ -122,6 +122,7 @@
             "regular_price": 49.99,
             "sale_price": 29.99,
             "stock": 64,
+            "package_weight": 0.2,
             "featured": true,
             "tags": [
                 "earbuds",
@@ -139,6 +140,7 @@
             "regular_price": 34.99,
             "sale_price": 24.99,
             "stock": 38,
+            "package_weight": 0.9,
             "tags": [
                 "speaker",
                 "bluetooth"
@@ -154,6 +156,7 @@
             "regular_price": 88.99,
             "sale_price": 64.99,
             "stock": 22,
+            "package_weight": 0.6,
             "tags": [
                 "headphones"
             ],
@@ -178,6 +181,7 @@
             "regular_price": 64.99,
             "sale_price": 39.99,
             "stock": 47,
+            "package_weight": 0.25,
             "featured": true,
             "tags": [
                 "smartwatch",
@@ -204,6 +208,7 @@
             "regular_price": 31.99,
             "sale_price": 27.99,
             "stock": 30,
+            "package_weight": 0.2,
             "tags": [
                 "kids",
                 "gps"
@@ -219,6 +224,7 @@
             "regular_price": 14.99,
             "sale_price": 9.99,
             "stock": 120,
+            "package_weight": 0.15,
             "tags": [
                 "charger",
                 "usb-c"
@@ -234,6 +240,7 @@
             "regular_price": 27.99,
             "sale_price": 18.99,
             "stock": 75,
+            "package_weight": 0.35,
             "tags": [
                 "power bank"
             ]
@@ -248,6 +255,7 @@
             "regular_price": 889.99,
             "sale_price": 798.99,
             "stock": 12,
+            "package_weight": 2.4,
             "featured": true,
             "tags": [
                 "laptop"
@@ -275,6 +283,7 @@
             "regular_price": 21.99,
             "sale_price": 14.99,
             "stock": 88,
+            "package_weight": 0.25,
             "tags": [
                 "gaming",
                 "mouse"
@@ -290,6 +299,7 @@
             "regular_price": 58.99,
             "sale_price": 44.99,
             "stock": 34,
+            "package_weight": 1.2,
             "tags": [
                 "keyboard"
             ],
@@ -314,6 +324,8 @@
             "regular_price": 379.99,
             "sale_price": 328.99,
             "stock": 9,
+            "package_weight": 6.5,
+            "package_size": [70, 50, 20],
             "tags": [
                 "monitor",
                 "4k"
@@ -329,6 +341,7 @@
             "regular_price": 44.99,
             "sale_price": 32.99,
             "stock": 41,
+            "package_weight": 0.45,
             "tags": [
                 "controller"
             ]
@@ -343,6 +356,7 @@
             "regular_price": 77.99,
             "sale_price": 58.99,
             "stock": 18,
+            "package_weight": 4.2,
             "featured": true,
             "tags": [
                 "coffee",
@@ -359,6 +373,8 @@
             "regular_price": 94.99,
             "sale_price": 69.99,
             "stock": 26,
+            "package_weight": 5.5,
+            "package_size": [38, 38, 40],
             "tags": [
                 "air fryer"
             ]
@@ -373,6 +389,7 @@
             "regular_price": 23.99,
             "sale_price": 16.99,
             "stock": 52,
+            "package_weight": 1.1,
             "tags": [
                 "lamp",
                 "led"
@@ -387,6 +404,7 @@
             "color": "#64748B",
             "regular_price": 41.99,
             "stock": 15,
+            "package_weight": 7,
             "tags": [
                 "dinnerware"
             ]
@@ -401,6 +419,7 @@
             "regular_price": 35.99,
             "sale_price": 24.99,
             "stock": 44,
+            "package_weight": 0.9,
             "tags": [
                 "backpack"
             ],
@@ -425,6 +444,7 @@
             "regular_price": 51.99,
             "sale_price": 39.99,
             "stock": 36,
+            "package_weight": 0.9,
             "featured": true,
             "tags": [
                 "sneakers",
@@ -459,6 +479,7 @@
             "regular_price": 17.99,
             "sale_price": 12.99,
             "stock": 70,
+            "package_weight": 0.2,
             "tags": [
                 "wallet"
             ]
@@ -473,6 +494,7 @@
             "regular_price": 24.99,
             "sale_price": 14.99,
             "stock": 58,
+            "package_weight": 0.15,
             "tags": [
                 "sunglasses"
             ],
@@ -496,6 +518,7 @@
             "regular_price": 16.99,
             "sale_price": 11.99,
             "stock": 95,
+            "package_weight": 0.15,
             "tags": [
                 "skincare"
             ]
@@ -510,6 +533,7 @@
             "regular_price": 41.99,
             "sale_price": 29.99,
             "stock": 27,
+            "package_weight": 0.8,
             "tags": [
                 "hair dryer"
             ]
@@ -524,6 +548,7 @@
             "regular_price": 21.99,
             "sale_price": 15.99,
             "stock": 40,
+            "package_weight": 1.8,
             "tags": [
                 "scale",
                 "health"
@@ -539,6 +564,7 @@
             "regular_price": 124.99,
             "sale_price": 98.99,
             "stock": 14,
+            "package_weight": 20,
             "tags": [
                 "fitness"
             ]
@@ -553,6 +579,8 @@
             "regular_price": 97.99,
             "sale_price": 74.99,
             "stock": 11,
+            "package_weight": 2.6,
+            "package_size": [60, 18, 18],
             "tags": [
                 "camping"
             ]
@@ -567,6 +595,7 @@
             "regular_price": 11.99,
             "sale_price": 8.99,
             "stock": 150,
+            "package_weight": 0.5,
             "tags": [
                 "bottle"
             ],
@@ -591,6 +620,7 @@
             "regular_price": 88.99,
             "sale_price": 64.99,
             "stock": 21,
+            "package_weight": 2.2,
             "featured": true,
             "tags": [
                 "drill",
@@ -607,6 +637,7 @@
             "regular_price": 55.99,
             "sale_price": 39.99,
             "stock": 33,
+            "package_weight": 6,
             "tags": [
                 "tool kit"
             ]
@@ -621,6 +652,7 @@
             "regular_price": 25.99,
             "sale_price": 18.99,
             "stock": 48,
+            "package_weight": 0.5,
             "tags": [
                 "multimeter"
             ]
@@ -635,6 +667,7 @@
             "regular_price": 74.99,
             "sale_price": 49.99,
             "stock": 19,
+            "package_weight": 0.7,
             "featured": true,
             "tags": [
                 "drone"
@@ -650,6 +683,7 @@
             "regular_price": 51.99,
             "sale_price": 36.99,
             "stock": 25,
+            "package_weight": 1.4,
             "tags": [
                 "rc car"
             ]
@@ -664,6 +698,7 @@
             "regular_price": 28.99,
             "sale_price": 21.99,
             "stock": 60,
+            "package_weight": 1.3,
             "tags": [
                 "blocks",
                 "kids"
@@ -679,6 +714,7 @@
             "regular_price": 68.99,
             "sale_price": 47.99,
             "stock": 23,
+            "package_weight": 0.5,
             "tags": [
                 "dashcam"
             ]
@@ -693,6 +729,7 @@
             "regular_price": 33.99,
             "sale_price": 24.99,
             "stock": 29,
+            "package_weight": 1.2,
             "tags": [
                 "tire",
                 "inflator"
@@ -708,6 +745,7 @@
             "regular_price": 9.99,
             "sale_price": 6.99,
             "stock": 140,
+            "package_weight": 0.2,
             "tags": [
                 "car accessories"
             ]

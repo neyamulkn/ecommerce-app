@@ -30,6 +30,8 @@ class EcommerceAdminOrderService
         private readonly EcommerceOrderPolicyService $orderPolicies,
         private readonly InvoiceManager $invoices,
         private readonly CurrencyService $currencies,
+        private readonly EcommerceShippingCalculator $shipping,
+        private readonly EcommerceShippingZoneService $shippingZones,
     ) {}
 
     public function options(bool $includeStaffAssignment = false): array
@@ -405,10 +407,29 @@ class EcommerceAdminOrderService
         $tax = round((float) ($data['tax_total'] ?? 0), 2);
         $grandTotal = round($subtotal - $manualDiscount + $shipping + $tax, 2);
 
-        return $this->quoteData(
-            $customer, $resolved, $regularSubtotal, $subtotal, $manualDiscount,
-            $shipping, $tax, $grandTotal, (float) ($data['received_amount'] ?? 0),
-        );
+        return [
+            ...$this->quoteData(
+                $customer, $resolved, $regularSubtotal, $subtotal, $manualDiscount,
+                $shipping, $tax, $grandTotal, (float) ($data['received_amount'] ?? 0),
+            ),
+            'suggested_shipping' => $this->suggestedShipping($resolved, $data['shipping_address'] ?? null),
+        ];
+    }
+
+    /** What the shipping zones would charge for this order; staff may use it or type another amount. */
+    private function suggestedShipping(Collection $lines, ?array $address): ?string
+    {
+        $quote = $this->shipping->quote($lines->map(fn (array $line): array => [
+            'id' => $line['line_key'],
+            'product' => $line['product'],
+            'variant' => $line['variant_model'],
+            'quantity' => $line['quantity'],
+            'line_total' => $line['line_total'],
+        ]), $this->shippingZones->matchAddress($address));
+
+        return $quote['status'] === EcommerceShippingCalculator::STATUS_READY
+            ? number_format($quote['total'], 2, '.', '')
+            : null;
     }
 
     private function resolveLines(Collection $inputLines, Collection $products, Collection $variants): Collection

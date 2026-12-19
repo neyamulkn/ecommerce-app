@@ -17,7 +17,7 @@ class ListSellerFinanceRequest extends FormRequest
         return [
             'search' => ['nullable', 'string', 'max:100'],
             'status' => ['nullable', Rule::in(['requested', 'approved', 'processing', 'paid', 'rejected', 'cancelled'])],
-            'entry_type' => ['nullable', Rule::in(['sale_earning', 'return_reversal', 'payout', 'adjustment'])],
+            'entry_type' => ['nullable', Rule::in(['sale_earning', 'shipping_earning', 'return_reversal', 'payout', 'adjustment'])],
             'seller_id' => ['nullable', 'integer', 'exists:sellers,id'],
             'scope' => ['nullable', Rule::in([
                 'seller_category', 'seller', 'category', 'global_price_band', 'global_default',

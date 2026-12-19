@@ -343,6 +343,11 @@ function OrderDetails({
                             <p className="mt-1 font-semibold">
                                 {money(order.grand_total, order.currency)}
                             </p>
+                            {Number(order.shipping_earning) > 0 ? (
+                                <p className="text-xs text-slate-500">
+                                    + {money(order.shipping_earning, order.currency)} delivery
+                                </p>
+                            ) : null}
                         </div>
                     </div>
                     <section className="grid gap-4 rounded-xl border border-slate-200 p-4 sm:grid-cols-2">

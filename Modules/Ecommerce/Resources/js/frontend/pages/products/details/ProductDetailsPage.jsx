@@ -33,6 +33,7 @@ import {
 } from "../../../utils/storefrontProduct";
 import ProductDescriptionSections from "./ProductDescriptionSections";
 import ProductPurchasePolicies from "./ProductPurchasePolicies";
+import ProductDeliveryEstimate from "../../../components/delivery/ProductDeliveryEstimate";
 import BundleHowItWorks from "./BundleHowItWorks";
 import BundleSelectionSummary from "./BundleSelectionSummary";
 import BundleMobileBar from "./BundleMobileBar";
@@ -772,6 +773,7 @@ export default function ProductDetailsPage() {
                             </p>
                         ) : null}
 
+                        {product.product_type !== "digital" ? <ProductDeliveryEstimate payload={hasValidVariant ? cartPayload() : null} currency={currency} /> : null}
                         <ProductPurchasePolicies product={product} bundle={isBundle} compact={isMixMatch} />
                         </div>
                     </div>

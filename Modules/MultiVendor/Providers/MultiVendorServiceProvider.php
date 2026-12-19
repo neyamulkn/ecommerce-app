@@ -5,7 +5,9 @@ namespace Modules\MultiVendor\Providers;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use Modules\Ecommerce\Contracts\SellerShippingPolicy;
 use Modules\Ecommerce\Models\EcommerceOrder;
+use Modules\MultiVendor\Services\MarketplaceShippingPolicy;
 use Modules\Ecommerce\Models\EcommerceReturn;
 use Modules\Ecommerce\Models\EcommerceShipment;
 use Modules\MultiVendor\Contracts\SellerCommissionBenefitResolver;
@@ -27,6 +29,7 @@ class MultiVendorServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../Config/config.php', 'multi-vendor');
         $this->app->singleton(SellerCommissionRegistry::class);
+        $this->app->bind(SellerShippingPolicy::class, MarketplaceShippingPolicy::class);
         $this->app->bindIf(
             SellerCommissionBenefitResolver::class,
             DefaultSellerCommissionBenefitResolver::class,

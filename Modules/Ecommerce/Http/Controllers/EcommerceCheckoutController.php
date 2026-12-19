@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Modules\Ecommerce\Http\Requests\ApplyEcommerceCouponRequest;
+use Modules\Ecommerce\Http\Requests\ChooseEcommerceDeliveryAreaRequest;
 use Modules\Ecommerce\Http\Requests\PlaceEcommerceOrderRequest;
 use Modules\Ecommerce\Http\Requests\StartEcommerceCheckoutRequest;
 use Modules\Ecommerce\Services\EcommerceCheckoutService;
@@ -46,6 +47,15 @@ class EcommerceCheckoutController extends Controller
             'message' => 'Your order has been placed.',
             'data' => $this->checkout->place($request, $request->validated()),
         ], 201);
+    }
+
+    public function area(ChooseEcommerceDeliveryAreaRequest $request): JsonResponse
+    {
+        return response()->json(['success' => true, 'data' => $this->checkout->chooseArea(
+            $request,
+            (int) $request->validated('location_id'),
+            $request->validated('payment_method'),
+        )]);
     }
 
     public function coupon(ApplyEcommerceCouponRequest $request): JsonResponse

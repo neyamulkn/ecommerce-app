@@ -17,6 +17,10 @@ import {
 } from "@frontend/hooks/useStorefrontCart";
 import { formatCurrency } from "@/shared/utils/currencyFormat";
 
+import DeliveryAreaPicker from "../../components/delivery/DeliveryAreaPicker";
+import useDeliveryArea from "../../hooks/useDeliveryArea";
+import useShippingQuote from "../../hooks/useShippingQuote";
+
 import { formatVariant } from "../../../formatVariant";
 import BundleItemSummary from "../../../components/bundles/BundleItemSummary";
 import DealProductCard, { ProductCardSkeleton } from "../../components/storefront/DealProductCard";
@@ -94,7 +98,17 @@ export default function CartPage() {
     // The coupon is worked out on the whole cart; with only some items selected, checkout recalculates it.
     const couponDiscount = allSelected && !cart?.coupon_error ? Number(cart?.coupon_discount || 0) : 0;
     const freeShipping = cart?.free_shipping;
-    const total = Math.max(0, subtotal - couponDiscount);
+    const shipsFree = Boolean(freeShipping) && Number(freeShipping.remaining) <= 0;
+    const delivery = useDeliveryArea();
+    // `lines` only makes the estimate refresh when a quantity changes.
+    const shippingQuote = useShippingQuote(
+        selectedItems.length && delivery.countries.length
+            ? { cart_item_ids: selectedIds, lines: selectedItems.map((item) => item.quantity).join() }
+            : null,
+        delivery.areaId
+    );
+    const shipping = shipsFree ? 0 : shippingQuote?.total ?? null;
+    const total = Math.max(0, subtotal - couponDiscount) + Number(shipping || 0);
 
     const run = async (itemId, action) => {
         setBusyId(itemId);
@@ -220,10 +234,16 @@ export default function CartPage() {
                             ) : null}
                             <SummaryRow
                                 label={t("Shipping")}
-                                value={freeShipping && Number(freeShipping.remaining) <= 0
-                                    ? <span className="font-semibold text-emerald-600">{t("Free")}</span>
-                                    : t("Calculated at checkout")}
+                                value={shipping === null
+                                    ? t("Calculated at checkout")
+                                    : Number(shipping) > 0
+                                        ? formatCurrency(shipping, currency)
+                                        : <span className="font-semibold text-emerald-600">{t("Free")}</span>}
                             />
+                            {delivery.countries.length && !shipsFree ? (
+                                <DeliveryAreaPicker compact countries={delivery.countries} defaultCountryId={delivery.defaultCountryId}
+                                    value={delivery.areaId} onChange={delivery.setAreaId} />
+                            ) : null}
                         </div>
                         {savings + couponDiscount > 0 ? (
                             <p className="rounded-xl bg-emerald-50 px-3 py-2 text-center text-sm font-bold text-emerald-700">

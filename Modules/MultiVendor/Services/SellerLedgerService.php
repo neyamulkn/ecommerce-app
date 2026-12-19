@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Ecommerce\Models\EcommerceReturn;
 use Modules\Ecommerce\Models\EcommerceShipment;
 use Modules\MultiVendor\Models\SellerLedgerEntry;
+use Modules\MultiVendor\Models\SellerOrder;
 use Modules\MultiVendor\Models\SellerPayout;
 
 class SellerLedgerService
@@ -57,6 +58,30 @@ class SellerLedgerService
                     'shipment_id' => $shipment->id,
                     'shipment_quantity' => (int) $shipmentItem->quantity,
                 ], JSON_THROW_ON_ERROR),
+                'available_at' => $availableAt,
+                'occurred_at' => $shipment->delivered_at ?? $now,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+        }
+
+        $sellerOrderIds = $shipment->items->pluck('orderItem.seller_order_id')->filter()->unique();
+        $sellerOrders = SellerOrder::query()->whereIn('id', $sellerOrderIds)->where('shipping_earning', '>', 0)->get();
+        foreach ($sellerOrders as $sellerOrder) {
+            $rows[] = [
+                'seller_id' => $sellerOrder->seller_id,
+                'seller_order_id' => $sellerOrder->id,
+                'order_item_id' => null,
+                'entry_type' => 'shipping_earning',
+                'direction' => 'credit',
+                'currency' => $shipment->order->currency,
+                'amount' => $sellerOrder->shipping_earning,
+                'gross_amount' => 0,
+                'commission_amount' => 0,
+                'description' => 'Delivery charge of '.$shipment->order->order_number,
+                // Once per order, however many shipments the seller splits it into.
+                'idempotency_key' => "seller-order:{$sellerOrder->id}:shipping",
+                'metadata' => json_encode(['shipment_id' => $shipment->id], JSON_THROW_ON_ERROR),
                 'available_at' => $availableAt,
                 'occurred_at' => $shipment->delivered_at ?? $now,
                 'created_at' => $now,
@@ -157,7 +182,8 @@ class SellerLedgerService
                 ->orderBy('id')
                 ->lockForUpdate()
                 ->get(['id']);
-            DB::table('seller_ledger_entries')->upsert($rows, ['idempotency_key'], []);
+            // Entries that exist stay as they are. An empty update list would make this a plain insert that fails on them.
+            DB::table('seller_ledger_entries')->upsert($rows, ['idempotency_key'], ['idempotency_key']);
         });
     }
 }

@@ -70,6 +70,12 @@ export default [
         permission: "ecommerce-product-features",
     },
     {
+        path: "ecommerce/shipping",
+        page: "EcommerceShipping",
+        title: "Shipping",
+        permission: "ecommerce-shipping",
+    },
+    {
         path: "ecommerce/settings",
         page: "EcommerceSettings",
         title: "Ecommerce Settings",

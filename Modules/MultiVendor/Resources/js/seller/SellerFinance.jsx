@@ -188,6 +188,7 @@ export default function SellerFinance() {
                                   label: "Transaction type",
                                   options: [
                                       { value: "sale_earning", label: "Sale earning" },
+                                      { value: "shipping_earning", label: "Delivery charge" },
                                       { value: "return_reversal", label: "Return adjustment" },
                                       { value: "payout", label: "Payout" },
                                       { value: "adjustment", label: "Adjustment" },

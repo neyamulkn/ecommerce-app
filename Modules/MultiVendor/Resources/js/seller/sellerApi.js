@@ -18,6 +18,11 @@ export const sellerApi = {
         await prepareSession();
         return api.put("/profile", form);
     },
+    deliveryRates: () => api.get("/shipping"),
+    saveDeliveryRates: async (rates) => {
+        await prepareSession();
+        return api.put("/shipping", { rates });
+    },
     switchWorkspace: async (sellerId) => {
         await prepareSession();
         return api.post("/workspace", { seller_id: sellerId });

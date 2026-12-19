@@ -33,6 +33,7 @@ class PlaceEcommerceOrderRequest extends FormRequest
             'contact.name' => ['required', 'string', 'max:150'],
             'contact.email' => ['nullable', 'email', 'max:190', 'required_without:contact.phone'],
             'contact.phone' => ['nullable', 'string', 'max:40', 'required_without:contact.email'],
+            'shipping_address.location_id' => ['nullable', 'integer'],
             'shipping_address.address' => ['nullable', 'string', 'max:500'],
             'shipping_address.city' => ['nullable', 'string', 'max:100'],
             'shipping_address.state' => ['nullable', 'string', 'max:100'],

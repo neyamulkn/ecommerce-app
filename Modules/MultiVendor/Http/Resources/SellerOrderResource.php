@@ -20,6 +20,7 @@ class SellerOrderResource extends JsonResource
             'items_subtotal' => $this->items_subtotal,
             'discount_total' => $this->discount_total,
             'grand_total' => $this->grand_total,
+            'shipping_earning' => $this->shipping_earning,
             'item_count' => $this->item_count,
             'quantity_total' => $this->quantity_total,
             'placed_at' => $this->placed_at?->toISOString(),

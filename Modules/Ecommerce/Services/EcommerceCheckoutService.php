@@ -19,6 +19,7 @@ use Modules\Ecommerce\Models\EcommerceCheckoutSession;
 use Modules\Ecommerce\Models\EcommerceOrder;
 use Modules\Ecommerce\Models\EcommerceProduct;
 use Modules\Ecommerce\Models\EcommerceProductVariant;
+use Modules\Ecommerce\Support\OrderShipping;
 
 class EcommerceCheckoutService
 {
@@ -38,6 +39,8 @@ class EcommerceCheckoutService
         private readonly InvoiceManager $invoices,
         private readonly CurrencyService $currencies,
         private readonly EcommerceCouponService $coupons,
+        private readonly EcommerceShippingCalculator $shipping,
+        private readonly EcommerceShippingZoneService $shippingZones,
     ) {}
 
     public function start(Request $request, array $data): array
@@ -169,13 +172,11 @@ class EcommerceCheckoutService
         $customer = $this->carts->customer($request);
         $quotes = $this->prices->quoteMany($session->items, $request, $customer);
         $subtotal = 0.0;
-        $shipping = 0.0;
         $requiresShipping = false;
 
         $items = $session->items->map(function ($item) use (
             $quotes,
             &$subtotal,
-            &$shipping,
             &$requiresShipping,
         ): array {
             $quote = $quotes->get((string) $item->id);
@@ -188,9 +189,6 @@ class EcommerceCheckoutService
 
             if ($item->product->product_type === 'physical') {
                 $requiresShipping = true;
-                if ($item->product->shipping_type !== 'free') {
-                    $shipping += (float) $item->product->shipping_cost;
-                }
             }
 
             return [
@@ -215,14 +213,20 @@ class EcommerceCheckoutService
                 'offer_discount' => $quote['offer_discount'] ?? 0,
                 'coupon_allowed' => $quote['coupon_allowed'] ?? true,
                 'is_sale' => (float) $quote['standard_price'] < (float) $quote['regular_price'],
-                'shipping_charge' => $item->product->product_type === 'physical' && $item->product->shipping_type !== 'free'
-                    ? (float) $item->product->shipping_cost : 0,
                 'can_purchase' => $productAvailable && $quote['can_purchase'],
                 'in_stock' => ! $item->product->manage_stock
                     || $item->product->allow_backorders
                     || (int) ($item->variant?->stock ?? $item->product->stock) >= $item->quantity,
             ];
         })->values();
+        $savedAddress = $requiresShipping ? $this->lastShippingAddress($session->customer_id) : null;
+        $areaId = $requiresShipping ? $this->shippingZones->matchAddress($session->shipping_address ?: $savedAddress) : null;
+        $delivery = $this->shipping->quote($this->carts->shippingLines($session->items, $items), $areaId);
+        $items = $items->map(fn (array $item): array => [
+            ...$item,
+            'shipping_charge' => $delivery['charges'][$item['id']]['total'] ?? 0,
+            'shipping_fixed' => $delivery['charges'][$item['id']]['fixed'] ?? 0,
+        ]);
         $paymentMethods = $this->settings->checkoutPaymentMethods();
         $eligiblePaymentMethod = $paymentMethods->contains('key', $selectedPaymentMethod)
             ? $selectedPaymentMethod
@@ -281,13 +285,18 @@ class EcommerceCheckoutService
                 'coupon_discount' => (float) ($coupon['allocations'][$item['id']] ?? 0),
             ];
         });
-        $shipping = max(0, $shipping
+        $shipping = max(0, $delivery['total']
             - (float) ($promotion['shipping_discount'] ?? 0)
             - (float) ($coupon['shipping_discount'] ?? 0));
         $freeShippingMinimum = (float) $this->settings->value('checkout.free_shipping_minimum', 0);
-        if ($freeShippingMinimum > 0 && $subtotal - $discount >= $freeShippingMinimum) {
+        if ($delivery['status'] === EcommerceShippingCalculator::STATUS_NEEDS_AREA
+            || ($freeShippingMinimum > 0 && $subtotal - $discount >= $freeShippingMinimum)) {
+            // Free, or not known yet: then the total leaves delivery out until an area is chosen.
             $shipping = 0.0;
         }
+        $shipping = round($shipping, 2);
+        $shippingShares = OrderShipping::spread($shipping, $items->pluck('shipping_charge', 'id')->all());
+        $items = $items->map(fn (array $item): array => [...$item, 'shipping_total' => $shippingShares[$item['id']] ?? 0]);
         $grandTotal = max(0, round($subtotal - $discount + $shipping, 2));
 
         return [
@@ -298,10 +307,11 @@ class EcommerceCheckoutService
                 'currency' => $session->currency,
                 'customer_id' => $session->customer_id,
                 'contact' => $session->contact,
-                'saved_address' => $requiresShipping ? $this->lastShippingAddress($session->customer_id) : null,
+                'saved_address' => $savedAddress,
                 'default_country' => $this->checkoutCountry($customer),
                 'items' => $items,
                 'requires_shipping' => $requiresShipping,
+                'delivery' => $this->shipping->present($delivery, $areaId),
                 'guest_checkout_allowed' => (bool) $this->settings->value('checkout.allow_guest_checkout', true),
                 'login_during_checkout_allowed' => (bool) $this->settings->value('checkout.allow_login_during_checkout', true),
                 'account_creation_allowed' => (bool) $this->settings->value('checkout.allow_account_creation', true),
@@ -416,6 +426,8 @@ class EcommerceCheckoutService
                 }
             });
 
+            // The area sent with the order decides the charge, whatever the session held before.
+            $lockedSession->shipping_address = $data['shipping_address'] ?? null;
             $summary = $this->summary(
                 $lockedSession,
                 $request,
@@ -424,6 +436,15 @@ class EcommerceCheckoutService
                 true,
                 $paymentMethod?->key,
             )['session'];
+            if ($summary['delivery']['status'] === EcommerceShippingCalculator::STATUS_NEEDS_AREA) {
+                throw ValidationException::withMessages(['shipping_address.location_id' => 'Choose your delivery area.']);
+            }
+            if ($summary['delivery']['area_id']) {
+                $data['shipping_address'] = [
+                    ...($data['shipping_address'] ?? []),
+                    ...$this->shippingZones->addressParts($summary['delivery']['area_id']),
+                ];
+            }
             if (! $summary['can_place_order']) {
                 throw ValidationException::withMessages(['items' => 'One or more products cannot be purchased.']);
             }
@@ -479,6 +500,10 @@ class EcommerceCheckoutService
                 'metadata' => [
                     'promotion' => $summary['promotion'],
                     'coupon' => $summary['coupon'],
+                    'shipping' => $summary['requires_shipping'] ? [
+                        ...array_diff_key($summary['delivery'], ['enabled' => true, 'status' => true]),
+                        'paid_to_sellers' => $this->shipping->sellersReceiveCharges(),
+                    ] : null,
                     'payment_method_name' => $remainingTotal > 0 ? $paymentMethod?->name : 'Store Credit',
                     'payment_method_type' => $remainingTotal > 0 ? $paymentType : 'store_credit',
                     'store_credit_applied' => number_format($storeCreditAmount, 2, '.', ''),
@@ -539,6 +564,7 @@ class EcommerceCheckoutService
                             '.',
                             '',
                         ),
+                        'shipping_total' => number_format((float) $summaryItem['shipping_total'], 2, '.', ''),
                         'pricing_source' => $summaryItem['pricing_source'],
                         'pricing_rule_id' => $summaryItem['pricing_rule_id'],
                         'pricing_snapshot' => $summaryItem,
@@ -667,6 +693,15 @@ class EcommerceCheckoutService
         });
     }
 
+    /** Remembers the delivery area on the session and reprices the checkout for it. */
+    public function chooseArea(Request $request, int $locationId, ?string $paymentMethod): array
+    {
+        [$session, $token] = $this->resolveSession($request);
+        $session->update(['shipping_address' => ['location_id' => $locationId]]);
+
+        return $this->summary($session, $request, $token, strictCoupon: false, selectedPaymentMethod: $paymentMethod);
+    }
+
     private function checkoutCountry(?Customer $customer): string
     {
         $country = trim((string) ($customer?->present_country ?: $customer?->country));
@@ -750,7 +785,7 @@ class EcommerceCheckoutService
         $address = is_string($address) ? json_decode($address, true) : $address;
 
         return is_array($address) && filled($address['address'] ?? null)
-            ? array_intersect_key($address, array_flip(['address', 'city', 'state', 'postal_code', 'country']))
+            ? array_intersect_key($address, array_flip(['address', 'area', 'city', 'state', 'postal_code', 'country', 'location_id']))
             : null;
     }
 

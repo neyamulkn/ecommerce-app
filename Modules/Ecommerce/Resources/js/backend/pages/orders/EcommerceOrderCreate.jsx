@@ -112,10 +112,11 @@ export default function EcommerceOrderCreate() {
         items: form.items.map(({ product_id, variant_id, quantity }) => ({ product_id, variant_id, quantity })),
         discount_type: canDiscount ? form.discount_type : 'fixed',
         discount_value: canDiscount ? Number(form.discount_value || 0) : 0,
+        shipping_address: { city: form.shipping_address.city, state: form.shipping_address.state, country: form.shipping_address.country },
         shipping_total: Number(form.shipping_total || 0),
         tax_total: Number(form.tax_total || 0),
         received_amount: Number(form.received_amount || 0),
-    }), [canDiscount, form.customer_id, form.customer_mode, form.discount_type, form.discount_value, form.items, form.received_amount, form.shipping_total, form.tax_total]);
+    }), [canDiscount, form.customer_id, form.customer_mode, form.discount_type, form.discount_value, form.items, form.received_amount, form.shipping_address.city, form.shipping_address.country, form.shipping_address.state, form.shipping_total, form.tax_total]);
 
     useEffect(() => {
         if ((quotePayload.customer_mode === 'existing' && !quotePayload.customer_id) || !quotePayload.items.length) {
@@ -324,7 +325,7 @@ export default function EcommerceOrderCreate() {
                         onAddCustomer={() => setCustomerDrawerOpen(true)}
                     />
                     <ProductsSection customerId={form.customer_id} enabled={form.customer_mode === 'walk_in' || Boolean(form.customer_id)} currency={options.currency} items={form.items} quoteItems={quote?.items} error={errors.items} onAdd={addProduct} onQuantity={setQuantity} onRemove={removeProduct} />
-                    <DeliverySection address={form.shipping_address} courier={form.courier} shippingTotal={form.shipping_total} requiresShipping={quote?.requires_shipping ?? true} errors={errors} onAddress={changeAddress} onChange={change} />
+                    <DeliverySection address={form.shipping_address} courier={form.courier} shippingTotal={form.shipping_total} suggestedShipping={quote?.suggested_shipping} requiresShipping={quote?.requires_shipping ?? true} errors={errors} onAddress={changeAddress} onChange={change} />
                     <OrderInformationSection sources={options.sources} source={form.order_source} assignedTo={form.assigned_to} canAssign={canAssign && options.has_multiple_staff === true} customerNote={form.customer_note} internalNote={form.internal_note} errors={errors} onChange={change} />
                 </main>
 

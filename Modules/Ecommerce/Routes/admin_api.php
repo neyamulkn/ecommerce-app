@@ -7,6 +7,7 @@ use Modules\Ecommerce\Http\Controllers\Admin\EcommerceDashboardController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceOrderController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceProductController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceSettingController;
+use Modules\Ecommerce\Http\Controllers\Admin\EcommerceShippingController;
 
 Route::prefix('ecommerce')
     ->group(function (): void {
@@ -88,6 +89,16 @@ Route::prefix('ecommerce')
             ->middleware('role.permission:ecommerce-products-edit');
         Route::delete('/products/{product}', [EcommerceProductController::class, 'destroy'])
             ->middleware('role.permission:ecommerce-products-delete');
+
+        Route::get('/shipping', [EcommerceShippingController::class, 'index'])
+            ->middleware('role.permission:ecommerce-shipping');
+        Route::middleware('role.permission:ecommerce-shipping-edit')->group(function (): void {
+            Route::put('/shipping/options', [EcommerceShippingController::class, 'updateOptions']);
+            Route::post('/shipping/products/use-zones', [EcommerceShippingController::class, 'useZonesForProducts']);
+            Route::post('/shipping/zones', [EcommerceShippingController::class, 'store']);
+            Route::put('/shipping/zones/{zone}', [EcommerceShippingController::class, 'update']);
+            Route::delete('/shipping/zones/{zone}', [EcommerceShippingController::class, 'destroy']);
+        });
 
         Route::get('/settings', [EcommerceSettingController::class, 'show'])
             ->middleware('role.permission:ecommerce-settings');

@@ -1,1 +1,0 @@
-import{_ as n}from"../module.frontend.Dd4XiK6K.js";function o(e){n.useEffect(()=>{if(!e)return;const t=document.title;return document.title=e,()=>{document.title=t}},[e])}export{o as u};

@@ -15,7 +15,7 @@ class SellerOrderService
         return SellerOrder::query()
             ->select([
                 'id', 'order_id', 'seller_id', 'seller_order_number', 'status', 'currency',
-                'items_subtotal', 'discount_total', 'grand_total', 'item_count', 'quantity_total', 'placed_at',
+                'items_subtotal', 'discount_total', 'grand_total', 'shipping_earning', 'item_count', 'quantity_total', 'placed_at',
             ])
             ->with(['order:id,order_number,customer_name,payment_status,placed_at'])
             ->where('seller_id', $seller->id)

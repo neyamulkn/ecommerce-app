@@ -8,6 +8,6 @@ class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call([EcommerceProductSeeder::class, EcommerceStorefrontDemoSeeder::class]);
+        $this->call([EcommerceProductSeeder::class, EcommerceStorefrontDemoSeeder::class, ShippingZoneDemoSeeder::class]);
     }
 }

@@ -5,7 +5,7 @@ import PaymentMethodSelect from '@backend/components/input/PaymentMethodSelect';
 
 import CreateOrderSection, { Field, inputClass } from './CreateOrderSection';
 
-export function DeliverySection({ address, courier, shippingTotal, requiresShipping, errors, onAddress, onChange }) {
+export function DeliverySection({ address, courier, shippingTotal, suggestedShipping, requiresShipping, errors, onAddress, onChange }) {
     if (!requiresShipping) return null;
 
     return (
@@ -45,6 +45,11 @@ export function DeliverySection({ address, courier, shippingTotal, requiresShipp
                 </Field>
                 <Field label={'Shipping charge'} error={errors.shipping_total}>
                     <input type={'number'} min={'0'} step={'0.01'} className={inputClass} value={shippingTotal} onChange={(event) => onChange('shipping_total', event.target.value)} />
+                    {suggestedShipping !== null && suggestedShipping !== undefined && Number(suggestedShipping) !== Number(shippingTotal) ? (
+                        <button type={'button'} onClick={() => onChange('shipping_total', suggestedShipping)} className={'mt-1.5 text-xs font-semibold text-blue-600 hover:underline'}>
+                            Use the shipping zone rate: {suggestedShipping}
+                        </button>
+                    ) : null}
                 </Field>
             </div>
         </CreateOrderSection>

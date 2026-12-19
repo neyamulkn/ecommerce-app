@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Ecommerce\Models\EcommerceOrder;
 use Modules\Ecommerce\Models\EcommerceOrderItem;
 use Modules\Ecommerce\Models\EcommerceReturnItem;
+use Modules\Ecommerce\Support\OrderShipping;
 use Modules\MultiVendor\Models\SellerOrder;
 
 class SellerOrderProjectionService
@@ -64,8 +65,9 @@ class SellerOrderProjectionService
             }
             $groups = $items->groupBy(fn (EcommerceOrderItem $item): int => $snapshots[$item->id]['seller_id']);
             $returned = EcommerceReturnItem::refundedQuantitiesForOrder($order->id);
+            $paysShipping = OrderShipping::isPaidToSellers($order);
             $now = now();
-            $rows = $groups->map(function (Collection $sellerItems, int|string $sellerId) use ($order, $now, $snapshots, $returned): array {
+            $rows = $groups->map(function (Collection $sellerItems, int|string $sellerId) use ($order, $now, $snapshots, $returned, $paysShipping): array {
                 $orderCancelled = $order->order_status === 'cancelled';
                 // Units still on the order (not cancelled), and of those the units the customer returned for a refund.
                 $keptQuantity = fn (EcommerceOrderItem $item): int => $orderCancelled ? 0 : max(0, (int) $item->quantity - (int) $item->cancelled_quantity);
@@ -89,6 +91,8 @@ class SellerOrderProjectionService
                     )), 2),
                     'commission_total' => round($sellerItems->sum(fn (EcommerceOrderItem $item): float => $snapshots[$item->id]['commission'] * $activeRatio($item)), 2),
                     'seller_net_total' => round($sellerItems->sum(fn (EcommerceOrderItem $item): float => $snapshots[$item->id]['net'] * $activeRatio($item)), 2),
+                    // Delivery stays earned after a return; a parcel cancelled before it left earns nothing.
+                    'shipping_earning' => $paysShipping && ! $orderCancelled ? OrderShipping::remaining($order, $sellerItems) : 0,
                     'item_count' => $sellerItems->filter(fn (EcommerceOrderItem $item): bool => $keptQuantity($item) - $returnedQuantity($item) > 0)->count(),
                     'quantity_total' => $activeQuantity,
                     'placed_at' => $order->placed_at,
@@ -102,7 +106,7 @@ class SellerOrderProjectionService
                 ['order_id', 'seller_id'],
                 [
                     'status', 'currency', 'items_subtotal', 'discount_total', 'grand_total',
-                    'commission_total', 'seller_net_total', 'item_count', 'quantity_total',
+                    'commission_total', 'seller_net_total', 'shipping_earning', 'item_count', 'quantity_total',
                     'placed_at', 'updated_at',
                 ],
             );
@@ -124,7 +128,6 @@ class SellerOrderProjectionService
         });
     }
 
-    /** @return array<int, int> order item id => units returned in completed, refunded returns */
     /** A seller's part shows its own returns; a seller whose items all stayed with the customer stays completed. */
     private function sellerStatus(EcommerceOrder $order, int $activeQuantity, int $returnedQuantity): string
     {

@@ -110,6 +110,10 @@ class EcommerceProductSeeder extends Seeder
                     'brand' => $item['brand'],
                     'tags' => $item['tags'] ?? [],
                     'shipping_cost' => 4.99,
+                    'package_weight' => $item['package_weight'] ?? null,
+                    'package_length' => $item['package_size'][0] ?? null,
+                    'package_width' => $item['package_size'][1] ?? null,
+                    'package_height' => $item['package_size'][2] ?? null,
                     'status' => 'published',
                     'is_featured' => (bool) ($item['featured'] ?? false),
                 ], $categories[$item['category']]->id);

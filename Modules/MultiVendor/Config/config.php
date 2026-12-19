@@ -11,6 +11,9 @@ return [
         'require_admin_approval' => true,
         'fulfillment_mode' => 'admin',
         'return_management_mode' => 'admin',
+        // 'order': one charge per order, 'seller': one per seller, 'seller_rates': sellers may set their own rates.
+        'shipping_charge_mode' => 'seller',
+        'pay_shipping_to_sellers' => false,
         'commission_enabled' => true,
         // Safety fallback used only if the required Global Default rule is missing.
         'default_commission_type' => 'percentage',
