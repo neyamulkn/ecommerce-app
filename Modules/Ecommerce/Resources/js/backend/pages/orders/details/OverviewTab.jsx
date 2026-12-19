@@ -58,6 +58,7 @@ function OrderItems({ order }) {
                                 {image ? <img src={image} alt="" className="size-16 shrink-0 rounded-xl border border-slate-200 object-cover" /> : <span className="grid size-16 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-400"><Package className="size-6" /></span>}
                                 <div className="min-w-0">
                                     <h3 className="font-semibold text-slate-900">{item.product_name}</h3>
+                                    {item.seller ? <p className="mt-0.5 text-xs font-medium text-slate-600">Sold by {item.seller}</p> : null}
                                     <BundleItemSummary bundle={item.bundle} />
                                     <p className="mt-1 text-xs text-slate-500">{item.sku ? `SKU: ${item.sku}` : "No SKU"}{variant ? ` / ${variant}` : ""}</p>
                                     {item.pricing_source && item.pricing_source !== "regular" ? <span className="mt-2 inline-flex rounded-md bg-blue-50 px-2 py-1 text-[11px] font-medium text-blue-700">{titleCase(item.pricing_source)} price applied</span> : null}
@@ -91,6 +92,13 @@ function OrderTotal({ order }) {
                 <MoneyRow label="Subtotal" value={money(order.subtotal, order.currency)} />
                 {Number(order.discount_total) > 0 ? <MoneyRow label="Discount" value={`-${money(order.discount_total, order.currency)}`} tone="text-emerald-600" /> : null}
                 <MoneyRow label="Shipping" value={money(order.shipping_total, order.currency)} />
+                {(order.parcels || []).length > 1 && Number(order.shipping_total) > 0 ? (
+                    <ul className="space-y-1 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-500">
+                        {order.parcels.map((parcel) => (
+                            <li key={parcel.seller_id || 0} className="flex justify-between gap-3"><span className="truncate">{parcel.seller || "Store"} · {Number(parcel.weight)} kg</span><span>{money(parcel.charge, order.currency)}</span></li>
+                        ))}
+                    </ul>
+                ) : null}
                 {Number(order.tax_total) > 0 ? <MoneyRow label="Tax" value={money(order.tax_total, order.currency)} /> : null}
                 <div className="flex justify-between border-t border-slate-200 pt-3 text-lg font-bold text-slate-950"><span>Total</span><span>{money(order.grand_total, order.currency)}</span></div>
             </div>

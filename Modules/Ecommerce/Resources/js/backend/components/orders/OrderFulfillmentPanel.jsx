@@ -47,13 +47,15 @@ export default function OrderFulfillmentPanel({ order, canEdit, canCancel, onCha
     );
     const singleItem = remainingItems.length === 1;
 
+    // Sellers ship their own parcels, so the form starts with the items of one seller.
     useEffect(() => {
+        const inParcel = (item) => !order.separate_parcels || item.seller_id === remainingItems[0].seller_id;
         setSelected(
             Object.fromEntries(
-                remainingItems.map((item) => [item.id, Number(item.remaining_quantity)])
+                remainingItems.map((item) => [item.id, inParcel(item) ? Number(item.remaining_quantity) : 0])
             )
         );
-    }, [order.id, order.shipments, remainingItems]);
+    }, [order.id, order.separate_parcels, order.shipments, remainingItems]);
 
     const createShipment = async () => {
         const items = remainingItems
@@ -222,6 +224,7 @@ export default function OrderFulfillmentPanel({ order, canEdit, canCancel, onCha
                                     <div className="min-w-0 flex-1">
                                         <p className="truncate text-sm font-semibold text-slate-800">{item.product_name}</p>
                                         <p className="text-xs text-slate-500">
+                                            {item.seller ? `${item.seller} · ` : ""}
                                             {singleItem && Number(item.remaining_quantity) === 1
                                                 ? "1 item will be included"
                                                 : `${item.remaining_quantity} available`}

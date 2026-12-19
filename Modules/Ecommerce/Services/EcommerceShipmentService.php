@@ -96,7 +96,7 @@ class EcommerceShipmentService
         string $toStatus,
         ?int $userId,
     ): EcommerceOrder {
-        [$order, $changed] = DB::transaction(function () use ($order, $shipment, $toStatus, $userId): array {
+        [$order, $shipment, $changed] = DB::transaction(function () use ($order, $shipment, $toStatus, $userId): array {
             $order = EcommerceOrder::query()->lockForUpdate()->findOrFail($order->id);
             $shipment = EcommerceShipment::query()->lockForUpdate()->findOrFail($shipment->id);
 
@@ -106,7 +106,7 @@ class EcommerceShipmentService
 
             $fromShipmentStatus = $shipment->status;
             if ($fromShipmentStatus === $toStatus) {
-                return [$order, false];
+                return [$order, $shipment, false];
             }
 
             $this->validateShipmentTransition($fromShipmentStatus, $toStatus);
@@ -128,7 +128,8 @@ class EcommerceShipmentService
                 $userId,
             );
 
-            return [$order, true];
+            // The updated copy: listeners (seller earnings) look at its new status.
+            return [$order, $shipment, true];
         });
 
         if ($changed && $toStatus !== 'cancelled') {

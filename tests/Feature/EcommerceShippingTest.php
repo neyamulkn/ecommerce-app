@@ -17,6 +17,8 @@ use Modules\Ecommerce\Models\EcommerceShippingZone;
 use Modules\Ecommerce\Providers\EcommerceServiceProvider;
 use Modules\Ecommerce\Services\EcommerceAdminOrderService;
 use Modules\Ecommerce\Services\EcommerceOrderItemCancellationService;
+use Modules\Ecommerce\Services\EcommerceOrderLifecycleService;
+use Modules\Ecommerce\Services\EcommerceShipmentService;
 use Modules\Ecommerce\Services\EcommerceShippingZoneService;
 use Modules\MultiVendor\Models\Seller;
 use Modules\MultiVendor\Models\SellerLedgerEntry;
@@ -206,13 +208,15 @@ class EcommerceShippingTest extends TestCase
         $this->assertSame('0.00', SellerOrder::query()->where('seller_id', $sellerB->id)->value('shipping_earning'));
 
         $itemA = $order->items()->where('seller_id', $sellerA->id)->firstOrFail();
-        $shipment = $order->shipments()->create([
-            'seller_order_id' => $itemA->seller_order_id, 'shipment_number' => 'SHP-1', 'status' => 'delivered', 'delivered_at' => now(),
-        ]);
-        $shipment->items()->create(['order_item_id' => $itemA->id, 'quantity' => 1]);
+        // The same steps staff take on the order page.
+        $shipments = app(EcommerceShipmentService::class);
+        app(EcommerceOrderLifecycleService::class)->transition($order, 'confirmed', null);
+        $shipments->create($order->refresh(), ['status' => 'shipped', 'items' => [['order_item_id' => $itemA->id, 'quantity' => 1]]], null);
+        $shipment = $order->shipments()->firstOrFail();
+        $shipments->updateStatus($order, $shipment, 'delivered', null);
+        $this->assertSame(1, SellerLedgerEntry::query()->where('entry_type', 'sale_earning')->count());
         app(SellerLedgerService::class)->recordDeliveredShipment($shipment->fresh());
-        app(SellerLedgerService::class)->recordDeliveredShipment($shipment->fresh());
-
+        $this->assertSame(1, SellerLedgerEntry::query()->where('entry_type', 'sale_earning')->count());
         $entry = SellerLedgerEntry::query()->where('entry_type', 'shipping_earning')->sole();
         $this->assertSame($sellerA->id, (int) $entry->seller_id);
         $this->assertSame(60.0, (float) $entry->amount);

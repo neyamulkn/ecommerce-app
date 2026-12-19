@@ -96,7 +96,7 @@ export default function EcommerceShipping() {
                     <button
                         type="button"
                         onClick={() => setEditing({})}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700"
+                        className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700"
                     >
                         <Plus size={17} /> Add zone
                     </button>

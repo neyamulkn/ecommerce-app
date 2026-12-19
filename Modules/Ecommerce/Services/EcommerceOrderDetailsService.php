@@ -4,7 +4,9 @@ namespace Modules\Ecommerce\Services;
 
 use App\Http\Resources\Admin\PaymentTransactionResource;
 use App\Services\StoreCreditService;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Modules\Ecommerce\Contracts\SellerShippingPolicy;
 use Modules\Ecommerce\Models\EcommerceOrder;
 use Modules\Ecommerce\Models\EcommerceShipment;
 
@@ -15,6 +17,7 @@ class EcommerceOrderDetailsService
         private readonly EcommercePaymentRefundAllocator $refunds,
         private readonly StoreCreditService $storeCredit,
         private readonly EcommerceSettingsService $settings,
+        private readonly SellerShippingPolicy $sellers,
     ) {}
 
     public function workspace(EcommerceOrder $order): array
@@ -50,9 +53,10 @@ class EcommerceOrderDetailsService
     public function overview(EcommerceOrder $order): array
     {
         $order->load([
-            'items:id,order_id,product_id,variant_id,product_name,sku,variant_snapshot,quantity,regular_unit_price,unit_price,line_total,discount_total,pricing_source,pricing_snapshot,cancellation_policy,return_profile,is_cancellable,is_returnable,return_window_days,cancelled_quantity,cancelled_total',
+            'items:id,order_id,seller_id,product_id,variant_id,product_name,sku,variant_snapshot,quantity,regular_unit_price,unit_price,line_total,discount_total,pricing_source,pricing_snapshot,cancellation_policy,return_profile,is_cancellable,is_returnable,return_window_days,cancelled_quantity,cancelled_total',
             'assignedStaff:id,name,email,phone',
         ]);
+        $sellers = $this->sellerNames($order->items);
 
         return [
             'id' => $order->id,
@@ -73,6 +77,7 @@ class EcommerceOrderDetailsService
             'subtotal' => $order->subtotal,
             'discount_total' => $order->discount_total,
             'shipping_total' => $order->shipping_total,
+            'parcels' => data_get($order->metadata, 'shipping.parcels', []),
             'tax_total' => $order->tax_total,
             'grand_total' => $order->grand_total,
             'billing_address' => $order->billing_address,
@@ -83,6 +88,7 @@ class EcommerceOrderDetailsService
                 'product_id' => $item->product_id,
                 'variant_id' => $item->variant_id,
                 'product_name' => $item->product_name,
+                'seller' => $sellers[$item->seller_id] ?? null,
                 'sku' => $item->sku,
                 'image' => data_get($item->pricing_snapshot, 'image'),
                 'variant' => $item->variant_snapshot,
@@ -103,12 +109,20 @@ class EcommerceOrderDetailsService
         ];
     }
 
+    /** @return array<int, string> keyed by seller id */
+    private function sellerNames(Collection $items): array
+    {
+        $ids = $items->pluck('seller_id')->filter()->unique()->values()->all();
+
+        return $ids === [] ? [] : $this->sellers->sellerNames($ids);
+    }
+
     public function fulfillment(EcommerceOrder $order): array
     {
         $order->load([
             'items' => fn ($query) => $query
                 ->select([
-                    'id', 'order_id', 'product_id', 'product_name', 'sku', 'quantity',
+                    'id', 'order_id', 'seller_id', 'product_id', 'product_name', 'sku', 'quantity',
                     'cancelled_quantity', 'unit_price', 'line_total',
                 ])
                 ->with('product:id,product_type'),
@@ -128,6 +142,7 @@ class EcommerceOrderDetailsService
                 ->limit(100),
         ]);
 
+        $sellers = $this->sellerNames($order->items);
         $quantities = [];
         foreach ($order->shipments as $shipment) {
             foreach ($shipment->items as $shipmentItem) {
@@ -152,12 +167,16 @@ class EcommerceOrderDetailsService
             'requires_shipping' => $order->items->contains(
                 fn ($item): bool => ! $item->product || $item->product->product_type !== 'digital',
             ),
-            'items' => $order->items->map(function ($item) use ($quantities): array {
+            // Each seller sends its own parcel, so a shipment should not mix sellers.
+            'separate_parcels' => (bool) data_get($order->metadata, 'shipping.separate_parcels'),
+            'items' => $order->items->map(function ($item) use ($quantities, $sellers): array {
                 $progress = $quantities[(int) $item->id] ?? ['allocated' => 0, 'shipped' => 0];
 
                 return [
                     'id' => $item->id,
                     'product_name' => $item->product_name,
+                    'seller_id' => $item->seller_id,
+                    'seller' => $sellers[$item->seller_id] ?? null,
                     'sku' => $item->sku,
                     'quantity' => $item->quantity,
                     'cancelled_quantity' => $item->cancelled_quantity,

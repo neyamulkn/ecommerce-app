@@ -1,1 +1,0 @@
-import{R as u}from"../module.BaRpjFQp.js";const r=globalThis.GoFlyPackageHost.shared.AuthContext;function o(){const{user:e}=r.useAuth();return u.useCallback(s=>{if(!s||e?.is_super_admin)return!0;const t=e?.permission_keys||[];return t.includes("*")||t.includes(s)},[e])}export{r as A,o as u};
