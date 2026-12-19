@@ -252,6 +252,7 @@ class EcommerceOrderDetailsService
             'payment_method' => $order->payment_method,
             'payment_method_name' => data_get($order->metadata, 'payment_method_name'),
             'payment_submission' => data_get($order->metadata, 'payment_submission'),
+            'cod_advance' => data_get($order->metadata, 'cod.advance', 0),
             'currency' => $order->currency,
             'store_credit' => [
                 'enabled' => (bool) $customer,

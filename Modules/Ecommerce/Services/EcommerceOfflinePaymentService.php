@@ -45,8 +45,12 @@ class EcommerceOfflinePaymentService
                 ]);
             }
 
+            // A cash on delivery customer sent only the advance; the courier collects the rest.
+            $advance = (float) data_get($order->metadata, 'cod.advance', 0);
+            $due = (float) $invoice->due_amount;
+
             $this->invoices->recordPayment($invoice, [
-                'amount' => (float) $invoice->due_amount,
+                'amount' => $advance > 0 ? min($advance, $due) : $due,
                 'method' => $order->payment_method,
                 'reference_no' => $submission['reference'] ?? null,
                 'received_by' => $reviewedBy,

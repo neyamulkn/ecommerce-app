@@ -17,6 +17,7 @@ use Modules\Ecommerce\Models\EcommerceShippingZone;
 use Modules\Ecommerce\Providers\EcommerceServiceProvider;
 use Modules\Ecommerce\Services\EcommerceAdminOrderService;
 use Modules\Ecommerce\Services\EcommerceCodService;
+use Modules\Ecommerce\Services\EcommerceOfflinePaymentService;
 use Modules\Ecommerce\Services\EcommerceOrderItemCancellationService;
 use Modules\Ecommerce\Services\EcommerceSettingsService;
 use Modules\Ecommerce\Services\EcommerceShippingZoneService;
@@ -179,6 +180,11 @@ class EcommerceCashOnDeliveryTest extends TestCase
         $order = EcommerceOrder::query()->firstOrFail();
         $this->assertEquals(60, $order->metadata['cod']['advance']);
         $this->assertSame('pending_review', $order->metadata['payment_submission']['status']);
+
+        // Only the advance was received: the courier still collects the rest.
+        app(EcommerceOfflinePaymentService::class)->verify($order, null);
+        $invoice = $order->activeInvoice()->firstOrFail();
+        $this->assertEquals([60, 100], [$invoice->paid_amount, $invoice->due_amount]);
     }
 
     public function test_cancelling_items_lowers_a_percentage_charge(): void
