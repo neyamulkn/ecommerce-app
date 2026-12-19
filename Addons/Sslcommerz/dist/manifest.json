@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "addon",
+  "key": "sslcommerz",
+  "version": "1.0.0",
+  "scope": "module",
+  "module": "ecommerce",
+  "surfaces": [
+    "backend"
+  ],
+  "assets": {
+    "js": "1.0.0/addon.3f17e0fb4395.js",
+    "css": null
+  }
+}
