@@ -14,6 +14,10 @@ class EcommerceShipment extends Model
     protected $casts = [
         'shipped_at' => 'datetime',
         'delivered_at' => 'datetime',
+        'cod_amount' => 'decimal:2',
+        'cod_received_at' => 'datetime',
+        'courier_booked_at' => 'datetime',
+        'courier_checked_at' => 'datetime',
     ];
 
     public function order(): BelongsTo

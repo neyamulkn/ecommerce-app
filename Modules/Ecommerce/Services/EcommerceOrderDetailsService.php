@@ -18,6 +18,7 @@ class EcommerceOrderDetailsService
         private readonly StoreCreditService $storeCredit,
         private readonly EcommerceSettingsService $settings,
         private readonly SellerShippingPolicy $sellers,
+        private readonly EcommerceCourierService $couriers,
     ) {}
 
     public function workspace(EcommerceOrder $order): array
@@ -132,7 +133,8 @@ class EcommerceOrderDetailsService
                 ->select([
                     'id', 'order_id', 'shipment_number', 'status', 'courier_name',
                     'tracking_number', 'tracking_url', 'note', 'shipped_at',
-                    'delivered_at', 'created_at',
+                    'delivered_at', 'created_at', 'updated_at', 'courier_provider', 'courier_state',
+                    'courier_status', 'courier_error', 'courier_checked_at', 'cod_amount', 'cod_received_at',
                 ])
                 ->with('items:id,shipment_id,order_item_id,quantity'),
             'stockMovements' => fn ($query) => $query
@@ -189,6 +191,7 @@ class EcommerceOrderDetailsService
                     'remaining_quantity' => max(0, (int) $item->quantity - (int) $item->cancelled_quantity - $progress['allocated']),
                 ];
             })->values(),
+            'couriers' => $this->couriers->options(),
             'shipments' => $order->shipments->map(fn (EcommerceShipment $shipment): array => [
                 'id' => $shipment->id,
                 'shipment_number' => $shipment->shipment_number,
@@ -200,6 +203,15 @@ class EcommerceOrderDetailsService
                 'shipped_at' => $shipment->shipped_at,
                 'delivered_at' => $shipment->delivered_at,
                 'created_at' => $shipment->created_at,
+                'courier_provider' => $shipment->courier_provider,
+                'courier_state' => $shipment->courier_state,
+                'courier_status' => $shipment->courier_status,
+                'courier_error' => $shipment->courier_error,
+                'courier_checked_at' => $shipment->courier_checked_at,
+                'cod_amount' => $shipment->cod_amount,
+                'cod_received_at' => $shipment->cod_received_at,
+                'can_send' => $this->couriers->canSend($shipment),
+                'cash_to_collect' => $this->couriers->canSend($shipment) ? $this->couriers->cashToCollect($order, $shipment) : null,
                 'items' => $shipment->items->map(fn ($item): array => [
                     'order_item_id' => $item->order_item_id,
                     'product_name' => $order->items->firstWhere('id', $item->order_item_id)?->product_name,

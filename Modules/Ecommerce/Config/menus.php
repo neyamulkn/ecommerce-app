@@ -178,6 +178,14 @@ return [
             ],
         ],
         [
+            'slug' => 'ecommerce-couriers',
+            'name' => 'Courier Parcels',
+            'icon' => 'PackageCheck',
+            'route' => '/ecommerce/couriers',
+            'page' => 'EcommerceCourierParcels',
+            'sort_order' => 11,
+        ],
+        [
             'slug' => 'ecommerce-settings',
             'name' => 'Checkout Settings',
             'icon' => 'Settings2',

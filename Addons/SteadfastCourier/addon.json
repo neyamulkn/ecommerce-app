@@ -1,0 +1,22 @@
+{
+    "slug": "steadfast-courier",
+    "name": "Steadfast Courier",
+    "version": "1.0.0",
+    "minimum_app_version": "1.0.0",
+    "type": "module_feature",
+    "scope": "module",
+    "module": "ecommerce",
+    "provider": "Addons\\SteadfastCourier\\Providers\\SteadfastCourierServiceProvider",
+    "source_type": "local",
+    "settings_drawer": "SteadfastCourierSettings",
+    "price_type": "free",
+    "price": null,
+    "currency": null,
+    "purchase_url": null,
+    "download_url": null,
+    "dependencies": {
+        "modules": [
+            "ecommerce"
+        ]
+    }
+}

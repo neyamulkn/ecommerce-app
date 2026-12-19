@@ -1,4 +1,4 @@
-import { Ban, Download, PackageCheck, RefreshCw } from "lucide-react";
+import { Ban, Download, PackageCheck, RefreshCw, Truck } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -23,6 +23,8 @@ import {
 import QuickOrderDrawer from "../../components/orders/QuickOrderDrawer";
 import OrderRowActions from "../../components/orders/OrderRowActions";
 import OrderStatusTabs from "../../components/orders/OrderStatusTabs";
+import CourierSendResult from "../../components/orders/CourierSendResult";
+import { ecommerceCourierService } from "../../services/ecommerceCourierService";
 import { ecommerceOrderService } from "../../services/ecommerceOrderService";
 
 const emptyMeta = { current_page: 1, last_page: 1, per_page: 15, total: 0, from: 0, to: 0 };
@@ -70,6 +72,8 @@ export default function EcommerceOrders() {
     const [loading, setLoading] = useState(true);
     const [updatingId, setUpdatingId] = useState(null);
     const [quickOrderId, setQuickOrderId] = useState(null);
+    const [couriers, setCouriers] = useState([]);
+    const [unsent, setUnsent] = useState([]);
     const metaLoaded = useRef(false);
     const selection = useBulkSelection(orders);
 
@@ -158,6 +162,26 @@ export default function EcommerceOrders() {
     useEffect(() => {
         load(filters, page);
     }, [page]);
+
+    useEffect(() => {
+        if (!canEdit) return;
+        ecommerceCourierService
+            .options()
+            .then(({ data }) => setCouriers(data.data || []))
+            .catch(() => setCouriers([]));
+    }, [canEdit]);
+
+    const sendToCourier = async ({ selectedIds, values }) => {
+        try {
+            const { data } = await ecommerceCourierService.sendOrders(selectedIds, values.courier);
+            toastNotify[data.data.sent ? "success" : "error"](data.message);
+            setUnsent(data.data.failed);
+            await load(filters, page, true);
+        } catch (error) {
+            toastNotify.error(error.response?.data?.message || "Unable to send these orders.");
+            throw error;
+        }
+    };
 
     const update = async (order, patch) => {
         setUpdatingId(order.id);
@@ -256,6 +280,31 @@ export default function EcommerceOrders() {
             ],
             handler: executeBulkAction,
         },
+        ...(couriers.length
+            ? [
+                  {
+                      key: "courier",
+                      label: "Send to courier",
+                      dialogTitle: "Send to courier",
+                      icon: Truck,
+                      permission: "ecommerce-orders-edit",
+                      confirm: (count) =>
+                          `Book a parcel for everything left to send in ${count} order${count === 1 ? "" : "s"} (30 at most). Only confirmed orders are sent.`,
+                      confirmLabel: "Send orders",
+                      fields: [
+                          {
+                              name: "courier",
+                              type: "select",
+                              label: "Courier",
+                              placeholder: "Select courier",
+                              required: true,
+                              options: couriers.map(({ key, name }) => ({ value: key, label: name })),
+                          },
+                      ],
+                      handler: sendToCourier,
+                  },
+              ]
+            : []),
         {
             key: "cancel",
             label: "Cancel",
@@ -322,6 +371,8 @@ export default function EcommerceOrders() {
                     </AddButton>
                 </div>
             </header>
+
+            <CourierSendResult failed={unsent} onClose={() => setUnsent([])} />
 
             <OrderStatusTabs
                 summary={summary}

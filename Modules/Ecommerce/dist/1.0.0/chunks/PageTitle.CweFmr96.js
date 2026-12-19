@@ -1,1 +1,0 @@
-import{j as o}from"./createLucideIcon.Bm73-GEN.js";import{S as m}from"./SettingsContext.BJC10XQb.js";function l({title:e,children:i,suffix:n=!0}){const{siteSettings:s}=m.useSettingsContext(),t=String(e??i??"").trim(),r=String(s?.site_settings?.site_name||globalThis.__ADMIN_SITE_NAME__||"Admin Panel").trim();return t?o.jsx("title",{children:n?`${t} | ${r}`:t}):null}export{l as P};

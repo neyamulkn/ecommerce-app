@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceCollectionController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceCouponController;
+use Modules\Ecommerce\Http\Controllers\Admin\EcommerceCourierController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceDashboardController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceOrderController;
 use Modules\Ecommerce\Http\Controllers\Admin\EcommerceProductController;
@@ -64,6 +65,8 @@ Route::prefix('ecommerce')
         Route::get('/orders/{order}/payments/{payment}/receipt/download', [EcommerceOrderController::class, 'downloadPaymentReceipt']);
         Route::post('/orders/{order}/shipments', [EcommerceOrderController::class, 'storeShipment']);
         Route::put('/orders/{order}/shipments/{shipment}', [EcommerceOrderController::class, 'updateShipment']);
+        Route::post('/orders/{order}/shipments/{shipment}/courier', [EcommerceCourierController::class, 'send']);
+        Route::post('/orders/{order}/shipments/{shipment}/courier/refresh', [EcommerceCourierController::class, 'refresh']);
         Route::post('/orders/{order}/returns', [EcommerceOrderController::class, 'storeReturn']);
         Route::put('/orders/{order}/returns/{return}', [EcommerceOrderController::class, 'updateReturn']);
         Route::post('/orders/{order}/returns/{return}/complete', [EcommerceOrderController::class, 'completeReturn']);
@@ -89,6 +92,13 @@ Route::prefix('ecommerce')
             ->middleware('role.permission:ecommerce-products-edit');
         Route::delete('/products/{product}', [EcommerceProductController::class, 'destroy'])
             ->middleware('role.permission:ecommerce-products-delete');
+
+        Route::get('/couriers', [EcommerceCourierController::class, 'index'])
+            ->middleware('role.permission:ecommerce-couriers');
+        Route::get('/couriers/options', [EcommerceCourierController::class, 'options']);
+        Route::post('/couriers/send-orders', [EcommerceCourierController::class, 'sendOrders']);
+        Route::post('/couriers/cash-received', [EcommerceCourierController::class, 'cashReceived'])
+            ->middleware('role.permission:ecommerce-orders-payment');
 
         Route::get('/shipping', [EcommerceShippingController::class, 'index'])
             ->middleware('role.permission:ecommerce-shipping');

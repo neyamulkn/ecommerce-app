@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Modules\Ecommerce\Data\CourierUpdate;
 use Modules\Ecommerce\Models\EcommerceOrder;
 use Modules\Ecommerce\Models\EcommerceOrderItem;
 use Modules\Ecommerce\Models\EcommerceShipment;
@@ -109,7 +110,7 @@ class EcommerceShipmentService
                 return [$order, $shipment, false];
             }
 
-            $this->validateShipmentTransition($fromShipmentStatus, $toStatus);
+            $this->validateShipmentTransition($shipment, $toStatus);
             $shipment->update([
                 'status' => $toStatus,
                 'shipped_at' => $toStatus === 'shipped' ? now() : $shipment->shipped_at,
@@ -152,8 +153,13 @@ class EcommerceShipmentService
         }
     }
 
-    private function validateShipmentTransition(string $fromStatus, string $toStatus): void
+    private function validateShipmentTransition(EcommerceShipment $shipment, string $toStatus): void
     {
+        $fromStatus = $shipment->status;
+        // The customer refused the parcel and it is back in the shop: its items can be sent again or cancelled.
+        if ($toStatus === 'cancelled' && $fromStatus === 'shipped' && $shipment->courier_state === CourierUpdate::RETURNED) {
+            return;
+        }
         if ($toStatus === 'cancelled' && in_array($fromStatus, ['processing', 'ready_to_ship'], true)) {
             return;
         }

@@ -76,6 +76,12 @@ export default [
         permission: "ecommerce-shipping",
     },
     {
+        path: "ecommerce/couriers",
+        page: "EcommerceCourierParcels",
+        title: "Courier Parcels",
+        permission: "ecommerce-couriers",
+    },
+    {
         path: "ecommerce/settings",
         page: "EcommerceSettings",
         title: "Ecommerce Settings",

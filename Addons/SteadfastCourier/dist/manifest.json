@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "addon",
+  "key": "steadfast-courier",
+  "version": "1.0.0",
+  "scope": "module",
+  "module": "ecommerce",
+  "surfaces": [
+    "backend"
+  ],
+  "assets": {
+    "js": "1.0.0/addon.94c88ee21150.js",
+    "css": null
+  }
+}

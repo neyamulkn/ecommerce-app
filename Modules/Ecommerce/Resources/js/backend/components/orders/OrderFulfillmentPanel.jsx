@@ -5,8 +5,10 @@ import { ConfirmAlertModal, useConfirmAlertModalHook } from "@backend/modal/Conf
 import { formatCurrency } from "@backend/utils/currencyFormat";
 import { toastNotify } from "@backend/utils/toast";
 
+import { ecommerceCourierService } from "../../services/ecommerceCourierService";
 import { ecommerceOrderService } from "../../services/ecommerceOrderService";
 import { formatOrderStatus } from "./orderStatus";
+import ShipmentCourier from "./ShipmentCourier";
 
 const humanize = (value) =>
     String(value || "")
@@ -46,6 +48,7 @@ export default function OrderFulfillmentPanel({ order, canEdit, canCancel, onCha
         [order.items]
     );
     const singleItem = remainingItems.length === 1;
+    const courier = (order.couriers || []).find(({ key }) => status === `courier:${key}`);
 
     // Sellers ship their own parcels, so the form starts with the items of one seller.
     useEffect(() => {
@@ -72,16 +75,28 @@ export default function OrderFulfillmentPanel({ order, canEdit, canCancel, onCha
         setSaving(true);
         try {
             const { data } = await ecommerceOrderService.createShipment(order.id, {
-                status,
-                courier_name: courierName || null,
-                tracking_number: trackingNumber || null,
+                status: courier ? "ready_to_ship" : status,
+                courier_name: courier ? null : courierName || null,
+                tracking_number: courier ? null : trackingNumber || null,
                 items,
             });
+            let message = data.message;
+            if (courier) {
+                const known = (order.shipments || []).map(({ id }) => id);
+                const created = data.data.shipments.find(({ id }) => !known.includes(id));
+                try {
+                    message = (await ecommerceCourierService.send(order.id, created.id, { courier: courier.key })).data.message;
+                } catch (error) {
+                    // The parcel is packed; it can be sent again from the list below.
+                    toastNotify.error(errorMessage(error));
+                    message = null;
+                }
+            }
             onChanged(data.data);
             setShowForm(false);
             setCourierName("");
             setTrackingNumber("");
-            toastNotify.success(data.message || "Shipment created.");
+            if (message) toastNotify.success(message);
         } catch (error) {
             toastNotify.error(errorMessage(error));
         } finally {
@@ -91,12 +106,16 @@ export default function OrderFulfillmentPanel({ order, canEdit, canCancel, onCha
 
     const updateShipment = async (shipment, nextStatus) => {
         if (nextStatus === "cancelled") {
+            const back = shipment.status === "shipped";
+            const booked = !back && shipment.courier_provider;
             const accepted = await confirm.configAlertModal({
-                title: "Cancel shipment preparation",
-                message: "Release these items so they can be added to another shipment?",
+                title: back ? "Parcel is back in the shop" : "Cancel shipment preparation",
+                message: back
+                    ? "Only confirm after you received the parcel. Its items can then be sent again or cancelled."
+                    : `Release these items so they can be added to another shipment?${booked ? ` ${shipment.courier_name || "The courier"} still has this booking: cancel it in their dashboard too.` : ""}`,
                 type: "danger",
-                confirmText: "Cancel shipment",
-                cancelText: "Keep shipment",
+                confirmText: back ? "I have the parcel" : "Cancel shipment",
+                cancelText: back ? "Not yet" : "Keep shipment",
             });
             if (!accepted) return;
         }
@@ -195,10 +214,21 @@ export default function OrderFulfillmentPanel({ order, canEdit, canCancel, onCha
                                 <option value="processing">Start processing</option>
                                 <option value="ready_to_ship">Mark ready to ship</option>
                                 <option value="shipped">Ship now</option>
+                                {(order.couriers || []).map(({ key, name }) => (
+                                    <option key={key} value={`courier:${key}`}>Send with {name}</option>
+                                ))}
                             </select>
                         </label>
-                        <Field label="Courier" value={courierName} onChange={setCourierName} placeholder="e.g. DHL" />
-                        <Field label="Tracking number" value={trackingNumber} onChange={setTrackingNumber} placeholder="Optional" />
+                        {courier ? (
+                            <p className="self-end text-sm leading-5 text-slate-500 md:col-span-2">
+                                Books the parcel with {courier.name}. The tracking number and the cash to collect are filled in for you.
+                            </p>
+                        ) : (
+                            <>
+                                <Field label="Courier" value={courierName} onChange={setCourierName} placeholder="e.g. DHL" />
+                                <Field label="Tracking number" value={trackingNumber} onChange={setTrackingNumber} placeholder="Optional" />
+                            </>
+                        )}
                     </div>
 
                     <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
@@ -264,7 +294,9 @@ export default function OrderFulfillmentPanel({ order, canEdit, canCancel, onCha
                             <Send className="size-4" />{" "}
                             {saving
                                 ? "Saving..."
-                                : status === "shipped"
+                                : courier
+                                  ? `Send with ${courier.name}`
+                                  : status === "shipped"
                                   ? singleItem
                                       ? "Ship order"
                                       : "Ship selected items"
@@ -299,6 +331,7 @@ export default function OrderFulfillmentPanel({ order, canEdit, canCancel, onCha
                                             {shipment.tracking_number ? ` · ${shipment.tracking_number}` : ""}
                                         </p>
                                     )}
+                                    <ShipmentCourier order={order} shipment={shipment} canEdit={canEdit} onChanged={onChanged} />
                                 </div>
                                 {canEdit && ["processing", "ready_to_ship"].includes(shipment.status) && (
                                     <div className="flex gap-2">
@@ -328,7 +361,12 @@ export default function OrderFulfillmentPanel({ order, canEdit, canCancel, onCha
                                         </ActionButton>
                                     </div>
                                 )}
-                                {canEdit && shipment.status === "shipped" && (
+                                {canEdit && shipment.status === "shipped" && shipment.courier_state === "returned" && (
+                                    <ActionButton disabled={saving} onClick={() => updateShipment(shipment, "cancelled")} icon={PackageCheck}>
+                                        Parcel is back
+                                    </ActionButton>
+                                )}
+                                {canEdit && shipment.status === "shipped" && shipment.courier_state !== "returned" && (
                                     <ActionButton disabled={saving} onClick={() => updateShipment(shipment, "delivered")} icon={CheckCircle2}>
                                         Mark delivered
                                     </ActionButton>

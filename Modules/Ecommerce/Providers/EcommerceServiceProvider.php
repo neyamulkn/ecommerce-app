@@ -6,6 +6,8 @@ use App\Models\Customer;
 use App\Contracts\PublicSettingsProvider;
 use App\Models\InstalledPackage;
 use App\Services\CacheManagementService;
+use App\Support\ScheduledCommand;
+use Modules\Ecommerce\Console\RefreshCourierParcels;
 use Modules\Ecommerce\Contracts\SellerShippingPolicy;
 use Modules\Ecommerce\Services\EcommercePublicSettings;
 use Modules\Ecommerce\Services\SingleStoreShippingPolicy;
@@ -73,6 +75,13 @@ class EcommerceServiceProvider extends ServiceProvider
         ]);
 
         Invoice::observe(EcommerceInvoiceObserver::class);
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([RefreshCourierParcels::class]);
+        }
+        $this->app->booted(function (): void {
+            ScheduledCommand::register('ecommerce:refresh-courier-parcels')->everyThirtyMinutes()->withoutOverlapping();
+        });
 
         // Customer lists, audiences and CRM segment on when a customer last ordered.
         Event::listen('ecommerce.order.placed', function (EcommerceOrder $order): void {
