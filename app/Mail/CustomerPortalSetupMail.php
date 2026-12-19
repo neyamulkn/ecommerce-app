@@ -4,6 +4,7 @@ namespace App\Mail;
 
 use App\Models\Customer;
 use App\Models\User;
+use App\Services\Queue\QueueFallbackService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -16,7 +17,10 @@ class CustomerPortalSetupMail extends Mailable implements ShouldQueue
     use Queueable;
     use SerializesModels;
 
-    public function __construct(public readonly User $portalUser, public readonly Customer $customer, public readonly string $setupUrl) {}
+    public function __construct(public readonly User $portalUser, public readonly Customer $customer, public readonly string $setupUrl)
+    {
+        $this->onQueue(QueueFallbackService::QUEUE);
+    }
 
     public function envelope(): Envelope
     {

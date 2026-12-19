@@ -116,6 +116,11 @@ class QueueJobMonitorService
 
     private function heartbeat(string $connection, Job $job): void
     {
+        // The website clearing its own waiting messages is not a worker.
+        if (config('queue.worker_name') === QueueFallbackService::WORKER_NAME) {
+            return;
+        }
+
         if ($job instanceof SyncJob || ! app()->runningInConsole()) {
             return;
         }

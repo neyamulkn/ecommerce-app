@@ -35,6 +35,7 @@ use App\Services\Installation\ProjectInstallationSetup;
 use App\Services\Integrations\NullLeadGateway;
 use App\Services\Modules\ModuleOptionService;
 use App\Services\Packages\PackageStatusService;
+use App\Services\Queue\QueueFallbackService;
 use App\Services\Queue\QueueSettingsCacheService;
 use App\Services\RealtimeSettingsService;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -64,6 +65,7 @@ class AppServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(config_path('sitemap.php'), 'sitemap');
         $this->mergeConfigFrom(config_path('inbox.php'), 'inbox');
         $this->app->singleton(WorkspaceContext::class, DefaultWorkspaceContext::class);
+        $this->app->singleton(QueueFallbackService::class);
         $this->app->tag([EnquiryInboxProvider::class], InboxProvider::TAG);
         $this->app->singleton(
             InboxProviderRegistry::class,
@@ -118,6 +120,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureRealtimeBroadcasting();
         $this->configureRateLimiting();
         $this->refreshOverdueCurrencyRates();
+        $this->app->terminating(fn () => $this->app->make(QueueFallbackService::class)->finishRequest());
 
         Event::listen(JobProcessing::class, LogJobProcessing::class);
         Event::listen(JobProcessed::class, LogJobProcessed::class);

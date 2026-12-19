@@ -1,8 +1,10 @@
 <?php
 
-use App\Services\ActivityTimelineService;
 use App\Models\QueueGlobalSetting;
+use App\Services\ActivityTimelineService;
 use App\Services\BlogService;
+use App\Services\CurrencyRateApiService;
+use App\Services\Queue\QueueFallbackService;
 use App\Services\Queue\QueueSupervisorConfigService;
 use App\Services\Queue\QueueWorkerService;
 use App\Support\ModuleStatus;
@@ -11,6 +13,7 @@ use App\Support\ScheduledCommand;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
+use Illuminate\Validation\ValidationException;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
@@ -62,12 +65,12 @@ Artisan::command('blog:publish-scheduled', function (BlogService $blogs): void {
 
 ScheduledCommand::register('blog:publish-scheduled')->everyMinute()->withoutOverlapping();
 
-Artisan::command('currencies:sync-rates', function (\App\Services\CurrencyRateApiService $rates): int {
+Artisan::command('currencies:sync-rates', function (CurrencyRateApiService $rates): int {
     try {
         $this->info($rates->sync()['message']);
 
         return 0;
-    } catch (\Illuminate\Validation\ValidationException $exception) {
+    } catch (ValidationException $exception) {
         $this->error(collect($exception->errors())->flatten()->first());
 
         return 1;
@@ -78,7 +81,7 @@ ScheduledCommand::register('currencies:sync-rates')
     ->dailyAt('02:00')
     ->timezone('UTC')
     ->withoutOverlapping()
-    ->when(fn (): bool => app(\App\Services\CurrencyRateApiService::class)->autoSyncEnabled());
+    ->when(fn (): bool => app(CurrencyRateApiService::class)->autoSyncEnabled());
 
 // Registered last so it runs after every other task in the same minute. It works
 // the queue for at most 40 seconds, so hosts without Supervisor still send mail
@@ -100,3 +103,9 @@ Schedule::call(function (QueueSupervisorConfigService $workers): int {
     ->everyMinute()
     ->withoutOverlapping(10)
     ->when(fn (): bool => app(QueueSupervisorConfigService::class)->schedulerWorkerEnabled());
+
+// Emails left waiting because no worker is online, or kept for a retry in Immediate mode.
+Schedule::call(fn (QueueFallbackService $fallback): int => $fallback->work(40))
+    ->name('queue:send-waiting-messages')
+    ->everyMinute()
+    ->withoutOverlapping(5);

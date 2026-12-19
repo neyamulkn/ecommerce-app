@@ -14,6 +14,8 @@ use Throwable;
 
 class QueueHealthService
 {
+    public function __construct(private readonly QueueFallbackService $fallback) {}
+
     public function dashboard(): array
     {
         $global = QueueGlobalSetting::current();
@@ -47,6 +49,10 @@ class QueueHealthService
             'health_status' => $health['status'],
             'health_message' => $health['message'],
             'worker_required' => ! $global->maintenance_mode && $connection !== 'sync' && $global->async_enabled,
+            'messages' => [
+                'sent_by' => $this->fallback->workerOnline(QueueFallbackService::QUEUE) ? 'worker' : 'website',
+                'waiting' => $this->fallback->waiting(),
+            ],
             'scheduler_status' => $schedulerHeartbeat ? 'online' : 'unknown',
             'last_scheduler_heartbeat' => $schedulerHeartbeat,
             'scheduler_mode' => Cache::get('queue_manager.scheduler_mode'),
@@ -108,7 +114,7 @@ class QueueHealthService
         }
 
         if ($onlineWorkers === 0 && $pendingJobs > 0) {
-            return ['status' => 'critical', 'message' => 'Jobs are waiting but no active worker heartbeat is available.'];
+            return ['status' => 'critical', 'message' => 'Jobs are waiting but no active worker heartbeat is available. Emails still go out; imports, backups and campaigns wait for the cron job.'];
         }
 
         if ($failedTotal >= 25 || $pendingJobs >= 1000) {

@@ -33,10 +33,22 @@ export default function QueueOverviewTab({ dashboard }) {
                     }
                 />
                 <Metric label="Being Processed" value={dashboard?.reserved_jobs} />
+                <Metric
+                    label="Emails Waiting"
+                    value={dashboard?.messages?.waiting ?? 0}
+                    tone={dashboard?.messages?.waiting > 20 ? "yellow" : "green"}
+                />
             </div>
             <Notice type={dashboard?.health_status === "critical" ? "danger" : "info"}>
                 {dashboard?.health_message || "Queue status is being checked."}
             </Notice>
+            {dashboard?.messages && (
+                <Notice type={dashboard.messages.sent_by === "worker" ? "info" : "warning"}>
+                    {dashboard.messages.sent_by === "worker"
+                        ? "Emails are sent in the background by your worker."
+                        : "No cron job or worker is running, so the website sends emails itself after a page loads. They still arrive, but pages can be slower on some servers. Set up the cron job for the best speed."}
+                </Notice>
+            )}
             <Panel title="Recent Activity">
                 <SimpleTable
                     columns={[

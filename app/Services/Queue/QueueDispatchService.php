@@ -12,7 +12,8 @@ class QueueDispatchService
 {
     public function __construct(
         protected QueueSettingsCacheService $cache,
-        protected QueueSettingsService $settings
+        protected QueueSettingsService $settings,
+        protected QueueFallbackService $fallback,
     ) {}
 
     public static function dispatch(string $feature, object $job, bool $afterCommit = true, ?int $createdBy = null, bool $allowSyncFallback = true, bool $afterResponse = false): mixed
@@ -24,6 +25,9 @@ class QueueDispatchService
      * With $afterResponse, a web request runs the job right after the response
      * is sent instead of waiting for the next worker pass. If it throws, it
      * falls back to the queue so its retries still apply.
+     *
+     * Emails and messages never depend on a worker: without one they are stored
+     * and sent by QueueFallbackService after the response.
      */
     public function dispatchJob(string $feature, object $job, bool $afterCommit = true, ?int $createdBy = null, bool $allowSyncFallback = true, bool $afterResponse = false): mixed
     {
@@ -56,6 +60,14 @@ class QueueDispatchService
 
         try {
             $this->applyJobOptions($job, $connection, $queue, $delay, $afterCommit, $featureSetting, $global);
+
+            if ($delay === 0 && $job instanceof ShouldQueue && $this->fallback->handles($feature, $queue)) {
+                $job->onConnection($this->fallback->connection())->onQueue(QueueFallbackService::QUEUE);
+                $result = dispatch($job);
+                $this->fallback->runAfterResponse();
+
+                return $result;
+            }
 
             if (! $runAsync || ! $job instanceof ShouldQueue || $connection === 'sync') {
                 if (! $allowSyncFallback && $job instanceof ShouldQueue) {
