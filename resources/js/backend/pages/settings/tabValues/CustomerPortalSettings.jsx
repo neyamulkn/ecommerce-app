@@ -750,7 +750,7 @@ export default function CustomerPortalSettings() {
                                                                     contact === "email"
                                                                         ? communicationChannels.email
                                                                             ? "Email sender is configured."
-                                                                            : "Requires an email sender under Communication settings."
+                                                                            : "Requires an email sender under Email & SMS settings."
                                                                         : phoneOtpAvailable
                                                                           ? "Customers can receive the code using an allowed phone delivery method."
                                                                           : "Configure SMS or WhatsApp with an approved Authentication template first."
@@ -798,7 +798,7 @@ export default function CustomerPortalSettings() {
                                                                         hint={
                                                                             communicationChannels.sms
                                                                                 ? "SMS sender is configured."
-                                                                                : "Configure an SMS sender under Communication settings."
+                                                                                : "Configure an SMS sender under Email & SMS settings."
                                                                         }
                                                                         value={
                                                                             settings.authentication
@@ -824,7 +824,7 @@ export default function CustomerPortalSettings() {
                                                                         label="WhatsApp"
                                                                         hint={
                                                                             !communicationChannels.whatsapp
-                                                                                ? "Configure a WhatsApp sender under Communication settings."
+                                                                                ? "Configure a WhatsApp sender under Email & SMS settings."
                                                                                 : whatsAppAuthenticationTemplates.length ===
                                                                                     0
                                                                                   ? "Sync or submit an approved Authentication template first."

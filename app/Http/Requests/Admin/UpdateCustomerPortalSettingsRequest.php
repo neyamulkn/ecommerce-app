@@ -273,7 +273,7 @@ class UpdateCustomerPortalSettingsRequest extends FormRequest
                         $validator->errors()->add('authentication.otp_login.channels.email', 'Email OTP requires email registration.');
                     }
                     if (! $communication->isChannelConfigured('email')) {
-                        $validator->errors()->add('authentication.otp_login.channels.email', 'Configure an email sender under Communication settings first.');
+                        $validator->errors()->add('authentication.otp_login.channels.email', 'Configure an email sender under Email & SMS settings first.');
                     }
                 }
 
@@ -295,7 +295,7 @@ class UpdateCustomerPortalSettingsRequest extends FormRequest
                     if ($smsEnabled && ! $communication->isChannelConfigured('sms')) {
                         $validator->errors()->add(
                             'authentication.otp_login.phone_delivery_channels.sms',
-                            'Configure an SMS sender under Communication settings first.',
+                            'Configure an SMS sender under Email & SMS settings first.',
                         );
                     }
 
@@ -303,7 +303,7 @@ class UpdateCustomerPortalSettingsRequest extends FormRequest
                         if (! $communication->isChannelConfigured('whatsapp')) {
                             $validator->errors()->add(
                                 'authentication.otp_login.phone_delivery_channels.whatsapp',
-                                'Configure a WhatsApp sender under Communication settings first.',
+                                'Configure a WhatsApp sender under Email & SMS settings first.',
                             );
                         }
 

@@ -133,7 +133,7 @@ export default function CommunicationAccounts({
 
     return (
         <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex flex-col gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex flex-col gap-3 border-b border-slate-100 pb-4 xl:flex-row xl:items-start xl:justify-between">
                 <div>
                     <h3 className="text-base font-semibold text-slate-950">{copy[0]}</h3>
                     <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-500">{copy[1]}</p>

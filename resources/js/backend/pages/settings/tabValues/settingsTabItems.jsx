@@ -95,9 +95,9 @@ export const settingsTabItems = [
     },
     {
         name: "COMMUNICATION",
-        label: "Communication",
+        label: "Email & SMS",
         icon: MessagesSquare,
-        desc: "Configure shared Email, SMS, and WhatsApp delivery accounts.",
+        desc: "Set up the email, SMS and WhatsApp accounts the shop sends from.",
         component: <CommunicationSettings />,
     },
     {
